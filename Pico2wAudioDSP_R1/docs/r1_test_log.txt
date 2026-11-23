@@ -1,0 +1,22 @@
+== REQ-AUD-01: tabla de tonos ==
+  campo 1: 1000 Hz  k=40.000  coef=2cos(w0)=1.414214  w0=0.78540 rad
+  campo 2: 1300 Hz  k=52.000  coef=2cos(w0)=1.044997  w0=1.02102 rad
+  separacion campo 1 - campo 2 = 300 Hz (minimo 150)
+== REQ-AUD-07: Goertzel (Fs=8000, N=320, bloque 40 ms) ==
+  tono 1 (1000 Hz) A=0.50 -> Goertzel A_est=0.5000 (err 0.01 %), otro=0.00000
+  tono 2 (1300 Hz) A=0.50 -> Goertzel A_est=0.5000 (err 0.00 %), otro=0.00002
+  tono 1 (1000 Hz) A=0.10 -> Goertzel A_est=0.1001 (err 0.11 %), otro=0.00000
+  tono 2 (1300 Hz) A=0.10 -> Goertzel A_est=0.1000 (err 0.00 %), otro=0.00000
+  tono 1 (1000 Hz) A=0.03 -> Goertzel A_est=0.0297 (err 0.87 %), otro=0.00000
+  tono 2 (1300 Hz) A=0.03 -> Goertzel A_est=0.0300 (err 0.01 %), otro=0.00002
+  senal = silencio -> campo 0
+  senal = A -> campo 1
+  senal = B -> campo 2
+  tono de 1150 Hz (entre A y B, A=0.2): lectura campo1=0.00001 campo2=0.00001
+  A=0.2 y B=0.1 a la vez -> 0.2000 y 0.1000
+== REQ-AUD-09: FFT 1024 puntos (dF = 7.812 Hz) ==
+  tono 1 (1000 Hz, A=0.3 = -10.5 dBFS): pico en bin 128 = 1000.0 Hz, -10.46 dBFS
+  tono 2 (1300 Hz, A=0.3 = -10.5 dBFS): pico en bin 166 = 1296.9 Hz, -11.37 dBFS
+  FFT vs DFT directa (bins con > -80 dBFS): error max 0.0000 dB
+
+TODAS LAS PRUEBAS PASAN

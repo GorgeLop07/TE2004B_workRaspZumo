@@ -20,10 +20,10 @@ Pico2wAudioDSP/
 
 ## Tonos y mapeo (REQ-AUD-01)
 
-| Campo | Tono | Bin Goertzel (N=400) |
+| Campo | Tono | Bin Goertzel (N=320, 40 ms) |
 |---|---|---|
-| 1 (A) | 700 Hz | 35 |
-| 2 (B) | 1000 Hz | 50 |
+| 1 (A) | 1000 Hz | 40 |
+| 2 (B) | 1300 Hz | 52 |
 
 Separación 300 Hz (≥ 150 Hz), ambos > 100 Hz. Cambiar en `dsp/dsp_config.h` y correr `make -C host gen`.
 
@@ -40,10 +40,11 @@ Necesita los WAV de NoiseX-92 en `host/noise/` (`factory1.wav`, `volvo.wav`, de
 ## Probar en la Pico 2 W
 
 1. Compilar con la extensión de VS Code (abrir esta carpeta) y flashear el `.uf2`. Abrir el monitor serial.
-2. Debe verse `[SPI] PASS`, `CAN listo`, y cada segundo una línea `[AUD] fs=8000.x Hz CPU=… DC=… rms=…`.
+2. Debe verse `[SPI] PASS`, `CAN listo`, y cada segundo una línea `[AUD] fs=8000.x Hz CPU=… DC=… pp=… rms=…`.
+   - `pp` es el pico a pico (Max−Min) del ADC en cuentas: calibrar la ganancia del MAX4466 con silencio y con el tono a 1 m.
    - `fs` debe ser ≈ 8000 (REQ-AUD-02), `DC` ≈ 2048 con el micrófono en silencio, `overruns=0`.
 3. Dejar el ambiente **sin tonos** ~3 s: imprime `[CAL] listo` con los umbrales.
-4. Reproducir el tono de 700 o 1000 Hz (celular/bocina) cerca del micrófono. Aparece
+4. Reproducir el tono de 1000 o 1300 Hz (celular/bocina) cerca del micrófono. Aparece
    `*** COMANDO campo N … -> CAN 0x102 enviado`.
 5. Comandos serial: `b` benchmark (Entregable 4), `t` autoprueba AWGN en la placa, `c` recalibrar,
    `r`/`f`/`i` decidir sin filtro/FIR/IIR, `v` ver cada bloque.

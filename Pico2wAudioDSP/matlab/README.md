@@ -58,3 +58,6 @@ Requiere Audio Toolbox (`audioDeviceWriter`); sin audio: `live_demo('NoAudio', t
   calibra una sola vez por escenario y ahí manda esa calibración, así que **no hay evidencia de que un filtro detecte mejor que otro**.
 
 Los generadores aleatorios de MATLAB y de C son distintos: fuera del borde los porcentajes coinciden, en el borde no.
+
+## Goertzel y bins explicados (`explain_goertzel`)
+`explain_goertzel` muestra con los parámetros reales (Fs, N, tonos de `dsp_config.h`): qué es un bin (f = k·Fs/N), un ejemplo de Goertzel a mano con N=8, la comparación Goertzel (recursión escrita a mano) contra la DFT directa y `fft()` (coinciden a 5 decimales), y la figura `out/m10_goertzel.png` (resonador acumulando, regla de bins, fuga espectral y respuesta de cada bin como filtro).

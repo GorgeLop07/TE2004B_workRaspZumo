@@ -1,0 +1,21 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.32; dpi=220;
+  graph [fontname="Liberation Serif", bgcolor="white", pad=0.2];
+  node  [fontname="Liberation Serif", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f2f5fa", color="#1a3a6b"];
+  edge  [fontname="Liberation Serif", fontsize=9, color="#1a3a6b"];
+  ini  [label="", shape=circle, width=0.18, fillcolor="#1a3a6b"];
+  init [label="Inicialización: comprobar tonos (k entero, separación ≥ 150 Hz),\ntablas de FFT y de Hann, ADC + DMA a 8 kHz"];
+  pull [label="Leer muestras acumuladas en el buffer circular (≤ 256)"];
+  scale[label="Por cada muestra: x = (cuentas − 2048)/2048\nguardar en historial de 1024 y en el bloque de Goertzel"];
+  full [label="¿Bloque de 320 muestras completo?", shape=diamond, fillcolor="white", height=0.7];
+  gz   [label="Restar media del bloque → ventana Hann →\nrecursión de Goertzel por tono → A₁, A₂"];
+  cal  [label="¿Calibrando?", shape=diamond, fillcolor="white", height=0.55];
+  wel  [label="Acumular media y σ del ruido (Welford);\nal terminar: umbral = máx(0.01, μ + 6σ)"];
+  pick [label="Campo = tono de mayor amplitud si A ≥ umbral; si no, 0\n(se muestra tras 2 bloques iguales)"];
+  tim  [label="¿Pasó 1 s? → imprimir [AUD]: fs, overruns, CPU, DC, pp, clip", shape=box];
+  req  [label="¿Pidió espectro (s / m)? → FFT de las últimas 1024 muestras → línea SPEC", shape=box];
+  ini -> init -> pull -> scale -> full;
+  full -> gz [label="sí"]; full -> tim [label="no"];
+  gz -> cal; cal -> wel [label="sí"]; cal -> pick [label="no"];
+  wel -> tim; pick -> tim; tim -> req; req -> pull [label="repetir"];
+}

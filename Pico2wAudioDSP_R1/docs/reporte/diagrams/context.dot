@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.45; dpi=220;
+  graph [fontname="Liberation Serif", bgcolor="white", pad=0.15];
+  node  [fontname="Liberation Serif", fontsize=13, shape=box, style="rounded,filled", fillcolor="#f2f5fa", color="#1a3a6b"];
+  edge  [fontname="Liberation Serif", fontsize=11, color="#1a3a6b"];
+  fuente [label="Fuente de tonos\n(altavoz)"];
+  mic    [label="Micrófono\nMAX4466"];
+  sys    [label="Módulo DSP R1\nPico 2 W\n(adquisición, Goertzel,\nFFT)", shape=ellipse, fillcolor="#dfe8f6"];
+  op     [label="Operador\n(serial / visor PC)"];
+  usb    [label="USB\n(energía)"];
+  zumo   [label="Zumo 2040\n(CAN, fase posterior)", style="rounded,dashed", fillcolor="white", color="#888888", fontcolor="#666666"];
+  fuente -> mic [label="sonido"];
+  mic -> sys    [label="OUT → GP26\n(ADC0)"];
+  usb -> sys;
+  sys -> op     [label="campo, [AUD],\nSPEC (USB)"];
+  op -> sys     [label="h k c v s m"];
+  sys -> zumo   [label="0x102\n(no en R1)", style=dashed, color="#888888", fontcolor="#666666"];
+}

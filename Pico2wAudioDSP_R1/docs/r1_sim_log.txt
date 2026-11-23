@@ -1,0 +1,21 @@
+SIMULACION del canal MAX4466 + ADC (no es medicion fisica). Modelo: sesgo +0.030 FS, ruido 0.0100 FS rms, zumbido 60 Hz 0.0030 FS, 12 bits.
+
+1) Calibracion (40 bloques = 1.6 s en silencio): nivel medio 2109.3 cuentas, pico a pico 152 cuentas, recorte 0
+   amplitud de ruido en los bins: media 0.00121 / 0.00118, umbrales calibrados: 0.0100 (1000 Hz) y 0.0100 (1300 Hz) [piso 0.01]
+
+2) Falsas alarmas en 10 min de silencio: 0
+
+3) Deteccion contra amplitud (200 pruebas por punto y por tono, fase aleatoria, tono de 1 s)
+   A [FS]    A [mV]    | campo 1 (1000 Hz): ok% lat[ms] | campo 2 (1300 Hz): ok% lat[ms]
+   0.005     8.2       |   0.0% (mal 0)      0   |   0.0% (mal 0)      0   |
+   0.008     13.2      |   0.5% (mal 0)    774   |   1.5% (mal 0)    588   |
+   0.010     16.5      | 100.0% (mal 0)    229   |  98.5% (mal 0)    236   |
+   0.012     19.8      | 100.0% (mal 0)     91   | 100.0% (mal 0)     89   |
+   0.015     24.8      | 100.0% (mal 0)     83   | 100.0% (mal 0)     84   |
+   0.020     33.0      | 100.0% (mal 0)     80   | 100.0% (mal 0)     80   |
+   0.050     82.5      | 100.0% (mal 0)     73   | 100.0% (mal 0)     73   |
+   0.100     165.0     | 100.0% (mal 0)     71   | 100.0% (mal 0)     70   |
+   0.300     495.0     | 100.0% (mal 0)     66   | 100.0% (mal 0)     66   |
+   0.900     1485.0    | 100.0% (mal 0)     65   | 100.0% (mal 0)     64   |
+
+Nota: latencia = desde que empieza el tono hasta que el detector lo reporta (2 bloques de 40 ms consecutivos).

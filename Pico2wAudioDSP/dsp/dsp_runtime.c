@@ -11,13 +11,13 @@ uint64_t dsp_mac_count = 0;
 #endif
 
 static float g_hann[DSP_GOERTZEL_N];
-static float g_gcoef[DSP_NTONES];   /* 2 cos(2 pi f / Fs) */
+static double g_gcoef[DSP_NTONES];  /* 2 cos(2 pi f / Fs) */
 
 void dsp_global_init(void) {
     for (int n = 0; n < DSP_GOERTZEL_N; n++)
         g_hann[n] = 0.5f * (1.0f - cosf(6.28318530718f * (float)n / (float)DSP_GOERTZEL_N));
     for (int t = 0; t < DSP_NTONES; t++)
-        g_gcoef[t] = 2.0f * cosf(6.28318530718f * dsp_tone_hz[t] / (float)DSP_FS_HZ);
+        g_gcoef[t] = 2.0 * cos(6.283185307179586 * (double)dsp_tone_hz[t] / (double)DSP_FS_HZ);
 }
 
 /* ---- bloqueador de DC: y[n] = x[n] - x[n-1] + R y[n-1]  (1 MAC) ---- */
@@ -67,9 +67,9 @@ float dsp_iir_step(dsp_iir_t *s, float x) {
 void dsp_goertzel_reset(dsp_goertzel_t *g) { memset(g, 0, sizeof *g); }
 
 static inline void goertzel_push(dsp_goertzel_t *g, float y) {
-    float xw = y * g_hann[g->n];
+    double xw = (double)y * (double)g_hann[g->n];
     for (int t = 0; t < DSP_NTONES; t++) {
-        float s0 = xw + g_gcoef[t] * g->s1[t] - g->s2[t];
+        double s0 = xw + g_gcoef[t] * g->s1[t] - g->s2[t];
         g->s2[t] = g->s1[t];
         g->s1[t] = s0;
     }
@@ -79,10 +79,10 @@ static inline void goertzel_push(dsp_goertzel_t *g, float y) {
 
 static void goertzel_finish(dsp_goertzel_t *g, float *mag) {
     for (int t = 0; t < DSP_NTONES; t++) {
-        float p = g->s1[t] * g->s1[t] + g->s2[t] * g->s2[t] - g_gcoef[t] * g->s1[t] * g->s2[t];
-        if (p < 0.0f) p = 0.0f;
+        double p = g->s1[t] * g->s1[t] + g->s2[t] * g->s2[t] - g_gcoef[t] * g->s1[t] * g->s2[t];
+        if (p < 0.0) p = 0.0;
         /* Hann: suma de la ventana = N/2  =>  |X| = A N / 4 */
-        mag[t] = 4.0f * sqrtf(p) / (float)DSP_GOERTZEL_N;
+        mag[t] = (float)(4.0 * sqrt(p) / (double)DSP_GOERTZEL_N);
     }
     dsp_goertzel_reset(g);
 }

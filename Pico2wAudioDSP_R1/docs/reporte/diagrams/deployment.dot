@@ -1,0 +1,21 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.45; dpi=220; compound=true;
+  graph [fontname="Liberation Serif", bgcolor="white", pad=0.2, style="rounded", color="#1a3a6b"];
+  node  [fontname="Liberation Serif", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#f2f5fa", color="#1a3a6b"];
+  edge  [fontname="Liberation Serif", fontsize=9, color="#1a3a6b"];
+  subgraph cluster_mic { label="«device» Módulo MAX4466"; fontsize=11;
+    mic [label="Micrófono electret\n+ amplificador (polarización ≈ VCC/2)"]; }
+  subgraph cluster_pico { label="«node» Raspberry Pi Pico 2 W (RP2350)   «artifact» Pico2wAudioDSP_R1.uf2"; fontsize=11;
+    adc  [label="ADC 12 bits · canal 0 (GP26)\nreloj 48 MHz, clkdiv = 5999\n→ Fs = 8 kHz por hardware"];
+    dma  [label="DMA sin fin → buffer circular\n2048 muestras (256 ms)"];
+    dsp  [label="CPU (Cortex-M33, float32)\nGoertzel N = 320 · FFT 1024 pts\numbral y mapeo de campo"];
+    usbd [label="USB CDC (stdio)\n115200"];
+    adc -> dma [label="DREQ_ADC"]; dma -> dsp [label="audio_input_pull()"]; dsp -> usbd;
+  }
+  subgraph cluster_pc { label="«node» Laptop"; fontsize=11;
+    term [label="Monitor serial\n(comandos y estado)"];
+    view [label="spectrum_viewer.py\n(espectro en vivo, dBFS)"];
+  }
+  mic -> adc [label="analógico 0–3.3 V\nGP26"];
+  usbd -> term [label="texto: [AUD], TONO"]; usbd -> view [label="SPEC,Fs,N,µs,bins…"];
+}

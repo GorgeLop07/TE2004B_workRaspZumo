@@ -1,0 +1,45 @@
+#include <math.h>
+#include "fft.h"
+
+#define TWO_PI 6.283185307179586f
+static float tw_re[R1_FFT_N / 2], tw_im[R1_FFT_N / 2];   /* W_N^k = e^{-j 2 pi k / N} */
+static float win[R1_FFT_N];
+static uint16_t rev[R1_FFT_N];
+static float re[R1_FFT_N], im[R1_FFT_N];
+static float win_sum;
+
+void r1_fft_init(void) {
+    for (int k = 0; k < R1_FFT_N / 2; k++) { tw_re[k] = cosf(TWO_PI * k / R1_FFT_N); tw_im[k] = -sinf(TWO_PI * k / R1_FFT_N); }
+    win_sum = 0.0f;
+    for (int n = 0; n < R1_FFT_N; n++) {
+        win[n] = 0.5f - 0.5f * cosf(TWO_PI * n / R1_FFT_N);      /* Hann periodica */
+        win_sum += win[n];                                       /* = N/2 */
+        unsigned r = 0, v = n;                                   /* bit-reverso de log2(N) bits */
+        for (int b = 0; b < R1_FFT_LOG2N; b++) { r = (r << 1) | (v & 1); v >>= 1; }
+        rev[n] = (uint16_t)r;
+    }
+}
+
+void r1_fft_dbfs(const float *x, float *dbfs) {
+    float mean = 0.0f;
+    for (int n = 0; n < R1_FFT_N; n++) mean += x[n];
+    mean /= R1_FFT_N;
+    for (int n = 0; n < R1_FFT_N; n++) { re[rev[n]] = (x[n] - mean) * win[n]; im[rev[n]] = 0.0f; }
+
+    /* 10 etapas de mariposas: u = a, v = W*b ; a' = u+v ; b' = u-v */
+    for (int len = 2; len <= R1_FFT_N; len <<= 1) {
+        int half = len >> 1, step = R1_FFT_N / len;
+        for (int i = 0; i < R1_FFT_N; i += len)
+            for (int k = 0; k < half; k++) {
+                float wr = tw_re[k * step], wi = tw_im[k * step];
+                int a = i + k, b = a + half;
+                float vr = re[b] * wr - im[b] * wi, vi = re[b] * wi + im[b] * wr;
+                re[b] = re[a] - vr; im[b] = im[a] - vi;
+                re[a] += vr;        im[a] += vi;
+            }
+    }
+    for (int k = 0; k < R1_FFT_BINS; k++) {
+        float A = 2.0f * sqrtf(re[k] * re[k] + im[k] * im[k]) / win_sum;   /* amplitud pico */
+        dbfs[k] = 20.0f * log10f(A + 1e-9f);
+    }
+}

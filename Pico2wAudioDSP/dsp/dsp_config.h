@@ -10,11 +10,12 @@
  * mayor que el tono mas alto (1 kHz) y sus armonicos 2do y 3ro. */
 #define DSP_FS_HZ            8000
 
-/* REQ-AUD-01: un tono por campo. Separacion 300 Hz (>= 150 Hz), ambos > 100 Hz.
- * Campo 1 (A) = 700 Hz, campo 2 (B) = 1000 Hz. Con N = 400 caen en los
- * bins 35 y 50 de Goertzel (resolucion 20 Hz). */
+/* REQ-AUD-01: un tono por campo. Separacion 300 Hz (>= 150 Hz), ambos en
+ * 800-2500 Hz (las bocinas de celular/laptop atenuan los graves).
+ * Campo 1 (A) = 1000 Hz, campo 2 (B) = 1300 Hz. Con N = 320 caen en los
+ * bins 40 y 52 de Goertzel (resolucion 25 Hz). */
 #define DSP_NTONES           2
-#define DSP_TONE_HZ_INIT     { 700.0, 1000.0 }
+#define DSP_TONE_HZ_INIT     { 1000.0, 1300.0 }
 
 /* REQ-AUD-04: FIR multibanda, ventana Hamming, M = 256 (257 coeficientes). */
 #define DSP_FIR_M            256
@@ -30,16 +31,18 @@
 /* Acondicionamiento previo: bloqueador de DC  y[n] = x[n]-x[n-1]+R*y[n-1]. */
 #define DSP_DC_R             0.995f
 
-/* REQ-AUD-07: bloque de Goertzel (50 ms) con ventana Hann. */
-#define DSP_GOERTZEL_N       400
+/* REQ-AUD-07: bloque de Goertzel (40 ms, dentro de 25-40 ms) con ventana Hann.
+ * N*F/Fs debe ser entero para ambos tonos (sin fuga espectral). */
+#define DSP_GOERTZEL_N       320
 
 /* REQ-AUD-08: validacion. Amplitudes normalizadas a escala completa = 1.0. */
-#define DSP_CAL_BLOCKS       40        /* calibracion: 2 s de ruido ambiente   */
+#define DSP_CAL_BLOCKS       40        /* calibracion: 1.6 s de ruido ambiente */
 #define DSP_THR_K            6.0f      /* umbral = media + K*sigma del ruido   */
 #define DSP_AMP_FLOOR        0.01f     /* piso absoluto del umbral             */
-#define DSP_AMBIG_RATIO      0.5f      /* otro tono >= 50 % del mayor -> ambiguo */
+#define DSP_AMBIG_RATIO      0.5f      /* amplitud del otro >= 0.5 del mayor (energia >= 1/4, es decir
+                                        * dominio < 4x) -> ambiguo */
 #define DSP_SNR_MIN_DB       (-10.0f)  /* margen operativo minimo de SNR       */
-#define DSP_MIN_BLOCKS       4         /* duracion minima: 4 bloques = 200 ms  */
-#define DSP_HOLDOFF_BLOCKS   30        /* tras un comando, ignora 1.5 s        */
+#define DSP_MIN_BLOCKS       4         /* duracion minima: 4 bloques = 160 ms  */
+#define DSP_HOLDOFF_BLOCKS   38        /* tras un comando, ignora ~1.5 s       */
 
 #endif /* DSP_CONFIG_H */

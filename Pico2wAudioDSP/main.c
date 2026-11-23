@@ -21,7 +21,7 @@
  * de VSYS y comparte linea con el reloj del chip WiFi. Los pines ADC accesibles
  * son GP26 (ADC0), GP27 (ADC1) y GP28 (ADC2). Si la senal no se ve bien en el
  * monitor ('DC' fuera de ~2048 o 'rms' ~0), cambiar a 26. */
-#define MIC_GPIO        29
+#define MIC_GPIO        26
 #define SAMPLE_CHUNK    256
 #define WARM_BLOCKS     20      /* 1 s para que se asienten el bloqueo DC y los filtros */
 
@@ -137,6 +137,7 @@ int main(void) {
     uint16_t raw[SAMPLE_CHUNK];
     uint64_t t_rep = time_us_64(), busy_us = 0; uint32_t n_rep = 0;
     double sum_adc = 0; uint32_t n_adc = 0, clip = 0; uint8_t seq = 0;
+    uint16_t adc_min = 4095, adc_max = 0;   /* pico a pico (Max-Min) por segundo: calibrar la ganancia del MAX4466 */
     int events[DSP_NCHAINS] = {0};
 
     while (true) {
@@ -159,6 +160,8 @@ int main(void) {
             uint64_t t0 = time_us_64();
             for (uint32_t k = 0; k < n; k++) {
                 sum_adc += raw[k]; n_adc++;
+                if (raw[k] < adc_min) adc_min = raw[k];
+                if (raw[k] > adc_max) adc_max = raw[k];
                 if (raw[k] <= 4 || raw[k] >= 4091) clip++;
                 float x = ((float)raw[k] - 2048.0f) * (1.0f / 2048.0f);
                 if (!dsp_pipeline_push(&pipe, x)) continue;
@@ -191,12 +194,12 @@ int main(void) {
         if (now - t_rep >= 1000000) {
             float secs = (now - t_rep) / 1e6f;
             const dsp_block_t *b = &pipe.blk[decide];
-            printf("[AUD] fs=%.1f Hz  CPU=%.1f%%  DC=%.0f cnt  rms=%.4f  clip=%lu  overruns=%lu | A%.0f=%.4f A%.0f=%.4f thr=%.4f/%.4f | ev S/F/I=%d/%d/%d\n",
-                   n_rep / secs, 100.0f * busy_us / (now - t_rep), n_adc ? sum_adc / n_adc : 0.0, sqrtf(b->p_raw), (unsigned long)clip,
+            printf("[AUD] fs=%.1f Hz  CPU=%.1f%%  DC=%.0f cnt  pp=%d cnt  rms=%.4f  clip=%lu  overruns=%lu | A%.0f=%.4f A%.0f=%.4f thr=%.4f/%.4f | ev S/F/I=%d/%d/%d\n",
+                   n_rep / secs, 100.0f * busy_us / (now - t_rep), n_adc ? sum_adc / n_adc : 0.0, n_adc ? (int)(adc_max - adc_min) : 0, sqrtf(b->p_raw), (unsigned long)clip,
                    (unsigned long)audio_input_overruns(), dsp_tone_hz[0], b->mag[0], dsp_tone_hz[1], b->mag[1],
                    det[decide].thr[0] > 1e8f ? 0.0f : det[decide].thr[0], det[decide].thr[1] > 1e8f ? 0.0f : det[decide].thr[1],
                    events[0], events[1], events[2]);
-            t_rep = now; busy_us = 0; n_rep = 0; sum_adc = 0; n_adc = 0; clip = 0;
+            t_rep = now; busy_us = 0; n_rep = 0; sum_adc = 0; n_adc = 0; clip = 0; adc_min = 4095; adc_max = 0;
         }
     }
 }

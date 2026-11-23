@@ -41,7 +41,7 @@ typedef struct {
 } dsp_block_t;
 
 typedef struct {
-    float s1[DSP_NTONES], s2[DSP_NTONES];
+    double s1[DSP_NTONES], s2[DSP_NTONES];   /* double: sin deriva en la recursion */
     int n;
 } dsp_goertzel_t;
 
