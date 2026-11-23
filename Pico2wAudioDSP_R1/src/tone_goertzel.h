@@ -1,6 +1,13 @@
-/* Revision 1 - REQ-AUD-01 (mapeo de tonos) y REQ-AUD-07 (Goertzel).
+/* Avance 1 - REQ-AUD-01 (mapeo de tonos) y REQ-AUD-07 (Goertzel).
  * Sin filtros ni ruido: la senal del microfono entra directa al Goertzel.
- * Fuente unica para la Pico y para la prueba en PC (host/r1_test.c). */
+ * Fuente unica para la Pico y para la prueba en PC (host/r1_test.c).
+ *
+ * Referencia: Tan, L. y Jiang, J. (2013). Digital Signal Processing: Fundamentals and Applications
+ * (2.a ed.). Academic Press.  [TJ13]
+ *   - Algoritmo de Goertzel: Sec. 8.11.3, pp. 377-383, Ecs. (8.68)-(8.74) y (8.78); Programa 8.20 (p. 382)
+ *   - Ejemplos de verificacion: 8.26 (p. 379), 8.27 (p. 381), 8.28 (p. 382)
+ *   - Seleccion del bin k: Ec. (8.79) (p. 383) y Ec. (4.21) (p. 98)
+ *   - Ventana Hanning: Ec. (4.32) (p. 110) */
 #ifndef R1_TONE_GOERTZEL_H
 #define R1_TONE_GOERTZEL_H
 #include <stdbool.h>
@@ -22,6 +29,15 @@ typedef struct { float buf[R1_N]; int n; r1_block_t out; } r1_goertzel_t;
 bool  r1_tones_init(void (*report)(const char *fmt, ...));
 float r1_tone_hz(int t);
 float r1_tone_bin(int t);               /* k = F*N/Fs */
+
+/* Ventana Hanning de [TJ13] Ec. (4.32): w[n] = 0.5 - 0.5 cos(2 pi n/(N-1)), n = 0..N-1. */
+float r1_window(int n);
+float r1_window_sum(void);              /* suma de w[n] = (N-1)/2 */
+
+/* Goertzel de un bin, tal como el Programa 8.20 (galg) de [TJ13]: procesa N+1 veces con x(N)=0 (Ec. 8.70),
+ * X(k) = v(N) - W_N^k v(N-1) (Ecs. 8.72-8.73) y |X|^2 con la Ec. (8.74). Sin ventana ni resta de media.
+ * Devuelve |X(k)|^2; re/im (opcionales) reciben X(k). */
+double r1_goertzel_dft(const float *x, int N, int k, double *re, double *im);
 
 void  r1_goertzel_reset(r1_goertzel_t *g);
 /* x en [-1,1] (puede traer DC). true cuando se completo un bloque (g->out valido). */

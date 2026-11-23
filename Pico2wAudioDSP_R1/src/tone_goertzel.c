@@ -1,3 +1,4 @@
+/* Goertzel y mapeo de tonos. Algoritmo segun Tan y Jiang (2013), Sec. 8.11.3 (pp. 377-383) y Programa 8.20 (p. 382). */
 #include <math.h>
 #include <string.h>
 #include "tone_goertzel.h"
@@ -7,6 +8,7 @@
 static const float TONE_HZ[R1_NTONES] = DSP_TONE_HZ_INIT;
 static double g_coef[R1_NTONES];     /* 2 cos(2 pi k / N) */
 static float  g_hann[R1_N];
+static double g_wsum = 0.0;          /* suma de la ventana, para la escala de amplitud */
 static bool   g_init = false;
 
 float r1_tone_hz(int t)  { return TONE_HZ[t]; }
@@ -27,9 +29,34 @@ bool r1_tones_init(void (*report)(const char *fmt, ...)) {
             if (report) report("  separacion campo %d - campo %d = %.0f Hz (minimo 150)\n", a + 1, b + 1, sep);
             if (sep < 150.0) ok = false;
         }
-    for (int n = 0; n < R1_N; n++) g_hann[n] = 0.5f * (1.0f - cosf((float)(TWO_PI * n / R1_N)));
+    g_wsum = 0.0;                            /* ventana Hanning, [TJ13] Ec. (4.32): denominador N-1 */
+    for (int n = 0; n < R1_N; n++) { g_hann[n] = (float)(0.5 - 0.5 * cos(TWO_PI * n / (R1_N - 1))); g_wsum += g_hann[n]; }
     g_init = true;
     return ok;
+}
+
+float r1_window(int n)      { return g_hann[n]; }
+float r1_window_sum(void)   { return (float)g_wsum; }
+
+/* Nucleo del Programa 8.20 de [TJ13]: v(n) = c v(n-1) - v(n-2) + x(n), n = 0..N, con x(N) = 0 (Ec. 8.70-8.71),
+ * v(-1) = v(-2) = 0. Despues, X(k) = v(N) - W_N^k v(N-1) (Ecs. 8.72-8.73) y
+ * |X(k)|^2 = v(N)^2 + v(N-1)^2 - c v(N) v(N-1) (Ec. 8.74). Doble precision para evitar deriva numerica. */
+static double goertzel_core(const float *x, int N, double c, double w0, double *re, double *im) {
+    double v1 = 0.0, v2 = 0.0;                      /* v(n-1), v(n-2) */
+    for (int n = 0; n <= N; n++) {
+        double xn = (n < N) ? (double)x[n] : 0.0;   /* x(N) = 0 */
+        double v0 = c * v1 - v2 + xn;
+        v2 = v1; v1 = v0;                           /* al salir: v1 = v(N), v2 = v(N-1) */
+    }
+    if (re) *re = v1 - cos(w0) * v2;                /* Re{v(N) - e^{-j w0} v(N-1)} */
+    if (im) *im = sin(w0) * v2;                     /* Im{...} = +sin(w0) v(N-1) */
+    double p = v1 * v1 + v2 * v2 - c * v1 * v2;     /* Ec. (8.74) */
+    return p > 0.0 ? p : 0.0;
+}
+
+double r1_goertzel_dft(const float *x, int N, int k, double *re, double *im) {
+    double w0 = TWO_PI * k / N;
+    return goertzel_core(x, N, 2.0 * cos(w0), w0, re, im);
 }
 
 void r1_goertzel_reset(r1_goertzel_t *g) { memset(g, 0, sizeof *g); }
@@ -45,22 +72,21 @@ bool r1_goertzel_push(r1_goertzel_t *g, float x) {
     float mean = (float)(sum / R1_N);
     g->out.mean = mean;
 
-    /* 2) ventana Hann + recursion de Goertzel: s0 = xw + c*s1 - s2 */
-    double s1[R1_NTONES] = {0}, s2[R1_NTONES] = {0};
+    /* 2) ventana Hanning ([TJ13] Ec. 4.32) sobre el bloque sin media; se guarda in situ */
     double e = 0.0;
     for (int i = 0; i < R1_N; i++) {
         float d = g->buf[i] - mean;
         e += (double)d * d;
-        double xw = (double)d * g_hann[i];
-        for (int t = 0; t < R1_NTONES; t++) { double s0 = xw + g_coef[t] * s1[t] - s2[t]; s2[t] = s1[t]; s1[t] = s0; }
+        g->buf[i] = d * g_hann[i];
     }
     g->out.rms = (float)sqrt(e / R1_N);
 
-    /* 3) |X(k)|^2 = s1^2 + s2^2 - c s1 s2 ; con Hann sum(w) = N/2 -> A = 4|X|/N */
+    /* 3) Goertzel por tono (Programa 8.20 / Ec. 8.74) y amplitud pico de un solo lado: A = 2 |X| / sum(w)
+     *    (Ec. 8.78 de [TJ13], con 2/N sustituido por 2/sum(w) para compensar la ventana). */
     for (int t = 0; t < R1_NTONES; t++) {
-        double p = s1[t] * s1[t] + s2[t] * s2[t] - g_coef[t] * s1[t] * s2[t];
-        if (p < 0.0) p = 0.0;
-        g->out.mag[t] = (float)(4.0 * sqrt(p) / R1_N);
+        double w0 = TWO_PI * (double)TONE_HZ[t] / DSP_FS_HZ;           /* = 2 pi k / N con k entero */
+        double p = goertzel_core(g->buf, R1_N, g_coef[t], w0, NULL, NULL);
+        g->out.mag[t] = (float)(2.0 * sqrt(p) / g_wsum);
     }
     return true;
 }

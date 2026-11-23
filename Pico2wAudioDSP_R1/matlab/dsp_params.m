@@ -1,5 +1,5 @@
 function P = dsp_params()
-%DSP_PARAMS  Parametros de la Revision 1, leidos de ../src/dsp_config.h.
+%DSP_PARAMS  Parametros de la Avance 1, leidos de ../src/dsp_config.h.
     here = fileparts(mfilename('fullpath'));
     txt  = fileread(fullfile(here, '..', 'src', 'dsp_config.h'));
     num  = @(name) str2double(regexp(txt, ['#define\s+' name '\s+\(?\s*(-?[0-9.]+)f?'], 'tokens', 'once'));

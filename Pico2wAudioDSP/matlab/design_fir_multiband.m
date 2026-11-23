@@ -1,5 +1,6 @@
 function [h, G] = design_fir_multiband(tones, Fs, M, halfbw)
 %DESIGN_FIR_MULTIBAND  FIR multibanda por el metodo de la ventana (REQ-AUD-04).
+%   Referencia: Tan y Jiang (2013), Digital Signal Processing, 2.a ed.: Sec. 7.2 (p. 219), 7.3 (p. 230), Ec. 4.31 (Hamming, p. 110).
 %   Para cada tono se toma la respuesta al impulso ideal de una banda [w1,w2]
 %   retardada M/2 (fase lineal), se enventana con Hamming y se SUMAN las bandas:
 %        h_k[n] = ( sin(w2 m) - sin(w1 m) ) / (pi m),   m = n - M/2

@@ -1,7 +1,7 @@
-# Pico2wAudioDSP_R1 — Revisión 1 del módulo DSP
+# Pico2wAudioDSP_R1 — Avance 1 del módulo DSP
 
 Adquisición determinista (MAX4466), mapeo de tonos, Goertzel y FFT de diagnóstico para la Pico 2 W.
-**Sin filtros ni ruido** (fases posteriores). El reporte formal está en `docs/Reporte_Revision1_DSP.pdf` (fuente y figuras en `docs/reporte/`; se regenera con `python3 docs/reporte/make_report.py`).
+**Sin filtros ni ruido** (fases posteriores). El reporte formal está en `docs/Reporte_Avance1_DSP.pdf` (fuente y figuras en `docs/reporte/`; se regenera con `python3 docs/reporte/make_report.py`). La carpeta limpia para entregar (solo reporte + código) se arma con `python3 docs/reporte/make_entrega.py` en `../Entrega_Avance1`.
 
 ## Cargar el firmware en la Pico 2 W
 **Opción rápida:** mantén BOOTSEL al conectar la Pico por USB y copia `firmware/Pico2wAudioDSP_R1.uf2` a la unidad `RP2350`.
@@ -42,8 +42,8 @@ MATLAB: `cd matlab; explain_goertzel` (Goertzel y bins paso a paso, figura en `m
 ## Estructura
 ```
 src/        main.c, audio_input.{c,h}, tone_goertzel.{c,h}, fft.{c,h}, dsp_config.h (Fs, tonos, N)
-host/       r1_test.c (prueba en PC), spectrum_viewer.py, Makefile
-matlab/     explain_goertzel.m, dsp_params.m
-docs/       Reporte_Revision1_DSP.pdf, reporte/ (fuente del reporte), r1_test_log.txt, figs/
+host/       r1_test.c (prueba en PC), r1_sim.c (simulación), spectrum_viewer.py, Makefile
+matlab/     explain_goertzel.m, galg.m (Programa 8.20), dsp_params.m
+docs/       Reporte_Avance1_DSP.pdf, reporte/ (fuente del reporte y make_entrega.py), r1_test_log.txt, r1_sim_log.txt, figs/
 firmware/   Pico2wAudioDSP_R1.uf2
 ```

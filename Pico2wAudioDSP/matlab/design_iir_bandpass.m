@@ -1,5 +1,7 @@
 function D = design_iir_bandpass(f0, bw, Fs, N)
 %DESIGN_IIR_BANDPASS  Pasabanda IIR desde prototipo analogico (REQ-AUD-05).
+%   Referencia: Tan y Jiang (2013), Digital Signal Processing, 2.a ed.: Sec. 8.2 (bilineal, p. 303), 8.2.1 (prototipo, p. 304),
+%   8.2.2 (prewarping, p. 308), 8.3.1 y 8.3.3 (Butterworth y pasabanda, pp. 318 y 331), 8.4 (cascada, p. 338).
 %   1) Butterworth pasabajas, Omega_c = 1:  p_i = exp(j*pi*(2i+N-1)/(2N))
 %   2) Prewarping de los bordes -3 dB:       Omega = (2/Ts) tan(w/2)
 %        Omega0^2 = Omega1*Omega2 ,  B = Omega2 - Omega1

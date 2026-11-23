@@ -1,5 +1,6 @@
 function [mag, praw] = goertzel_blocks(y, xraw, tones, Fs, N, explicit)
 %GOERTZEL_BLOCKS  Amplitud de cada tono por bloques de N muestras, ventana Hann (REQ-AUD-07).
+%   Referencia: Tan y Jiang (2013), Digital Signal Processing, 2.a ed.: Sec. 8.11.3 (pp. 377-383), Ec. 8.74, Programa 8.20 (p. 382).
 %   Goertzel:  s0 = xw + c s1 - s2 ,  c = 2 cos(2 pi f/Fs)
 %              |X|^2 = s1^2 + s2^2 - c s1 s2     (magnitud del bin DFT a la frecuencia f)
 %   Hann: suma de la ventana = N/2  =>  A = 4|X|/N.

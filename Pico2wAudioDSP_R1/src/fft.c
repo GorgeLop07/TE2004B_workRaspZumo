@@ -1,3 +1,4 @@
+/* FFT radix-2 por decimacion en el tiempo: [TJ13] Sec. 4.5.2 (pp. 128-130). Ver fft.h. */
 #include <math.h>
 #include "fft.h"
 
@@ -8,15 +9,19 @@ static uint16_t rev[R1_FFT_N];
 static float re[R1_FFT_N], im[R1_FFT_N];
 static float win_sum;
 
+unsigned r1_bitrev(unsigned v, int bits) {
+    unsigned r = 0;
+    for (int b = 0; b < bits; b++) { r = (r << 1) | (v & 1); v >>= 1; }
+    return r;
+}
+
 void r1_fft_init(void) {
     for (int k = 0; k < R1_FFT_N / 2; k++) { tw_re[k] = cosf(TWO_PI * k / R1_FFT_N); tw_im[k] = -sinf(TWO_PI * k / R1_FFT_N); }
     win_sum = 0.0f;
     for (int n = 0; n < R1_FFT_N; n++) {
-        win[n] = 0.5f - 0.5f * cosf(TWO_PI * n / R1_FFT_N);      /* Hann periodica */
-        win_sum += win[n];                                       /* = N/2 */
-        unsigned r = 0, v = n;                                   /* bit-reverso de log2(N) bits */
-        for (int b = 0; b < R1_FFT_LOG2N; b++) { r = (r << 1) | (v & 1); v >>= 1; }
-        rev[n] = (uint16_t)r;
+        win[n] = 0.5f - 0.5f * cosf(TWO_PI * n / (R1_FFT_N - 1));   /* Hanning, [TJ13] Ec. (4.32) */
+        win_sum += win[n];                                          /* = (N-1)/2 */
+        rev[n] = (uint16_t)r1_bitrev((unsigned)n, R1_FFT_LOG2N);    /* Tabla 4.2 */
     }
 }
 
@@ -26,7 +31,7 @@ void r1_fft_dbfs(const float *x, float *dbfs) {
     mean /= R1_FFT_N;
     for (int n = 0; n < R1_FFT_N; n++) { re[rev[n]] = (x[n] - mean) * win[n]; im[rev[n]] = 0.0f; }
 
-    /* 10 etapas de mariposas: u = a, v = W*b ; a' = u+v ; b' = u-v */
+    /* 10 etapas de mariposas, [TJ13] Ecs. (4.52) y (4.54): X(k) = G(k) + W^k H(k) ; X(k+N/2) = G(k) - W^k H(k) */
     for (int len = 2; len <= R1_FFT_N; len <<= 1) {
         int half = len >> 1, step = R1_FFT_N / len;
         for (int i = 0; i < R1_FFT_N; i += len)
@@ -39,7 +44,7 @@ void r1_fft_dbfs(const float *x, float *dbfs) {
             }
     }
     for (int k = 0; k < R1_FFT_BINS; k++) {
-        float A = 2.0f * sqrtf(re[k] * re[k] + im[k] * im[k]) / win_sum;   /* amplitud pico */
+        float A = 2.0f * sqrtf(re[k] * re[k] + im[k] * im[k]) / win_sum;   /* amplitud pico: 2|X|/sum(w) (cf. Ec. 4.19) */
         dbfs[k] = 20.0f * log10f(A + 1e-9f);
     }
 }

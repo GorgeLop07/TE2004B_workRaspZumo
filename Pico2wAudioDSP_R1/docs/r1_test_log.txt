@@ -2,9 +2,17 @@
   campo 1: 1000 Hz  k=40.000  coef=2cos(w0)=1.414214  w0=0.78540 rad
   campo 2: 1300 Hz  k=52.000  coef=2cos(w0)=1.044997  w0=1.02102 rad
   separacion campo 1 - campo 2 = 300 Hz (minimo 150)
+== Verificacion con el libro [TJ13] Tan y Jiang (2013) ==
+  Ej. 8.26: X(1) = -2.0000 +2.0000j, |X|^2 = 8.0000, A = sqrt(|X|^2)/N = 0.7071 (libro: -2+2j, 8, 0.7071)
+  Ej. 8.27: X(0) = 10.0000 +0.0000j, |X|^2 = 100.0000, A0 = 2.5000 (libro: 10, 100, 2.5)
+  Ej. 8.29: 2cos(2pi*22/205) = 1.5623, 2cos(2pi*31/205) = 1.1631 (libro: 1.5623, 1.1631)
+  Tabla 4.2: bit-reverso (3 bits) = 0 4 2 6 1 5 3 7 (libro: 0 4 2 6 1 5 3 7)
+  Ec. 4.32: sum w[n] = 159.5000 (esperado (N-1)/2 = 159.5)
+  Goertzel vs DFT directa (N=320, k=40): dif Re 3.28e-14, dif Im 8.27e-14
+  bloque (media + Hanning + Goertzel) vs DFT directa de los mismos datos: error relativo max 4.38e-08
 == REQ-AUD-07: Goertzel (Fs=8000, N=320, bloque 40 ms) ==
-  tono 1 (1000 Hz) A=0.50 -> Goertzel A_est=0.5000 (err 0.01 %), otro=0.00000
-  tono 2 (1300 Hz) A=0.50 -> Goertzel A_est=0.5000 (err 0.00 %), otro=0.00002
+  tono 1 (1000 Hz) A=0.50 -> Goertzel A_est=0.5000 (err 0.01 %), otro=0.00001
+  tono 2 (1300 Hz) A=0.50 -> Goertzel A_est=0.5000 (err 0.00 %), otro=0.00003
   tono 1 (1000 Hz) A=0.10 -> Goertzel A_est=0.1001 (err 0.11 %), otro=0.00000
   tono 2 (1300 Hz) A=0.10 -> Goertzel A_est=0.1000 (err 0.00 %), otro=0.00000
   tono 1 (1000 Hz) A=0.03 -> Goertzel A_est=0.0297 (err 0.87 %), otro=0.00000
@@ -12,11 +20,11 @@
   senal = silencio -> campo 0
   senal = A -> campo 1
   senal = B -> campo 2
-  tono de 1150 Hz (entre A y B, A=0.2): lectura campo1=0.00001 campo2=0.00001
+  tono de 1150 Hz (entre A y B, A=0.2): lectura campo1=0.00002 campo2=0.00002
   A=0.2 y B=0.1 a la vez -> 0.2000 y 0.1000
 == REQ-AUD-09: FFT 1024 puntos (dF = 7.812 Hz) ==
   tono 1 (1000 Hz, A=0.3 = -10.5 dBFS): pico en bin 128 = 1000.0 Hz, -10.46 dBFS
-  tono 2 (1300 Hz, A=0.3 = -10.5 dBFS): pico en bin 166 = 1296.9 Hz, -11.37 dBFS
+  tono 2 (1300 Hz, A=0.3 = -10.5 dBFS): pico en bin 166 = 1296.9 Hz, -11.36 dBFS
   FFT vs DFT directa (bins con > -80 dBFS): error max 0.0000 dB
 
 TODAS LAS PRUEBAS PASAN

@@ -1,4 +1,4 @@
-/* Parametros de la Revision 1 (adquisicion + Goertzel + FFT). Un solo lugar
+/* Parametros de la Avance 1 (adquisicion + Goertzel + FFT). Un solo lugar
  * para cambiar Fs, tonos o el tamano del bloque. */
 #ifndef DSP_CONFIG_H
 #define DSP_CONFIG_H

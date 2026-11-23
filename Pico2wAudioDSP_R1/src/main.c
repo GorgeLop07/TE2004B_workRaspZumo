@@ -1,4 +1,4 @@
-/* Revision 1 del modulo DSP (Pico 2 W + MAX4466)
+/* Avance 1 del modulo DSP (Pico 2 W + MAX4466)
  *   REQ-AUD-02  muestreo determinista (ADC por hardware + DMA)
  *   REQ-AUD-01  mapeo de tonos (separacion >= 150 Hz, k entero)
  *   REQ-AUD-07  Goertzel por bloque con ventana Hann
@@ -49,7 +49,7 @@ static void print_tones(void) {
 int main(void) {
     stdio_init_all();
     sleep_ms(3000);
-    printf("\n--- Revision 1: adquisicion + Goertzel + FFT (MAX4466 en GP%d, sin filtros ni ruido) ---\n", MIC_GPIO);
+    printf("\n--- Avance 1: adquisicion + Goertzel + FFT (MAX4466 en GP%d, sin filtros ni ruido) ---\n", MIC_GPIO);
     print_tones();
     r1_fft_init();
     audio_input_init(MIC_GPIO, DSP_FS_HZ);

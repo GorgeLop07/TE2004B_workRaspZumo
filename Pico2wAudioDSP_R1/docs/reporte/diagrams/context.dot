@@ -3,10 +3,10 @@ digraph G {
   graph [fontname="Liberation Serif", bgcolor="white", pad=0.15];
   node  [fontname="Liberation Serif", fontsize=13, shape=box, style="rounded,filled", fillcolor="#f2f5fa", color="#1a3a6b"];
   edge  [fontname="Liberation Serif", fontsize=11, color="#1a3a6b"];
-  fuente [label="Fuente de tonos\n(altavoz)"];
+  fuente [label="Fuente de tonos\n(bocina)"];
   mic    [label="Micrófono\nMAX4466"];
   sys    [label="Módulo DSP R1\nPico 2 W\n(adquisición, Goertzel,\nFFT)", shape=ellipse, fillcolor="#dfe8f6"];
-  op     [label="Operador\n(serial / visor PC)"];
+  op     [label="Nosotros\n(serial / visor PC)"];
   usb    [label="USB\n(energía)"];
   zumo   [label="Zumo 2040\n(CAN, fase posterior)", style="rounded,dashed", fillcolor="white", color="#888888", fontcolor="#666666"];
   fuente -> mic [label="sonido"];

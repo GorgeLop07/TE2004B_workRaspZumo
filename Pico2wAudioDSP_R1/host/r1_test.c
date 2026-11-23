@@ -1,4 +1,5 @@
-/* Prueba en PC de la Revision 1: mismo codigo de r1/ que corre en la Pico.
+/* Prueba en PC de la Avance 1: mismo codigo de src/ que corre en la Pico. Incluye la verificacion con los ejemplos
+ * numericos de Tan y Jiang (2013): Ejemplos 8.26, 8.27 y 8.29 (Goertzel) y Tabla 4.2 (bit-reverso).
  * Senal sintetica -> cuantizada a 12 bits como el ADC -> Goertzel y FFT. */
 #include <math.h>
 #include <stdarg.h>
@@ -31,6 +32,49 @@ int main(void) {
     printf("== REQ-AUD-01: tabla de tonos ==\n");
     CHECK(r1_tones_init(rep), "tonos no cumplen separacion/k entero");
 
+
+    printf("== Verificacion con el libro [TJ13] Tan y Jiang (2013) ==\n");
+    {   /* Ejemplo 8.26 (pp. 379-380) y 8.28 (p. 382): x = [1 2 3 4], k = 1 -> X(1) = -2 + j2, A = 0.7071 */
+        const float x[4] = {1, 2, 3, 4}; double re, im;
+        double p = r1_goertzel_dft(x, 4, 1, &re, &im);
+        printf("  Ej. 8.26: X(1) = %.4f %+.4fj, |X|^2 = %.4f, A = sqrt(|X|^2)/N = %.4f (libro: -2+2j, 8, 0.7071)\n", re, im, p, sqrt(p) / 4);
+        CHECK(fabs(re + 2.0) < 1e-9 && fabs(im - 2.0) < 1e-9 && fabs(p - 8.0) < 1e-9, "Ejemplo 8.26 de [TJ13]");
+        /* Ejemplo 8.27 (pp. 381-382): k = 0 -> X(0) = 10, |X|^2 = 100, A0 = 2.5 */
+        p = r1_goertzel_dft(x, 4, 0, &re, &im);
+        printf("  Ej. 8.27: X(0) = %.4f %+.4fj, |X|^2 = %.4f, A0 = %.4f (libro: 10, 100, 2.5)\n", re, im, p, sqrt(p) / 4);
+        CHECK(fabs(re - 10.0) < 1e-9 && fabs(im) < 1e-9 && fabs(p - 100.0) < 1e-9, "Ejemplo 8.27 de [TJ13]");
+        /* Ejemplo 8.29 (p. 385): fs = 8000, N = 205 -> coeficientes 2cos(2 pi 22/205) = 1.5623 y 2cos(2 pi 31/205) = 1.1631 */
+        double c22 = 2 * cos(2 * 3.14159265358979 * 22 / 205), c31 = 2 * cos(2 * 3.14159265358979 * 31 / 205);
+        printf("  Ej. 8.29: 2cos(2pi*22/205) = %.4f, 2cos(2pi*31/205) = %.4f (libro: 1.5623, 1.1631)\n", c22, c31);
+        CHECK(fabs(c22 - 1.5623) < 5e-5 && fabs(c31 - 1.1631) < 5e-5, "coeficientes del Ejemplo 8.29");
+        /* Tabla 4.2 (p. 126): bit-reverso de 8 puntos */
+        const unsigned tab[8] = {0, 4, 2, 6, 1, 5, 3, 7}; int okb = 1;
+        for (unsigned i = 0; i < 8; i++) if (r1_bitrev(i, 3) != tab[i]) okb = 0;
+        printf("  Tabla 4.2: bit-reverso (3 bits) = %u %u %u %u %u %u %u %u (libro: 0 4 2 6 1 5 3 7)\n", r1_bitrev(0,3), r1_bitrev(1,3), r1_bitrev(2,3), r1_bitrev(3,3), r1_bitrev(4,3), r1_bitrev(5,3), r1_bitrev(6,3), r1_bitrev(7,3));
+        CHECK(okb, "Tabla 4.2 de [TJ13]");
+        /* Ventana Hanning Ec. (4.32): sum w = (N-1)/2 */
+        printf("  Ec. 4.32: sum w[n] = %.4f (esperado (N-1)/2 = %.1f)\n", r1_window_sum(), (R1_N - 1) / 2.0);
+        CHECK(fabs(r1_window_sum() - (R1_N - 1) / 2.0) < 1e-2, "suma de la ventana");
+    }
+    {   /* Goertzel de un bin = DFT directa (N = 320, k = 40) y bloque completo = DFT directa de los datos con ventana */
+        static float xr[R1_N]; srand(7);
+        for (int i = 0; i < R1_N; i++) xr[i] = (float)rand() / RAND_MAX - 0.5f;
+        double re, im, p = r1_goertzel_dft(xr, R1_N, 40, &re, &im), dr = 0, di = 0;
+        for (int i = 0; i < R1_N; i++) { dr += xr[i] * cos(6.283185307179586 * 40 * i / R1_N); di -= xr[i] * sin(6.283185307179586 * 40 * i / R1_N); }
+        printf("  Goertzel vs DFT directa (N=320, k=40): dif Re %.2e, dif Im %.2e\n", fabs(re - dr), fabs(im - di));
+        CHECK(fabs(re - dr) < 1e-9 && fabs(im - di) < 1e-9 && fabs(p - (dr * dr + di * di)) < 1e-6, "Goertzel contra DFT directa");
+        r1_goertzel_t g; r1_goertzel_reset(&g);
+        for (int i = 0; i < R1_N; i++) r1_goertzel_push(&g, xr[i]);
+        double mean = 0; for (int i = 0; i < R1_N; i++) mean += xr[i]; mean /= R1_N;
+        double maxrel = 0;
+        for (int t = 0; t < R1_NTONES; t++) {
+            double kk = r1_tone_bin(t), a = 0, b = 0;
+            for (int i = 0; i < R1_N; i++) { double v = (xr[i] - mean) * r1_window(i); a += v * cos(6.283185307179586 * kk * i / R1_N); b -= v * sin(6.283185307179586 * kk * i / R1_N); }
+            double ref = 2.0 * sqrt(a * a + b * b) / r1_window_sum(), rel = fabs(g.out.mag[t] - ref) / ref; if (rel > maxrel) maxrel = rel;
+        }
+        printf("  bloque (media + Hanning + Goertzel) vs DFT directa de los mismos datos: error relativo max %.2e\n", maxrel);
+        CHECK(maxrel < 1e-5, "bloque de Goertzel contra DFT directa con ventana");
+    }
     printf("== REQ-AUD-07: Goertzel (Fs=%d, N=%d, bloque %d ms) ==\n", DSP_FS_HZ, R1_N, 1000 * R1_N / DSP_FS_HZ);
     float thr[R1_NTONES] = { 0.02f, 0.02f }, mag[R1_NTONES], rms;
     const float amps[] = { 0.5f, 0.1f, 0.03f };
@@ -83,7 +127,7 @@ int main(void) {
         double xr = 0, xi = 0, s = 0, m = 0;
         for (int i = 0; i < R1_FFT_N; i++) m += x[i];
         m /= R1_FFT_N;
-        for (int i = 0; i < R1_FFT_N; i++) { double w = 0.5 - 0.5 * cos(6.283185307179586 * i / R1_FFT_N); s += w; xr += (x[i] - m) * w * cos(6.283185307179586 * k * i / R1_FFT_N); xi -= (x[i] - m) * w * sin(6.283185307179586 * k * i / R1_FFT_N); }
+        for (int i = 0; i < R1_FFT_N; i++) { double w = 0.5 - 0.5 * cos(6.283185307179586 * i / (R1_FFT_N - 1)); s += w; xr += (x[i] - m) * w * cos(6.283185307179586 * k * i / R1_FFT_N); xi -= (x[i] - m) * w * sin(6.283185307179586 * k * i / R1_FFT_N); }
         double ref = 20 * log10(2 * sqrt(xr * xr + xi * xi) / s + 1e-9);
         if (ref > -80 && fabs(ref - db[k]) > maxd) maxd = fabs(ref - db[k]);
     }

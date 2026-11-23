@@ -15,35 +15,36 @@ for i = 1:numel(T)
             ternary(abs(k-round(k))<1e-9, 'k ENTERO: sin fuga', 'k NO entero: habria fuga'));
 end
 
-fprintf('\n=== PASO 2: Goertzel a mano con un ejemplo diminuto (N=8, tono de 1 ciclo, k=1) ===\n');
-n8 = 8; k8 = 1; x8 = cos(2*pi*k8*(0:n8-1)/n8);  c8 = 2*cos(2*pi*k8/n8);
-s = zeros(1,n8); s1 = 0; s2 = 0;
-for n = 1:n8
-    s(n) = x8(n) + c8*s1 - s2;        % s[n] = x[n] + c s[n-1] - s[n-2]
-    s2 = s1; s1 = s(n);
+fprintf('\n=== PASO 2: Goertzel a mano, ejemplos 8.26 y 8.27 del libro (Tan y Jiang, 2013, pp. 379-382) ===\n');
+fprintf('Referencia: Sec. 8.11.3 (pp. 377-383), Ecs. (8.70)-(8.74); funcion galg.m = Programa 8.20 (p. 382).\n');
+xb = [1 2 3 4];  nb = 4;
+for kb = [1 0]
+    cb = 2*cos(2*pi*kb/nb);  v = zeros(1, nb+3);  xe = [xb 0];            % x(N) = 0, v(-1) = v(-2) = 0
+    for n = 1:nb+1, v(n+2) = cb*v(n+1) - v(n) + xe(n); end                  % v(n) = c v(n-1) - v(n-2) + x(n)
+    [Xg, Ag] = galg(xb, kb);
+    fprintf('k = %d, N = %d, c = 2cos(2*pi*k/N) = %.4f\n', kb, nb, cb);
+    fprintf('  x(n)   = %s 0 (x(N)=0)\n', sprintf('%6.2f', xb));
+    fprintf('  v(n)   = %s   (n = 0..N)\n', sprintf('%6.2f', v(3:end)));
+    fprintf('  |X(k)|^2 = v(N)^2 + v(N-1)^2 - c v(N) v(N-1) = %.4f ;  X(k) = %.4f %+.4fj ;  A = |X|/N = %.4f  (galg)\n', ...
+            v(end)^2 + v(end-1)^2 - cb*v(end)*v(end-1), real(Xg), imag(Xg), Ag);
 end
-fprintf('c = 2cos(2*pi*k/N) = %.4f\n', c8);
-fprintf('x[n] = %s\n', sprintf('%7.3f', x8));
-fprintf('s[n] = %s\n', sprintf('%7.3f', s));
-sN = s(end); sN1 = s(end-1);
-X2 = sN^2 + sN1^2 - c8*sN*sN1;
-fprintf('|X(k)|^2 = s[N]^2 + s[N-1]^2 - c*s[N]*s[N-1] = %.3f -> |X| = %.3f = N/2 -> A = 2|X|/N = %.3f\n', X2, sqrt(X2), 2*sqrt(X2)/n8);
+fprintf('El libro da: k=1 -> X = -2+2j, |X|^2 = 8, A = 0.7071 (single-sided 1.4142);  k=0 -> X = 10, |X|^2 = 100, A = 2.5.\n');
 
-fprintf('\n=== PASO 3: nuestro caso real (Hann, N=%d) -> Goertzel vs DFT directa vs fft ===\n', N);
+fprintf('\n=== PASO 3: nuestro caso real (Hanning Ec. 4.32, N=%d) -> Goertzel vs DFT directa vs fft ===\n', N);
 A = [0.30 0.15];  dc = 0.03;                           % amplitudes de A y B y offset del ADC
 n = (0:N-1);
 x = dc + A(1)*sin(2*pi*T(1)*n/Fs + 0.4) + A(2)*sin(2*pi*T(2)*n/Fs + 1.1);
 xq = round((x*2048))/2048;                              % cuantizado a 12 bits como el ADC
 xz = xq - mean(xq);                                     % se resta la media del bloque
-w  = 0.5 - 0.5*cos(2*pi*n/N);                           % Hann
+w  = 0.5 - 0.5*cos(2*pi*n/(N-1));                       % Hanning, Ec. (4.32) del libro (p. 110)
 Xfft = fft(xz .* w);
 fprintf('%-10s %-10s %-18s %-18s %-18s\n', 'campo', 'amp real', 'Goertzel (a mano)', 'DFT directa', 'fft()');
 for i = 1:numel(T)
     k = round(T(i)*N/Fs);
     a_g = local_goertzel(xz .* w, k, N);                % recursion
     Xk  = sum((xz .* w) .* exp(-1j*2*pi*k*n/N));        % definicion de la DFT en un bin
-    a_d = 4*abs(Xk)/N;
-    a_f = 4*abs(Xfft(k+1))/N;                           % +1: MATLAB indexa desde 1
+    a_d = 2*abs(Xk)/sum(w);
+    a_f = 2*abs(Xfft(k+1))/sum(w);                           % +1: MATLAB indexa desde 1
     fprintf('%-10d %-10.3f %-18.5f %-18.5f %-18.5f\n', i, A(i), a_g, a_d, a_f);
 end
 fprintf('Costo: Goertzel = %d MAC por tono y bloque; DFT directa = %d multiplicaciones complejas por bin.\n', N, N);
@@ -64,7 +65,7 @@ legend('Location','northwest'); text(0.02,0.04,'en resonancia s[n] crece sin lim
 
 % (2) la regla de bins sobre la senal real
 subplot(2,2,2); hold on; grid on;
-kk = 0:N/2;  Ak = 4*abs(Xfft(kk+1))/N;
+kk = 0:N/2;  Ak = 2*abs(Xfft(kk+1))/sum(w);
 stem(kk*Fs/N, 20*log10(Ak+1e-9), 'Marker','.', 'BaseValue', -120);
 for i = 1:numel(T), xline(T(i), 'r--', sprintf('campo %d', i)); end
 xlabel('Frecuencia del bin  f = k Fs/N  [Hz]'); ylabel('amplitud [dBFS]'); ylim([-120 0]);
@@ -98,14 +99,16 @@ fprintf('  guardada: %s\n', fullfile(here,'out','m10_goertzel.png'));
 close(fig);
 
 function a = local_goertzel(xw, k, N)
-% Goertzel de UN bin sobre un bloque ya ventaneado. Devuelve la amplitud pico para Hann (A = 4|X|/N).
-    c = 2*cos(2*pi*k/N);  s1 = 0; s2 = 0;
-    for m = 1:N
-        s0 = xw(m) + c*s1 - s2;      % recursion de Goertzel
+% Goertzel de UN bin sobre un bloque ya ventaneado (Programa 8.20 del libro: N+1 iteraciones, x(N)=0).
+% Devuelve la amplitud pico de un solo lado A = 2|X|/sum(w) (cf. Ec. 8.78, compensando la ventana).
+    c = 2*cos(2*pi*k/N);  s1 = 0; s2 = 0;  xe = [xw(:).' 0];
+    for m = 1:N+1
+        s0 = xe(m) + c*s1 - s2;      % v(n) = c v(n-1) - v(n-2) + x(n), Ec. (8.71)
         s2 = s1; s1 = s0;
     end
-    p = s1^2 + s2^2 - c*s1*s2;       % |X(k)|^2
-    a = 4*sqrt(max(p,0))/N;
+    p = s1^2 + s2^2 - c*s1*s2;       % |X(k)|^2, Ec. (8.74)
+    wv = 0.5 - 0.5*cos(2*pi*(0:N-1)/(N-1));
+    a = 2*sqrt(max(p,0))/sum(wv);
 end
 
 function s = ternary(c, a, b)

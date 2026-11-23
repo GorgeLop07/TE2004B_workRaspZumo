@@ -1,4 +1,9 @@
-/* Diseno de filtros desde primeros principios (REQ-AUD-04 / 05).
+/* Referencia: Tan, L. y Jiang, J. (2013). Digital Signal Processing: Fundamentals and Applications (2.a ed.), Academic Press.
+ *   FIR por el metodo de la ventana: Sec. 7.2 (p. 219) y 7.3 (p. 230); ventana Hamming: Ec. 4.31 (p. 110)
+ *   IIR: transformacion bilineal y prewarping: Sec. 8.2 (p. 303), 8.2.1 (p. 304), 8.2.2 (p. 308), 8.2.3 (p. 314)
+ *        Butterworth (prototipo pasabajas): Sec. 8.3.1 (p. 318); pasabanda: Sec. 8.3.3 (p. 331)
+ *        cascada de biquads: Sec. 8.4 (p. 338); invarianza al impulso (comparacion): Sec. 8.6 (p. 345)
+ * Diseno de filtros desde primeros principios (REQ-AUD-04 / 05).
  * Sin cajas negras: nada de butter/fir1/designfilt/scipy.signal. Solo
  * ecuaciones explicitas, en doble precision, para ejecutarse en la PC.
  * El firmware solo recibe los coeficientes ya calculados (dsp_coeffs.h). */

@@ -1,4 +1,4 @@
-# Prueba en PC de la Revision 1 (mismo codigo de src/ que corre en la Pico)
+# Prueba en PC de la Avance 1 (mismo codigo de src/ que corre en la Pico)
 CC = gcc
 r1_test: r1_test.c ../src/tone_goertzel.c ../src/fft.c ../src/tone_goertzel.h ../src/fft.h ../src/dsp_config.h
 	$(CC) -std=c11 -O2 -Wall -Wextra -I../src -o r1_test r1_test.c ../src/tone_goertzel.c ../src/fft.c -lm

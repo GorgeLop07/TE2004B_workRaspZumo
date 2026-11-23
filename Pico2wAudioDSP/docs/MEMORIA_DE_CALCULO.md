@@ -196,3 +196,19 @@ Flash: coeficientes FIR 1028 B, IIR 80 B; RAM de la ventana Hann 1600 B. Presupu
 * No se probó el micrófono real ni el firmware en la placa (sí compila sin avisos); el pin GP29 es dudoso (ver README).
 * El banco de pruebas supone ruido ambiente de nivel fijo y ADC ideal de 12 bits (cuantiza y recorta, sin ruido analógico del MAX4466 ni respuesta del altavoz).
 * La compuerta de SNR usa la potencia total del bloque, así que se sesga con ruido de muy baja frecuencia dominante.
+
+## 7. Referencias
+
+Tan, L. y Jiang, J. (2013). *Digital Signal Processing: Fundamentals and Applications* (2.ª ed.). Academic Press. Páginas impresas del libro:
+
+| Tema | Ubicación | Archivo del proyecto |
+|---|---|---|
+| FIR por ventana (Fourier / ventana), Hamming | Sec. 7.2 (p. 219), 7.3 (p. 230), Ec. 4.31 (p. 110) | `dsp/dsp_design.hpp`, `matlab/design_fir_multiband.m` |
+| FIR transversal, fase lineal | Sec. 7.7.1–7.7.2 (pp. 280–281) | `dsp/dsp_runtime.c` (`dsp_fir_step`) |
+| IIR: prototipo, bilineal, prewarping, Butterworth, pasabanda, cascada | Sec. 8.2 (p. 303), 8.2.1 (p. 304), 8.2.2 (p. 308), 8.3.1 (p. 318), 8.3.3 (p. 331), 8.4 (p. 338) | `dsp/dsp_design.hpp`, `matlab/design_iir_bandpass.m` |
+| Invarianza al impulso (comparación) | Sec. 8.6 (p. 345) | `matlab/explain_iir.m` |
+| Biquads en forma directa II | Sec. 8.8.1–8.8.2 (pp. 358–361) | `dsp/dsp_runtime.c` (`dsp_iir_step`) |
+| Goertzel | Sec. 8.11.3 (pp. 377–383), Ec. 8.74, Programa 8.20 | `dsp/dsp_runtime.c`, `matlab/goertzel_blocks.m` |
+| Ventana Hann, espectro de amplitud, bin f = k·fs/N | Ecs. 4.19–4.21, 4.32 (pp. 97–98, 110) | `dsp/dsp_runtime.c` |
+
+Nota: en este proyecto la ventana Hann es periódica (denominador N) y la recursión de Goertzel usa N muestras. El proyecto de la Revisión 1 (`Pico2wAudioDSP_R1`) usa la Ec. 4.32 tal cual (denominador N − 1) y el Programa 8.20 con N + 1 iteraciones, y reproduce los Ejemplos 8.26–8.29 del libro.

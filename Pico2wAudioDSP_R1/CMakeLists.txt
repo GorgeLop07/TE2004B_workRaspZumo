@@ -26,7 +26,7 @@ project(Pico2wAudioDSP_R1 C CXX ASM)
 
 pico_sdk_init()
 
-# Revision 1: adquisicion + Goertzel + FFT. Sin filtros, sin ruido, sin CAN.
+# Avance 1: adquisicion + Goertzel + FFT. Sin filtros, sin ruido, sin CAN.
 add_executable(Pico2wAudioDSP_R1
     src/main.c
     src/audio_input.c

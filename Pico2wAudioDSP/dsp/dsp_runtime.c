@@ -1,3 +1,12 @@
+/* Referencia: Tan, L. y Jiang, J. (2013). Digital Signal Processing: Fundamentals and Applications
+ * (2.a ed.). Academic Press.  Los bloques de este archivo siguen sus algoritmos:
+ *   - Bloqueador de DC y filtros de forma directa: Sec. 6.6 (pp. 192-196), Sec. 8.8.1 (p. 358)
+ *   - FIR transversal con coeficientes simetricos (fase lineal): Sec. 7.7.1-7.7.2 (pp. 280-281)
+ *   - IIR en cascada de biquads, forma directa II: Sec. 8.4 (p. 338), Sec. 8.8.2 (p. 361)
+ *   - Goertzel (|X(k)|^2 = v(N)^2 + v(N-1)^2 - c v(N) v(N-1)): Sec. 8.11.3, Ec. 8.74 (pp. 377-383), Programa 8.20
+ *   - Ventana Hann: Ec. 4.32 (p. 110); amplitud/bin f = k fs/N: Ecs. 4.19-4.21 (pp. 97-98)
+ * Nota: aqui la ventana Hann es periodica (denominador N) y la recursion usa N muestras; el proyecto R1
+ * (Pico2wAudioDSP_R1) usa la Ec. 4.32 tal cual y el Programa 8.20 con N+1 iteraciones. */
 #include <math.h>
 #include <string.h>
 #include "dsp_runtime.h"
