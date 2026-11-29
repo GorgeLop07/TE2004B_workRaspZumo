@@ -29,6 +29,7 @@ Bitrate 500 kbps, cristal de 8 MHz en el MCP2515, ID estándar de 11 bits, Pico 
 | ID | Nombre | DLC | Bytes |
 |---|---|---|---|
 | `0x101` | LP_DATA | 8 | D0-D1 `x` [mm] int16, D2-D3 `y` [mm] int16, D4-D5 `angle` [0.1°] int16, D6 `status`, D7 `seq` |
+| `0x102` | AUDIO_CMD | 4 | D0 campo (1 = 700 Hz, 2 = 1000 Hz), D1 SNR estimada [dB] int8, D2 amplitud [1/255], D3 `seq`. Lo manda `Pico2wAudioDSP/` al detectar un comando de voz/tono. |
 
 Big-endian. `status`: bit0 = marcador visto al menos una vez, bit1 = dato fresco (< 500 ms).
 `seq` aumenta con cada dato nuevo de la cámara.
