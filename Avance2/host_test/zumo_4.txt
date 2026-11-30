@@ -1,0 +1,2314 @@
+[CAN_MONITOR] CAN=fresh frames=204 pose_frames=204 can_age=30ms seq=103 | x=-424 y=198 ang=90.0 st=0x03 | dist_to_P14=98 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=FE 58 00 C6 03 84 03 68 
+RX POSE x=-424 mm y=198 mm angle=90.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=FE 58 00 C6 03 84 03 68 
+RX POSE x=-424 mm y=198 mm angle=90.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=FE 58 00 C6 03 84 03 68 
+RX POSE x=-424 mm y=198 mm angle=90.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 69 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=105
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 69 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=105
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 6A 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 6B 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=107
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 6B 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=107
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 6C 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 6C 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 6D 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=109
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 8E 03 6E 
+RX POSE x=-426 mm y=198 mm angle=91.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 8E 03 6E 
+RX POSE x=-426 mm y=198 mm angle=91.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 8E 03 6E 
+RX POSE x=-426 mm y=198 mm angle=91.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 8E 03 6E 
+RX POSE x=-426 mm y=198 mm angle=91.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 6F 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 8E 03 70 
+RX POSE x=-425 mm y=199 mm angle=91.0 deg status=0x03 seq=112
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 8E 03 70 
+RX POSE x=-425 mm y=199 mm angle=91.0 deg status=0x03 seq=112
+RX ID=0x101 DLC=8 Data=FE 58 00 C8 03 84 03 71 
+RX POSE x=-424 mm y=200 mm angle=90.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=FE 58 00 C8 03 84 03 71 
+RX POSE x=-424 mm y=200 mm angle=90.0 deg status=0x03 seq=113
+[CAN_MONITOR] CAN=fresh frames=224 pose_frames=224 can_age=20ms seq=113 | x=-424 y=200 ang=90.0 st=0x03 | dist_to_P14=100 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=FE 58 00 C8 03 84 03 71 
+RX POSE x=-424 mm y=200 mm angle=90.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=FE 58 00 C8 03 84 03 71 
+RX POSE x=-424 mm y=200 mm angle=90.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=FE 58 00 C8 03 84 03 71 
+RX POSE x=-424 mm y=200 mm angle=90.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 74 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 74 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 74 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 74 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=FE 58 00 C6 03 84 03 75 
+RX POSE x=-424 mm y=198 mm angle=90.0 deg status=0x03 seq=117
+RX ID=0x101 DLC=8 Data=FE 56 00 C5 03 7A 03 76 
+RX POSE x=-426 mm y=197 mm angle=89.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=FE 56 00 C5 03 7A 03 76 
+RX POSE x=-426 mm y=197 mm angle=89.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 77 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 77 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 77 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 77 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 77 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 78 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=FE 58 00 C8 03 84 03 7A 
+RX POSE x=-424 mm y=200 mm angle=90.0 deg status=0x03 seq=122
+RX ID=0x101 DLC=8 Data=FE 58 00 C8 03 84 03 7A 
+RX POSE x=-424 mm y=200 mm angle=90.0 deg status=0x03 seq=122
+RX ID=0x101 DLC=8 Data=FE 58 00 C8 03 84 03 7A 
+RX POSE x=-424 mm y=200 mm angle=90.0 deg status=0x03 seq=122
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 7B 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=123
+[CAN_MONITOR] CAN=fresh frames=244 pose_frames=244 can_age=10ms seq=123 | x=-425 y=199 ang=90.0 st=0x03 | dist_to_P14=99 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=FE 56 00 C9 03 84 03 7C 
+RX POSE x=-426 mm y=201 mm angle=90.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=FE 56 00 C9 03 84 03 7C 
+RX POSE x=-426 mm y=201 mm angle=90.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 7D 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 7D 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 7E 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=126
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 7A 03 7F 
+RX POSE x=-425 mm y=198 mm angle=89.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 7A 03 7F 
+RX POSE x=-425 mm y=198 mm angle=89.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 80 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=128
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 80 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=128
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 80 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=128
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 81 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 81 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 81 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 81 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 81 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 81 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 84 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=132
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 85 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 85 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 86 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=134
+[CAN_MONITOR] CAN=fresh frames=264 pose_frames=264 can_age=0ms seq=134 | x=-425 y=200 ang=90.0 st=0x03 | dist_to_P14=100 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 86 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 86 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 86 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 86 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 88 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 88 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 88 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 88 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 8A 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=138
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 8B 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=139
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 7A 03 8C 
+RX POSE x=-426 mm y=198 mm angle=89.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 7A 03 8C 
+RX POSE x=-426 mm y=198 mm angle=89.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 7A 03 8C 
+RX POSE x=-426 mm y=198 mm angle=89.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 7A 03 8C 
+RX POSE x=-426 mm y=198 mm angle=89.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=FE 57 00 C5 03 7A 03 8D 
+RX POSE x=-425 mm y=197 mm angle=89.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=FE 57 00 C5 03 7A 03 8D 
+RX POSE x=-425 mm y=197 mm angle=89.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 8E 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=142
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 8E 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=142
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 8E 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=142
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 8E 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=142
+[CAN_MONITOR] CAN=fresh frames=284 pose_frames=284 can_age=0ms seq=142 | x=-425 y=198 ang=90.0 st=0x03 | dist_to_P14=98 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 90 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 91 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=145
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 92 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=146
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 92 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=146
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 92 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=146
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 92 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=146
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 92 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=146
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 92 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=146
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 94 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=148
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 94 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=148
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 94 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=148
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 94 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=148
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 96 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 97 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=151
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 97 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=151
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 98 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 98 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 99 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=153
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 9A 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=154
+[CAN_MONITOR] CAN=fresh frames=303 pose_frames=303 can_age=40ms seq=154 | x=-425 y=198 ang=90.0 st=0x03 | dist_to_P14=98 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 9A 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=154
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 8E 03 9B 
+RX POSE x=-425 mm y=198 mm angle=91.0 deg status=0x03 seq=155
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 8E 03 9B 
+RX POSE x=-425 mm y=198 mm angle=91.0 deg status=0x03 seq=155
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 8E 03 9B 
+RX POSE x=-425 mm y=198 mm angle=91.0 deg status=0x03 seq=155
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 8E 03 9B 
+RX POSE x=-425 mm y=198 mm angle=91.0 deg status=0x03 seq=155
+RX ID=0x101 DLC=8 Data=FE 58 00 C7 03 84 03 9C 
+RX POSE x=-424 mm y=199 mm angle=90.0 deg status=0x03 seq=156
+RX ID=0x101 DLC=8 Data=FE 56 00 C9 03 84 03 9D 
+RX POSE x=-426 mm y=201 mm angle=90.0 deg status=0x03 seq=157
+RX ID=0x101 DLC=8 Data=FE 56 00 C9 03 84 03 9D 
+RX POSE x=-426 mm y=201 mm angle=90.0 deg status=0x03 seq=157
+RX ID=0x101 DLC=8 Data=FE 56 00 C9 03 84 03 9D 
+RX POSE x=-426 mm y=201 mm angle=90.0 deg status=0x03 seq=157
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 9E 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 9E 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 9E 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 9E 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 A1 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=161
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 A1 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=161
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 A2 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 A2 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 A2 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 A2 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 A2 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=162
+[CAN_MONITOR] CAN=fresh frames=323 pose_frames=323 can_age=30ms seq=162 | x=-426 y=200 ang=90.0 st=0x03 | dist_to_P14=100 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=FE 56 00 C8 03 84 03 A2 
+RX POSE x=-426 mm y=200 mm angle=90.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=FE 58 00 C7 03 84 03 A5 
+RX POSE x=-424 mm y=199 mm angle=90.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=FE 58 00 C7 03 84 03 A5 
+RX POSE x=-424 mm y=199 mm angle=90.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 A6 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=166
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 A6 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=166
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 A6 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=166
+RX ID=0x101 DLC=8 Data=FE 57 00 C9 03 84 03 A7 
+RX POSE x=-425 mm y=201 mm angle=90.0 deg status=0x03 seq=167
+RX ID=0x101 DLC=8 Data=FE 57 00 C9 03 84 03 A7 
+RX POSE x=-425 mm y=201 mm angle=90.0 deg status=0x03 seq=167
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 A8 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=168
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 A9 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 A9 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 AA 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=170
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 AA 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=170
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 8E 03 AB 
+RX POSE x=-425 mm y=199 mm angle=91.0 deg status=0x03 seq=171
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 8E 03 AB 
+RX POSE x=-425 mm y=199 mm angle=91.0 deg status=0x03 seq=171
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 8E 03 AB 
+RX POSE x=-425 mm y=199 mm angle=91.0 deg status=0x03 seq=171
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 8E 03 AC 
+RX POSE x=-425 mm y=199 mm angle=91.0 deg status=0x03 seq=172
+RX ID=0x101 DLC=8 Data=FE 58 00 C7 03 84 03 AD 
+RX POSE x=-424 mm y=199 mm angle=90.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=FE 58 00 C7 03 84 03 AD 
+RX POSE x=-424 mm y=199 mm angle=90.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=FE 58 00 C7 03 84 03 AE 
+RX POSE x=-424 mm y=199 mm angle=90.0 deg status=0x03 seq=174
+[CAN_MONITOR] CAN=fresh frames=343 pose_frames=343 can_age=20ms seq=174 | x=-424 y=199 ang=90.0 st=0x03 | dist_to_P14=99 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 AF 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 AF 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 AF 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 AF 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 AF 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 7A 03 B1 
+RX POSE x=-426 mm y=198 mm angle=89.0 deg status=0x03 seq=177
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 7A 03 B1 
+RX POSE x=-426 mm y=198 mm angle=89.0 deg status=0x03 seq=177
+RX ID=0x101 DLC=8 Data=FE 56 00 C6 03 7A 03 B1 
+RX POSE x=-426 mm y=198 mm angle=89.0 deg status=0x03 seq=177
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B2 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=178
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 8E 03 B3 
+RX POSE x=-425 mm y=199 mm angle=91.0 deg status=0x03 seq=179
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 8E 03 B3 
+RX POSE x=-425 mm y=199 mm angle=91.0 deg status=0x03 seq=179
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B4 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B4 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B5 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=181
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B5 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=181
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B5 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=181
+RX ID=0x101 DLC=8 Data=FE 57 00 C5 03 84 03 B6 
+RX POSE x=-425 mm y=197 mm angle=90.0 deg status=0x03 seq=182
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B7 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=183
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B7 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=183
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 B8 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=184
+[CAN_MONITOR] CAN=fresh frames=363 pose_frames=363 can_age=10ms seq=184 | x=-425 y=199 ang=90.0 st=0x03 | dist_to_P14=99 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=FE 57 00 C7 03 84 03 B8 
+RX POSE x=-425 mm y=199 mm angle=90.0 deg status=0x03 seq=184
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B9 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=185
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 B9 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=185
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 BA 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=186
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 BB 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=187
+RX ID=0x101 DLC=8 Data=FE 57 00 C8 03 84 03 BB 
+RX POSE x=-425 mm y=200 mm angle=90.0 deg status=0x03 seq=187
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 BC 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=188
+RX ID=0x101 DLC=8 Data=FE 57 00 C6 03 84 03 BC 
+RX POSE x=-425 mm y=198 mm angle=90.0 deg status=0x03 seq=188
+[key 'g' received, state=CAN_MONITOR]
+Go to gray centre requested.
+Path to the gray centre (50,-580): 912 mm. Turning toward it, then driving.
+RUNNING PIVOT next=P1 seq=189 seq_age=0ms x=-425 y=199 s=0/912 xte=1 alpha=-148.9 k=0.0000 v=1500 enc=0,0 trim=0,0 cmd=1150,-1150
+RUNNING PIVOT next=P1 seq=191 seq_age=0ms x=-425 y=198 s=0/912 xte=0 alpha=-145.6 k=0.0000 v=1500 enc=33,-38 trim=0,0 cmd=1150,-1150
+[RUNNING] CAN=fresh frames=382 pose_frames=382 can_age=40ms seq=193 | x=-425 y=198 ang=80.0 st=0x03 | dist_to_P14=98 | idx=0/54 | to-centre audio=none gray=0 odom=(-1,0) | last_stop=none yet
+RUNNING PIVOT next=P1 seq=194 seq_age=0ms x=-425 y=197 s=0/912 xte=1 alpha=-133.3 k=0.0000 v=1500 enc=49,-52 trim=0,0 cmd=1150,-1150
+RUNNING PIVOT next=P1 seq=197 seq_age=0ms x=-425 y=197 s=0/912 xte=1 alpha=-123.3 k=0.0000 v=1500 enc=34,-31 trim=0,0 cmd=1150,-1150
+RUNNING PIVOT next=P1 seq=199 seq_age=0ms x=-427 y=195 s=0/912 xte=4 alpha=-113.9 k=0.0000 v=1500 enc=40,-44 trim=0,0 cmd=1150,-1150
+RUNNING PIVOT next=P1 seq=203 seq_age=0ms x=-432 y=195 s=0/912 xte=8 alpha=-96.8 k=0.0000 v=1500 enc=72,-64 trim=0,0 cmd=1150,-1150
+[RUNNING] CAN=fresh frames=402 pose_frames=402 can_age=40ms seq=203 | x=-432 y=195 ang=42.0 st=0x03 | dist_to_P14=96 | idx=0/54 | to-centre audio=none gray=0 odom=(-1,-0) | last_stop=none yet
+RUNNING PIVOT next=P1 seq=208 seq_age=0ms x=-436 y=200 s=0/912 xte=11 alpha=-80.6 k=0.0000 v=1500 enc=112,-100 trim=0,0 cmd=1150,-1150
+RUNNING PIVOT next=P1 seq=210 seq_age=0ms x=-435 y=199 s=0/912 xte=10 alpha=-64.7 k=0.0000 v=1500 enc=101,-92 trim=0,0 cmd=1150,-1150
+RUNNING PIVOT next=P1 seq=214 seq_age=0ms x=-433 y=193 s=0/912 xte=9 alpha=-43.7 k=0.0000 v=1500 enc=126,-138 trim=0,0 cmd=1150,-1150
+[RUNNING] CAN=fresh frames=422 pose_frames=422 can_age=30ms seq=214 | x=-433 y=193 ang=-10.0 st=0x03 | dist_to_P14=94 | idx=0/54 | to-centre audio=none gray=0 odom=(0,-1) | last_stop=none yet
+RUNNING ARC next=P1 seq=216 seq_age=0ms x=-436 y=192 s=0/912 xte=13 alpha=-28.2 k=-0.0084 v=1500 enc=60,-72 trim=63,44 cmd=2180,927
+RUNNING ARC next=P1 seq=218 seq_age=0ms x=-438 y=190 s=0/912 xte=15 alpha=-19.8 k=-0.0060 v=1500 enc=121,75 trim=0,-28 cmd=1943,1029
+RUNNING ARC next=P1 seq=220 seq_age=0ms x=-421 y=179 s=19/912 xte=6 alpha=-15.3 k=-0.0047 v=1500 enc=116,89 trim=-7,-41 cmd=1840,1112
+RUNNING ARC next=P1 seq=222 seq_age=0ms x=-397 y=155 s=56/912 xte=5 alpha=-13.3 k=-0.0040 v=1500 enc=171,148 trim=-16,-80 cmd=1776,1128
+RUNNING ARC next=P1 seq=224 seq_age=0ms x=-384 y=144 s=74/912 xte=10 alpha=-15.9 k=-0.0046 v=1500 enc=105,92 trim=5,-54 cmd=1844,1107
+[RUNNING] CAN=fresh frames=442 pose_frames=442 can_age=20ms seq=224 | x=-384 y=144 ang=-46.0 st=0x03 | dist_to_P14=57 | idx=4/54 | to-centre audio=none gray=0 odom=(-28,-96) | last_stop=none yet
+RUNNING ARC next=P1 seq=226 seq_age=0ms x=-371 y=126 s=93/912 xte=9 alpha=-15.9 k=-0.0048 v=1500 enc=157,130 trim=16,-73 cmd=1865,1078
+RUNNING ARC next=P1 seq=228 seq_age=0ms x=-349 y=103 s=130/912 xte=18 alpha=-15.8 k=-0.0045 v=1500 enc=108,85 trim=7,-57 cmd=1834,1116
+RUNNING ARC next=P1 seq=231 seq_age=0ms x=-329 y=78 s=149/912 xte=20 alpha=-16.8 k=-0.0053 v=1500 enc=108,91 trim=5,-71 cmd=1891,1043
+RUNNING ARC next=P1 seq=234 seq_age=0ms x=-304 y=45 s=186/912 xte=25 alpha=-17.3 k=-0.0056 v=1500 enc=298,282 trim=32,-156 cmd=1940,936
+[RUNNING] CAN=fresh frames=462 pose_frames=462 can_age=10ms seq=234 | x=-304 y=45 ang=-54.0 st=0x03 | dist_to_P14=128 | idx=10/54 | to-centre audio=none gray=0 odom=(-82,-201) | last_stop=none yet
+RUNNING ARC next=P1 seq=237 seq_age=0ms x=-287 y=23 s=223/912 xte=27 alpha=-15.7 k=-0.0046 v=1500 enc=168,126 trim=-3,-88 cmd=1836,1073
+RUNNING ARC next=P1 seq=240 seq_age=0ms x=-270 y=-11 s=261/912 xte=23 alpha=-10.0 k=-0.0032 v=1500 enc=103,89 trim=4,-78 cmd=1738,1188
+RUNNING ARC next=P1 seq=243 seq_age=0ms x=-252 y=-38 s=298/912 xte=26 alpha=-9.3 k=-0.0027 v=1500 enc=244,225 trim=16,-117 cmd=1711,1188
+[RUNNING] CAN=fresh frames=482 pose_frames=482 can_age=0ms seq=244 | x=-247 y=-53 ang=-62.0 st=0x03 | dist_to_P14=231 | idx=16/54 | to-centre audio=none gray=0 odom=(-154,-292) | last_stop=none yet
+RUNNING ARC next=P1 seq=245 seq_age=0ms x=-239 y=-66 s=317/912 xte=22 alpha=-8.2 k=-0.0027 v=1500 enc=101,92 trim=2,-82 cmd=1700,1220
+RUNNING ARC next=P1 seq=247 seq_age=0ms x=-227 y=-92 s=351/912 xte=18 alpha=-5.2 k=-0.0017 v=1500 enc=146,138 trim=-2,-90 cmd=1623,1285
+RUNNING ARC next=P1 seq=250 seq_age=0ms x=-216 y=-113 s=381/912 xte=18 alpha=-2.9 k=-0.0009 v=1500 enc=92,96 trim=3,-86 cmd=1569,1348
+RUNNING ARC next=P1 seq=252 seq_age=0ms x=-201 y=-146 s=411/912 xte=12 alpha=-4.0 k=-0.0013 v=1500 enc=187,183 trim=2,-102 cmd=1599,1301
+[RUNNING] CAN=fresh frames=501 pose_frames=501 can_age=40ms seq=252 | x=-201 y=-146 ang=-61.0 st=0x03 | dist_to_P14=329 | idx=23/54 | to-centre audio=none gray=0 odom=(-234,-374) | last_stop=none yet
+RUNNING ARC next=P1 seq=253 seq_age=0ms x=-198 y=-151 s=411/912 xte=13 alpha=-3.4 k=-0.0012 v=1500 enc=194,186 trim=-11,-106 cmd=1576,1307
+RUNNING ARC next=P1 seq=255 seq_age=0ms x=-192 y=-165 s=426/912 xte=11 alpha=-2.2 k=-0.0008 v=1500 enc=139,138 trim=-5,-90 cmd=1551,1354
+RUNNING ARC next=P1 seq=3 seq_age=0ms x=-170 y=-207 s=486/912 xte=10 alpha=0.0 k=0.0000 v=1500 enc=44,47 trim=-1,-78 cmd=1499,1422
+RUNNING ARC next=P1 seq=6 seq_age=0ms x=-152 y=-244 s=516/912 xte=5 alpha=1.0 k=0.0003 v=1500 enc=177,186 trim=-14,-87 cmd=1462,1437
+[RUNNING] CAN=fresh frames=521 pose_frames=521 can_age=30ms seq=8 | x=-144 y=-257 ang=-61.0 st=0x03 | dist_to_P14=451 | idx=31/54 | to-centre audio=none gray=0 odom=(-312,-455) | last_stop=none yet
+RUNNING ARC next=P1 seq=9 seq_age=0ms x=-138 y=-267 s=546/912 xte=3 alpha=0.9 k=0.0003 v=1500 enc=94,94 trim=-14,-85 cmd=1463,1438
+RUNNING ARC next=P1 seq=12 seq_age=0ms x=-121 y=-301 s=591/912 xte=7 alpha=1.7 k=0.0005 v=1500 enc=130,142 trim=-14,-85 cmd=1449,1452
+RUNNING ARC next=P1 seq=16 seq_age=0ms x=-105 y=-327 s=610/912 xte=5 alpha=-0.4 k=-0.0001 v=1500 enc=175,186 trim=-16,-91 cmd=1494,1399
+RUNNING ARC next=P1 seq=17 seq_age=0ms x=-96 y=-343 s=628/912 xte=5 alpha=-1.0 k=-0.0003 v=1500 enc=183,186 trim=-17,-101 cmd=1507,1375
+[RUNNING] CAN=fresh frames=541 pose_frames=541 can_age=20ms seq=18 | x=-87 y=-358 ang=-58.0 st=0x03 | dist_to_P14=566 | idx=38/54 | to-centre audio=none gray=0 odom=(-386,-538) | last_stop=none yet
+RUNNING ARC next=P1 seq=20 seq_age=0ms x=-79 y=-370 s=666/912 xte=1 alpha=-2.3 k=-0.0007 v=1500 enc=46,47 trim=-10,-90 cmd=1542,1358
+RUNNING ARC next=P1 seq=22 seq_age=0ms x=-67 y=-392 s=685/912 xte=6 alpha=-1.6 k=-0.0005 v=1500 enc=90,94 trim=-8,-100 cmd=1531,1361
+RUNNING ARC next=P1 seq=26 seq_age=0ms x=-38 y=-436 s=741/912 xte=2 alpha=-5.6 k=-0.0018 v=1500 enc=231,230 trim=-8,-129 cmd=1623,1240
+RUNNING ARC next=P1 seq=28 seq_age=0ms x=-22 y=-457 s=778/912 xte=9 alpha=-6.9 k=-0.0020 v=1500 enc=143,137 trim=-9,-119 cmd=1638,1234
+[RUNNING] CAN=fresh frames=561 pose_frames=561 can_age=10ms seq=28 | x=-22 y=-457 ang=-53.0 st=0x03 | dist_to_P14=685 | idx=45/54 | to-centre audio=none gray=0 odom=(-458,-625) | last_stop=none yet
+RUNNING ARC next=P1 seq=31 seq_age=0ms x=-9 y=-474 s=796/912 xte=8 alpha=-7.0 k=-0.0021 v=1490 enc=95,91 trim=-7,-115 cmd=1635,1224
+RUNNING ARC next=P1 seq=33 seq_age=0ms x=13 y=-508 s=834/912 xte=7 alpha=-9.8 k=-0.0042 v=1267 enc=129,123 trim=-5,-120 cmd=1523,886
+RUNNING ARC next=P1 seq=35 seq_age=0ms x=25 y=-528 s=852/912 xte=6 alpha=-10.3 k=-0.0045 v=1156 enc=38,31 trim=-3,-108 cmd=1406,795
+At the gray field centre (49 mm off). Starting sound mode.
+SOUND mode (encoders + gray sensors, camera optional): calibration turn, 360 deg in place...
+[SOUND] CAN=fresh frames=581 pose_frames=581 can_age=10ms seq=38 | x=41 y=-548 ang=-56.0 st=0x03 | dist_to_P14=795 | idx=50/54 | to-centre audio=none gray=0 odom=(33,-535) | last_stop=at gray centre
+[SOUND] CAN=fresh frames=601 pose_frames=601 can_age=0ms seq=48 | x=43 y=-554 ang=58.0 st=0x03 | dist_to_P14=801 | idx=50/54 | to-centre audio=none gray=0 odom=(29,-536) | last_stop=at gray centre
+[SOUND] CAN=fresh frames=620 pose_frames=620 can_age=40ms seq=57 | x=44 y=-551 ang=141.0 st=0x03 | dist_to_P14=799 | idx=50/54 | to-centre audio=none gray=0 odom=(29,-537) | last_stop=at gray centre
+[SOUND] CAN=fresh frames=640 pose_frames=640 can_age=30ms seq=67 | x=41 y=-538 ang=-138.0 st=0x03 | dist_to_P14=787 | idx=50/54 | to-centre audio=none gray=0 odom=(29,-535) | last_stop=at gray centre
+Calibration turn: 267 deg by encoders; sensor offsets S1..S5 = 16 -2 -14 -7 7 us
+  gradient too weak in this turn (snr=0.5 < 3.0): it will be found while moving. Waiting for a tone.
+  odometry heading corrected with the camera: scale 1.339, effective pivot track 109.1 mm
+[SOUND] CAN=fresh frames=660 pose_frames=660 can_age=20ms seq=78 | x=35 y=-538 ang=-38.0 st=0x03 | dist_to_P14=784 | idx=50/54 | to-centre audio=none gray=0 odom=(31,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(31,-537,312 deg) cam=visible gray=60 raw 76 59 45 55 67 grad=0.0004 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(32,-536,315 deg) cam=visible gray=58 raw 74 55 43 53 64 grad=0.0010 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(32,-536,317 deg) cam=visible gray=57 raw 72 54 43 52 63 grad=0.0024 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(32,-536,318 deg) cam=visible gray=57 raw 74 54 43 52 63 grad=0.0010 spread=1 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=680 pose_frames=680 can_age=0ms seq=87 | x=33 y=-533 ang=-38.0 st=0x03 | dist_to_P14=778 | idx=50/54 | to-centre audio=none gray=57 odom=(32,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,319 deg) cam=visible gray=57 raw 73 54 42 52 63 grad=0.0017 spread=1 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,320 deg) cam=visible gray=57 raw 73 54 42 52 63 grad=0.0014 spread=1 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,321 deg) cam=visible gray=57 raw 73 54 43 52 63 grad=0.0010 spread=1 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=699 pose_frames=699 can_age=40ms seq=97 | x=32 y=-534 ang=-36.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=57 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,321 deg) cam=visible gray=57 raw 73 55 43 52 64 grad=0.0006 spread=1 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,322 deg) cam=visible gray=58 raw 74 55 44 53 64 grad=0.0002 spread=1 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,322 deg) cam=visible gray=57 raw 73 55 43 52 64 grad=0.0001 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=719 pose_frames=719 can_age=40ms seq=105 | x=33 y=-537 ang=-37.0 st=0x03 | dist_to_P14=782 | idx=50/54 | to-centre audio=none gray=59 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=57 raw 73 54 43 52 63 grad=0.0008 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-535,323 deg) cam=visible gray=57 raw 72 54 43 51 63 grad=0.0019 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-535,323 deg) cam=visible gray=57 raw 72 54 43 52 63 grad=0.0035 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=739 pose_frames=739 can_age=30ms seq=117 | x=32 y=-535 ang=-36.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=57 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=59 raw 74 57 45 54 66 grad=0.0048 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 71 53 42 51 62 grad=0.0052 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-535,323 deg) cam=visible gray=56 raw 70 54 43 51 62 grad=0.0066 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-535,323 deg) cam=visible gray=55 raw 70 52 42 51 62 grad=0.0083 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=759 pose_frames=759 can_age=12ms seq=125 | x=32 y=-535 ang=-36.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=55 odom=(33,-535) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-535,323 deg) cam=visible gray=55 raw 69 53 42 51 62 grad=0.0095 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-535,323 deg) cam=visible gray=55 raw 69 52 42 50 61 grad=0.0105 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-535,323 deg) cam=visible gray=56 raw 70 53 42 51 62 grad=0.0116 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=779 pose_frames=779 can_age=10ms seq=135 | x=34 y=-538 ang=-36.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=56 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 71 54 43 52 62 grad=0.0113 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 72 54 42 51 62 grad=0.0110 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-535,323 deg) cam=visible gray=57 raw 72 54 43 52 63 grad=0.0098 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=799 pose_frames=799 can_age=0ms seq=146 | x=32 y=-535 ang=-35.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=60 odom=(33,-535) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-535,323 deg) cam=visible gray=56 raw 71 54 43 51 62 grad=0.0088 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 71 54 42 51 63 grad=0.0075 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,324 deg) cam=visible gray=56 raw 71 53 42 51 62 grad=0.0066 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=818 pose_frames=818 can_age=40ms seq=155 | x=34 y=-538 ang=-36.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=57 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,324 deg) cam=visible gray=59 raw 74 57 44 54 65 grad=0.0058 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,324 deg) cam=visible gray=56 raw 71 53 42 51 62 grad=0.0059 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-535,324 deg) cam=visible gray=57 raw 72 54 43 51 63 grad=0.0064 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 70 53 42 51 62 grad=0.0071 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=838 pose_frames=838 can_age=22ms seq=165 | x=33 y=-535 ang=-38.0 st=0x03 | dist_to_P14=780 | idx=50/54 | to-centre audio=none gray=56 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 70 53 42 51 62 grad=0.0073 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 71 54 43 51 62 grad=0.0063 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 71 54 43 52 62 grad=0.0062 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=858 pose_frames=858 can_age=20ms seq=176 | x=32 y=-534 ang=-36.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=57 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 71 53 42 51 62 grad=0.0066 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=covered gray=56 raw 71 54 42 51 62 grad=0.0065 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=56 raw 71 54 43 51 63 grad=0.0062 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=878 pose_frames=878 can_age=10ms seq=185 | x=32 y=-535 ang=-35.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=58 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=56 raw 71 53 42 51 62 grad=0.0062 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=57 raw 72 54 43 52 63 grad=0.0066 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=57 raw 71 54 43 52 63 grad=0.0072 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=898 pose_frames=898 can_age=10ms seq=196 | x=32 y=-534 ang=-36.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=56 odom=(33,-537) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=57 raw 72 56 43 52 63 grad=0.0064 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=56 raw 71 53 43 51 62 grad=0.0062 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=56 raw 70 53 42 51 62 grad=0.0067 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=56 raw 71 53 42 51 62 grad=0.0070 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=918 pose_frames=918 can_age=0ms seq=205 | x=32 y=-534 ang=-36.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=56 odom=(33,-537) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=57 raw 71 54 43 52 63 grad=0.0073 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=56 raw 71 54 43 51 62 grad=0.0071 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=57 raw 71 54 43 52 63 grad=0.0069 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=937 pose_frames=937 can_age=41ms seq=215 | x=34 y=-538 ang=-36.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=57 odom=(33,-537) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=56 raw 71 53 42 52 63 grad=0.0075 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=56 raw 71 53 42 51 62 grad=0.0082 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-537,324 deg) cam=visible gray=57 raw 72 55 43 52 63 grad=0.0072 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=957 pose_frames=957 can_age=30ms seq=223 | x=34 y=-537 ang=-36.0 st=0x03 | dist_to_P14=782 | idx=50/54 | to-centre audio=none gray=59 odom=(34,-537) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(34,-537,324 deg) cam=visible gray=57 raw 72 54 43 52 63 grad=0.0069 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-537,324 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0055 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-536,324 deg) cam=visible gray=57 raw 72 54 43 52 63 grad=0.0045 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=977 pose_frames=977 can_age=30ms seq=236 | x=32 y=-535 ang=-35.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=57 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=60 raw 76 58 45 54 66 grad=0.0031 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,324 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0015 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=57 raw 72 54 43 51 63 grad=0.0006 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,324 deg) cam=visible gray=57 raw 73 54 43 52 63 grad=0.0007 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=997 pose_frames=997 can_age=10ms seq=246 | x=32 y=-537 ang=-36.0 st=0x03 | dist_to_P14=781 | idx=50/54 | to-centre audio=none gray=57 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=57 raw 73 54 43 52 63 grad=0.0002 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,323 deg) cam=visible gray=56 raw 72 54 42 51 62 grad=0.0009 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,324 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0019 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1017 pose_frames=1017 can_age=0ms seq=255 | x=34 y=-538 ang=-36.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=61 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,324 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0021 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=57 raw 74 55 43 52 63 grad=0.0023 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-537,324 deg) cam=visible gray=57 raw 73 54 43 52 63 grad=0.0032 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1037 pose_frames=1037 can_age=0ms seq=9 | x=32 y=-535 ang=-36.0 st=0x03 | dist_to_P14=779 | idx=50/54 | to-centre audio=none gray=57 odom=(34,-537) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(34,-537,324 deg) cam=visible gray=58 raw 75 56 43 52 64 grad=0.0031 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=57 raw 72 54 43 52 63 grad=0.0026 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,324 deg) cam=visible gray=58 raw 73 55 44 53 63 grad=0.0023 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1056 pose_frames=1056 can_age=40ms seq=20 | x=34 y=-538 ang=-37.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=57 odom=(33,-537) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(34,-537,323 deg) cam=visible gray=58 raw 75 56 44 53 64 grad=0.0017 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-537,323 deg) cam=visible gray=58 raw 73 55 44 53 63 grad=0.0015 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-536,323 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0007 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-537,323 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0010 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1076 pose_frames=1076 can_age=20ms seq=29 | x=34 y=-538 ang=-36.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=57 odom=(33,-537) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=57 raw 73 54 43 52 63 grad=0.0005 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,324 deg) cam=visible gray=58 raw 74 55 44 53 64 grad=0.0005 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,324 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0007 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1096 pose_frames=1096 can_age=20ms seq=40 | x=35 y=-537 ang=-38.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=59 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=58 raw 74 55 43 53 64 grad=0.0004 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0005 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=58 raw 74 55 44 53 64 grad=0.0005 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1116 pose_frames=1116 can_age=11ms seq=50 | x=34 y=-538 ang=-36.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=56 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=60 raw 76 58 45 54 66 grad=0.0004 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=57 raw 73 55 44 52 63 grad=0.0013 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=58 raw 74 55 43 53 63 grad=0.0020 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1136 pose_frames=1136 can_age=10ms seq=61 | x=35 y=-537 ang=-38.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=58 odom=(33,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=58 raw 75 55 44 53 65 grad=0.0021 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-536,323 deg) cam=visible gray=57 raw 73 54 43 52 63 grad=0.0021 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(33,-536,323 deg) cam=visible gray=58 raw 74 55 43 53 63 grad=0.0029 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-536,323 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0031 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1156 pose_frames=1156 can_age=0ms seq=71 | x=34 y=-537 ang=-36.0 st=0x03 | dist_to_P14=782 | idx=50/54 | to-centre audio=none gray=57 odom=(34,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(34,-536,323 deg) cam=visible gray=58 raw 74 55 44 53 64 grad=0.0028 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-536,323 deg) cam=visible gray=57 raw 73 54 43 52 63 grad=0.0018 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND waiting-for-tone odom=(34,-536,323 deg) cam=visible gray=57 raw 73 55 43 52 63 grad=0.0014 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1175 pose_frames=1175 can_age=40ms seq=79 | x=34 y=-538 ang=-36.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=none gray=59 odom=(34,-536) | last_stop=at gray centre
+SOUND waiting-for-tone odom=(34,-537,323 deg) cam=visible gray=58 raw 74 55 44 53 64 grad=0.0011 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+AUDIO CMD field=2 snr=-5 dB amp=0.02 seq=1 -> go to BLACK
+SOUND BLACK odom=(34,-537,323 deg) cam=visible gray=58 raw 74 57 43 53 65 grad=0.0005 spread=0 want=-37 err=0 DRIVE (gradient weak: holding) cmd=1107,1093
+SOUND BLACK odom=(49,-548,324 deg) cam=visible gray=55 raw 67 54 43 50 59 grad=0.0194 spread=5 want=23 err=60 DRIVE cmd=474,1716
+[SOUND] CAN=fresh frames=1196 pose_frames=1195 can_age=21ms seq=91 | x=50 y=-549 ang=-37.0 st=0x03 | dist_to_P14=801 | idx=50/54 | to-centre audio=BLACK gray=56 odom=(61,-556) | last_stop=at gray centre
+SOUND BLACK odom=(61,-556,339 deg) cam=visible gray=56 raw 69 55 43 49 64 grad=0.0130 spread=11 want=101 err=122 PIVOT cmd=-1500,1500
+SOUND BLACK odom=(61,-557,6 deg) cam=visible gray=59 raw 77 55 44 53 65 grad=0.0081 spread=12 want=110 err=104 PIVOT cmd=-1500,1500
+SOUND BLACK odom=(61,-559,33 deg) cam=visible gray=59 raw 75 58 44 50 68 grad=0.0116 spread=13 want=95 err=62 PIVOT cmd=-1500,1500
+SOUND BLACK odom=(61,-559,59 deg) cam=visible gray=58 raw 76 57 43 52 63 grad=0.0138 spread=14 want=92 err=33 PIVOT cmd=-1500,1500
+[SOUND] CAN=fresh frames=1216 pose_frames=1215 can_age=20ms seq=100 | x=61 y=-559 ang=22.0 st=0x03 | dist_to_P14=816 | idx=50/54 | to-centre audio=BLACK gray=58 odom=(61,-559) | last_stop=at gray centre
+SOUND BLACK odom=(67,-547,67 deg) cam=visible gray=56 raw 73 54 42 49 61 grad=0.0071 spread=14 want=83 err=16 DRIVE cmd=779,1421
+AUDIO CMD field=2 snr=-6 dB amp=0.03 seq=2 -> go to BLACK
+SOUND BLACK odom=(75,-530,64 deg) cam=visible gray=60 raw 75 59 47 53 68 grad=0.0098 spread=12 want=75 err=10 DRIVE cmd=808,1406
+SOUND BLACK odom=(87,-511,66 deg) cam=visible gray=58 raw 73 57 45 52 65 grad=0.0058 spread=12 want=103 err=37 DRIVE cmd=501,1702
+[SOUND] CAN=fresh frames=1237 pose_frames=1235 can_age=0ms seq=109 | x=90 y=-531 ang=55.0 st=0x03 | dist_to_P14=811 | idx=50/54 | to-centre audio=BLACK gray=58 odom=(89,-506) | last_stop=at gray centre
+SOUND BLACK odom=(98,-491,70 deg) cam=visible gray=59 raw 76 59 45 52 65 grad=0.0046 spread=15 want=88 err=18 DRIVE cmd=793,1412
+SOUND BLACK odom=(111,-472,68 deg) cam=visible gray=60 raw 75 58 46 53 68 grad=0.0056 spread=15 want=87 err=19 DRIVE cmd=881,1315
+SOUND BLACK odom=(121,-454,68 deg) cam=visible gray=60 raw 75 58 44 55 66 grad=0.0088 spread=14 want=93 err=25 DRIVE cmd=888,1324
+[SOUND] CAN=fresh frames=1256 pose_frames=1254 can_age=41ms seq=120 | x=136 y=-458 ang=63.0 st=0x03 | dist_to_P14=788 | idx=50/54 | to-centre audio=BLACK gray=63 odom=(128,-446) | last_stop=at gray centre
+SOUND BLACK odom=(136,-436,67 deg) cam=visible gray=62 raw 76 59 48 55 70 grad=0.0113 spread=14 want=98 err=31 DRIVE cmd=844,1367
+SOUND BLACK odom=(147,-417,68 deg) cam=visible gray=60 raw 73 61 46 54 66 grad=0.0054 spread=14 want=104 err=35 DRIVE cmd=760,1451
+SOUND BLACK odom=(158,-396,70 deg) cam=visible gray=58 raw 71 58 45 53 63 grad=0.0040 spread=14 want=110 err=40 DRIVE cmd=622,1590
+[SOUND] CAN=fresh frames=1276 pose_frames=1274 can_age=21ms seq=130 | x=171 y=-390 ang=67.0 st=0x03 | dist_to_P14=768 | idx=50/54 | to-centre audio=BLACK gray=62 odom=(165,-382) | last_stop=at gray centre
+SOUND BLACK odom=(168,-375,76 deg) cam=visible gray=64 raw 81 62 48 57 72 grad=0.0091 spread=14 want=128 err=52 DRIVE cmd=386,1833
+SOUND BLACK odom=(172,-352,87 deg) cam=visible gray=64 raw 81 61 48 57 71 grad=0.0134 spread=15 want=131 err=44 DRIVE cmd=407,1803
+SOUND BLACK odom=(175,-329,96 deg) cam=visible gray=62 raw 75 64 49 56 68 grad=0.0110 spread=15 want=135 err=38 DRIVE cmd=453,1771
+AUDIO CMD field=2 snr=4 dB amp=0.09 seq=4 -> go to BLACK
+[SOUND] CAN=fresh frames=1297 pose_frames=1294 can_age=10ms seq=139 | x=186 y=-315 ang=93.0 st=0x03 | dist_to_P14=734 | idx=50/54 | to-centre audio=BLACK gray=59 odom=(172,-309) | last_stop=at gray centre
+SOUND BLACK odom=(172,-308,106 deg) cam=visible gray=63 raw 74 62 49 58 72 grad=0.0058 spread=16 want=139 err=34 DRIVE cmd=544,1688
+SOUND BLACK odom=(166,-287,110 deg) cam=visible gray=68 raw 89 67 51 60 75 grad=0.0090 spread=15 want=124 err=14 DRIVE cmd=860,1371
+SOUND BLACK odom=(163,-267,110 deg) cam=visible gray=70 raw 92 67 53 60 77 grad=0.0165 spread=14 want=132 err=23 DRIVE cmd=845,1384
+SOUND BLACK odom=(158,-246,110 deg) cam=visible gray=72 raw 98 73 55 65 71 grad=0.0222 spread=14 want=143 err=33 DRIVE cmd=788,1440
+[SOUND] CAN=fresh frames=1317 pose_frames=1314 can_age=0ms seq=148 | x=169 y=-247 ang=105.0 st=0x03 | dist_to_P14=684 | idx=50/54 | to-centre audio=BLACK gray=72 odom=(156,-242) | last_stop=at gray centre
+SOUND BLACK odom=(152,-225,111 deg) cam=visible gray=76 raw 106 72 56 65 81 grad=0.0291 spread=14 want=148 err=37 DRIVE cmd=755,1485
+SOUND BLACK odom=(147,-204,113 deg) cam=visible gray=80 raw 108 79 62 70 83 grad=0.0377 spread=14 want=148 err=35 DRIVE cmd=740,1499
+AUDIO CMD field=2 snr=-4 dB amp=0.04 seq=5 -> go to BLACK
+SOUND BLACK odom=(139,-184,118 deg) cam=visible gray=83 raw 109 81 60 73 91 grad=0.0414 spread=14 want=151 err=33 DRIVE cmd=672,1570
+[SOUND] CAN=fresh frames=1337 pose_frames=1333 can_age=41ms seq=158 | x=143 y=-173 ang=116.0 st=0x03 | dist_to_P14=626 | idx=50/54 | to-centre audio=BLACK gray=87 odom=(137,-175) | last_stop=at gray centre
+SOUND BLACK odom=(130,-163,124 deg) cam=visible gray=88 raw 114 87 67 76 96 grad=0.0447 spread=14 want=159 err=35 DRIVE cmd=550,1686
+SOUND BLACK odom=(119,-144,131 deg) cam=visible gray=89 raw 117 86 66 79 95 grad=0.0423 spread=14 want=167 err=35 DRIVE cmd=481,1753
+SOUND BLACK odom=(102,-128,141 deg) cam=visible gray=92 raw 114 91 70 84 103 grad=0.0377 spread=15 want=170 err=29 DRIVE cmd=546,1682
+[SOUND] CAN=fresh frames=1357 pose_frames=1353 can_age=30ms seq=167 | x=97 y=-117 ang=140.0 st=0x03 | dist_to_P14=561 | idx=50/54 | to-centre audio=BLACK gray=93 odom=(90,-118) | last_stop=at gray centre
+SOUND BLACK odom=(84,-114,148 deg) cam=visible gray=93 raw 115 90 72 83 104 grad=0.0284 spread=15 want=173 err=25 DRIVE cmd=644,1590
+AUDIO CMD field=2 snr=-8 dB amp=0.02 seq=6 -> go to BLACK
+SOUND BLACK odom=(67,-102,150 deg) cam=visible gray=103 raw 128 100 77 94 117 grad=0.0242 spread=15 want=177 err=28 DRIVE cmd=698,1554
+SOUND BLACK odom=(49,-91,151 deg) cam=visible gray=100 raw 123 98 76 90 112 grad=0.0206 spread=14 want=-178 err=30 DRIVE cmd=759,1493
+[SOUND] CAN=fresh frames=1378 pose_frames=1373 can_age=20ms seq=177 | x=35 y=-79 ang=151.0 st=0x03 | dist_to_P14=489 | idx=50/54 | to-centre audio=BLACK gray=103 odom=(31,-81) | last_stop=at gray centre
+SOUND BLACK odom=(29,-79,153 deg) cam=visible gray=108 raw 127 101 85 102 124 grad=0.0182 spread=14 want=-179 err=29 DRIVE cmd=823,1413
+SOUND BLACK odom=(9,-68,153 deg) cam=visible gray=108 raw 128 101 85 103 124 grad=0.0159 spread=14 want=172 err=19 DRIVE cmd=940,1290
+SOUND BLACK odom=(-11,-57,153 deg) cam=visible gray=110 raw 131 111 85 102 122 grad=0.0139 spread=14 want=161 err=8 DRIVE cmd=1016,1230
+SOUND BLACK odom=(-31,-46,152 deg) cam=visible gray=115 raw 131 114 91 106 135 grad=0.0144 spread=14 want=151 err=-1 DRIVE cmd=1035,1215
+[SOUND] CAN=fresh frames=1398 pose_frames=1393 can_age=10ms seq=187 | x=-30 y=-45 ang=151.0 st=0x03 | dist_to_P14=416 | idx=50/54 | to-centre audio=BLACK gray=115 odom=(-34,-44) | last_stop=at gray centre
+SOUND BLACK odom=(-51,-35,152 deg) cam=visible gray=111 raw 148 124 98 111 74 grad=0.0120 spread=14 want=161 err=10 DRIVE cmd=815,1432
+AUDIO CMD field=2 snr=-7 dB amp=0.02 seq=7 -> go to BLACK
+SOUND BLACK odom=(-72,-24,157 deg) cam=visible gray=113 raw 152 129 100 126 60 grad=0.0312 spread=14 want=-151 err=52 DRIVE cmd=251,1996
+SOUND BLACK odom=(-93,-17,173 deg) cam=visible gray=116 raw 153 135 102 126 64 grad=0.0521 spread=15 want=-124 err=63 DRIVE cmd=199,2058
+[SOUND] CAN=fresh frames=1418 pose_frames=1412 can_age=41ms seq=196 | x=-89 y=-14 ang=158.0 st=0x03 | dist_to_P14=350 | idx=50/54 | to-centre audio=BLACK gray=120 odom=(-102,-16) | last_stop=at gray centre
+SOUND BLACK odom=(-116,-16,188 deg) cam=visible gray=123 raw 146 142 110 134 83 grad=0.0693 spread=15 want=-112 err=60 DRIVE cmd=263,1984
+SOUND BLACK odom=(-138,-20,200 deg) cam=visible gray=142 raw 145 142 106 130 188 grad=0.0765 spread=16 want=-106 err=54 DRIVE cmd=400,1853
+SOUND BLACK odom=(-158,-25,203 deg) cam=visible gray=148 raw 150 138 110 138 203 grad=0.0752 spread=16 want=-102 err=55 DRIVE cmd=467,1789
+AUDIO CMD field=2 snr=-8 dB amp=0.03 seq=8 -> go to BLACK
+[SOUND] CAN=fresh frames=1438 pose_frames=1431 can_age=71ms seq=206 | x=-163 y=-15 ang=-171.0 st=0x03 | dist_to_P14=282 | idx=50/54 | to-centre audio=BLACK gray=150 odom=(-171,-30) | last_stop=at gray centre
+SOUND BLACK odom=(-179,-31,207 deg) cam=visible gray=154 raw 160 142 112 142 214 grad=0.0647 spread=14 want=-102 err=51 DRIVE cmd=547,1708
+SOUND BLACK odom=(-200,-38,209 deg) cam=visible gray=152 raw 149 146 119 144 200 grad=0.0434 spread=14 want=-108 err=42 DRIVE cmd=623,1632
+SOUND BLACK odom=(-220,-46,208 deg) cam=visible gray=160 raw 155 152 120 144 229 grad=0.0239 spread=14 want=-128 err=24 DRIVE cmd=757,1493
+[SOUND] CAN=fresh frames=1458 pose_frames=1451 can_age=10ms seq=216 | x=-231 y=-38 ang=-160.0 st=0x03 | dist_to_P14=234 | idx=50/54 | to-centre audio=BLACK gray=166 odom=(-238,-53) | last_stop=at gray centre
+SOUND BLACK odom=(-242,-54,205 deg) cam=visible gray=174 raw 183 160 136 156 237 grad=0.0246 spread=14 want=-178 err=-22 DRIVE cmd=1222,1014
+SOUND BLACK odom=(-266,-58,196 deg) cam=visible gray=177 raw 181 155 139 176 234 grad=0.0380 spread=14 want=142 err=-54 DRIVE cmd=1547,701
+SOUND BLACK odom=(-289,-61,186 deg) cam=visible gray=199 raw 183 186 152 190 283 grad=0.0378 spread=14 want=127 err=-59 DRIVE cmd=1582,667
+AUDIO CMD field=2 snr=-8 dB amp=0.02 seq=9 -> go to BLACK
+SOUND BLACK odom=(-313,-61,176 deg) cam=visible gray=240 raw 208 223 183 219 365 grad=0.0387 spread=15 want=123 err=-54 DRIVE cmd=1565,686
+[SOUND] CAN=fresh frames=1479 pose_frames=1471 can_age=0ms seq=227 | x=-311 y=-63 ang=177.0 st=0x03 | dist_to_P14=196 | idx=50/54 | to-centre audio=BLACK gray=240 odom=(-315,-61) | last_stop=at gray centre
+SOUND BLACK odom=(-336,-58,168 deg) cam=visible gray=276 raw 255 267 217 293 349 grad=0.0385 spread=14 want=122 err=-46 DRIVE cmd=1576,689
+SOUND BLACK odom=(-359,-52,161 deg) cam=visible gray=282 raw 127 307 237 327 410 grad=0.0370 spread=14 want=119 err=-42 DRIVE cmd=1626,651
+SOUND BLACK odom=(-380,-42,150 deg) cam=visible gray=231 raw 70 68 138 311 570 grad=0.0561 spread=14 want=94 err=-56 DRIVE cmd=1859,415
+[SOUND] CAN=fresh frames=1498 pose_frames=1490 can_age=30ms seq=236 | x=-381 y=-43 ang=156.0 st=0x03 | dist_to_P14=148 | idx=50/54 | to-centre audio=BLACK gray=231 odom=(-386,-38) | last_stop=at gray centre
+SOUND BLACK odom=(-397,-28,131 deg) cam=visible gray=71 raw 71 52 42 123 69 grad=0.0580 spread=15 want=52 err=-79 DRIVE cmd=1902,372
+AUDIO CMD field=2 snr=-6 dB amp=0.03 seq=10 -> go to BLACK
+SOUND BLACK odom=(-408,-17,113 deg) cam=visible gray=77 raw 70 54 52 141 67 grad=0.0953 spread=15 want=11 err=-102 PIVOT cmd=1500,-1500
+SOUND BLACK odom=(-410,-19,86 deg) cam=visible gray=309 raw 71 435 316 341 381 grad=0.1626 spread=15 want=5 err=-81 PIVOT cmd=1500,-1500
+[SOUND] CAN=fresh frames=1519 pose_frames=1510 can_age=20ms seq=247 | x=-416 y=-16 ang=90.0 st=0x03 | dist_to_P14=116 | idx=50/54 | to-centre audio=BLACK gray=341 odom=(-411,-19) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-412,-18,77 deg) cam=visible gray=328 raw 79 430 366 398 366 grad=0.2462 spread=15 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-413,-18,77 deg) cam=visible gray=332 raw 80 436 371 401 371 grad=0.2964 spread=15 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-413,-17,77 deg) cam=visible gray=328 raw 79 431 367 396 367 grad=0.2945 spread=14 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1539 pose_frames=1530 can_age=0ms seq=1 | x=-415 y=-19 ang=80.0 st=0x03 | dist_to_P14=119 | idx=50/54 | to-centre audio=BLACK gray=328 odom=(-414,-17) | last_stop=at gray centre
+AUDIO CMD field=2 snr=-1 dB amp=0.04 seq=11 -> go to BLACK
+SOUND BLACK ARRIVED odom=(-414,-17,77 deg) cam=visible gray=336 raw 81 442 375 405 378 grad=0.2897 spread=8 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-414,-17,77 deg) cam=visible gray=330 raw 79 434 369 401 369 grad=0.2555 spread=4 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-415,-17,77 deg) cam=visible gray=330 raw 80 433 368 400 368 grad=0.2189 spread=1 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-415,-17,77 deg) cam=visible gray=327 raw 80 430 366 394 366 grad=0.2186 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1559 pose_frames=1549 can_age=40ms seq=10 | x=-416 y=-15 ang=82.0 st=0x03 | dist_to_P14=115 | idx=50/54 | to-centre audio=BLACK gray=327 odom=(-415,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-415,-16,77 deg) cam=visible gray=329 raw 80 432 368 398 368 grad=0.2196 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=332 raw 80 435 370 403 371 grad=0.2201 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+AUDIO CMD field=2 snr=-6 dB amp=0.04 seq=12 -> go to BLACK
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=329 raw 80 430 368 397 369 grad=0.2197 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1580 pose_frames=1569 can_age=30ms seq=21 | x=-417 y=-14 ang=82.0 st=0x03 | dist_to_P14=114 | idx=50/54 | to-centre audio=BLACK gray=329 odom=(-416,-16) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=331 raw 80 434 369 401 369 grad=0.2194 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=329 raw 79 433 368 399 368 grad=0.2195 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=329 raw 80 432 368 396 367 grad=0.2192 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1600 pose_frames=1589 can_age=10ms seq=32 | x=-416 y=-19 ang=83.0 st=0x03 | dist_to_P14=119 | idx=50/54 | to-centre audio=BLACK gray=340 odom=(-416,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=331 raw 80 435 370 402 370 grad=0.2188 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=330 raw 80 432 370 399 370 grad=0.2186 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+AUDIO CMD field=2 snr=-5 dB amp=0.02 seq=13 -> go to BLACK
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=339 raw 82 443 380 411 380 grad=0.2181 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1621 pose_frames=1609 can_age=0ms seq=41 | x=-417 y=-15 ang=82.0 st=0x03 | dist_to_P14=115 | idx=50/54 | to-centre audio=BLACK gray=332 odom=(-416,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=336 raw 81 441 375 408 377 grad=0.2185 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=329 raw 79 433 369 398 368 grad=0.2190 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=330 raw 80 433 370 399 369 grad=0.2188 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1640 pose_frames=1628 can_age=40ms seq=51 | x=-417 y=-15 ang=82.0 st=0x03 | dist_to_P14=115 | idx=50/54 | to-centre audio=BLACK gray=328 odom=(-416,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=338 raw 82 443 378 409 378 grad=0.2190 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=329 raw 80 431 368 397 367 grad=0.2193 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+AUDIO CMD field=2 snr=-4 dB amp=0.04 seq=14 -> go to BLACK
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=328 raw 80 431 368 397 366 grad=0.2193 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=327 raw 80 428 367 396 366 grad=0.2194 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1661 pose_frames=1648 can_age=20ms seq=61 | x=-415 y=-19 ang=82.0 st=0x03 | dist_to_P14=119 | idx=50/54 | to-centre audio=BLACK gray=327 odom=(-416,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=326 raw 78 428 366 394 364 grad=0.2196 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=325 raw 78 429 364 391 362 grad=0.2195 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=329 raw 79 433 369 398 368 grad=0.2197 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1681 pose_frames=1668 can_age=10ms seq=71 | x=-415 y=-19 ang=82.0 st=0x03 | dist_to_P14=119 | idx=50/54 | to-centre audio=BLACK gray=332 odom=(-416,-16) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=329 raw 79 434 367 398 365 grad=0.2200 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=329 raw 79 435 368 398 367 grad=0.2206 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=330 raw 80 435 369 399 368 grad=0.2210 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1700 pose_frames=1687 can_age=40ms seq=81 | x=-415 y=-19 ang=82.0 st=0x03 | dist_to_P14=119 | idx=50/54 | to-centre audio=BLACK gray=339 odom=(-416,-16) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=330 raw 79 434 369 399 368 grad=0.2210 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=329 raw 79 434 367 398 365 grad=0.2206 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-415,-17,77 deg) cam=visible gray=327 raw 79 428 367 395 366 grad=0.2204 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1720 pose_frames=1707 can_age=30ms seq=91 | x=-417 y=-15 ang=82.0 st=0x03 | dist_to_P14=115 | idx=50/54 | to-centre audio=BLACK gray=327 odom=(-415,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=334 raw 80 441 375 403 373 grad=0.2200 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=330 raw 80 434 370 398 368 grad=0.2203 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=332 raw 81 436 371 401 370 grad=0.2199 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-415,-17,77 deg) cam=visible gray=328 raw 79 433 367 396 364 grad=0.2203 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1740 pose_frames=1727 can_age=20ms seq=101 | x=-415 y=-19 ang=81.0 st=0x03 | dist_to_P14=119 | idx=50/54 | to-centre audio=BLACK gray=328 odom=(-415,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-18,77 deg) cam=visible gray=329 raw 79 433 369 397 366 grad=0.2209 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=329 raw 79 435 367 398 364 grad=0.2209 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=328 raw 79 434 366 397 364 grad=0.2215 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1760 pose_frames=1747 can_age=0ms seq=112 | x=-416 y=-14 ang=82.0 st=0x03 | dist_to_P14=114 | idx=50/54 | to-centre audio=BLACK gray=336 odom=(-416,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-415,-17,77 deg) cam=visible gray=329 raw 79 434 367 399 364 grad=0.2209 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=326 raw 79 428 366 394 364 grad=0.2210 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=327 raw 79 430 366 394 364 grad=0.2213 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1779 pose_frames=1766 can_age=40ms seq=120 | x=-416 y=-17 ang=82.0 st=0x03 | dist_to_P14=117 | idx=50/54 | to-centre audio=BLACK gray=335 odom=(-416,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=327 raw 79 431 364 395 364 grad=0.2211 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=327 raw 79 430 367 395 365 grad=0.2210 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=328 raw 79 431 367 396 365 grad=0.2203 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1799 pose_frames=1786 can_age=30ms seq=130 | x=-417 y=-16 ang=82.0 st=0x03 | dist_to_P14=116 | idx=50/54 | to-centre audio=BLACK gray=326 odom=(-416,-17) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=335 raw 81 440 375 404 373 grad=0.2199 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=329 raw 80 433 368 398 367 grad=0.2207 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=329 raw 80 434 368 397 366 grad=0.2205 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=330 raw 80 436 370 398 365 grad=0.2203 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1819 pose_frames=1806 can_age=22ms seq=141 | x=-416 y=-14 ang=82.0 st=0x03 | dist_to_P14=114 | idx=50/54 | to-centre audio=BLACK gray=330 odom=(-416,-16) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=329 raw 80 437 368 398 364 grad=0.2206 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=326 raw 79 434 365 395 359 grad=0.2205 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=328 raw 78 435 367 396 363 grad=0.2210 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1839 pose_frames=1826 can_age=10ms seq=150 | x=-417 y=-14 ang=82.0 st=0x03 | dist_to_P14=114 | idx=50/54 | to-centre audio=BLACK gray=328 odom=(-416,-16) | last_stop=at gray centre
+SOUND BLACK ARRIVED odom=(-416,-16,77 deg) cam=visible gray=327 raw 79 433 368 394 362 grad=0.2210 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=331 raw 80 440 369 399 367 grad=0.2208 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+SOUND BLACK ARRIVED odom=(-416,-17,77 deg) cam=visible gray=330 raw 80 439 368 399 366 grad=0.2208 spread=0 want=0 err=0 DRIVE (gradient weak: holding) cmd=0,0
+[SOUND] CAN=fresh frames=1858 pose_frames=1845 can_age=40ms seq=160 | x=-415 y=-16 ang=81.0 st=0x03 | dist_to_P14=116 | idx=50/54 | to-centre audio=BLACK gray=336 odom=(-416,-17) | last_stop=at gray centre
+AUDIO CMD field=1 snr=-3 dB amp=0.02 seq=15 -> go to WHITE
+SOUND WHITE odom=(-416,-17,77 deg) cam=visible gray=333 raw 80 441 373 401 368 grad=0.2206 spread=0 want=23 err=-53 PIVOT cmd=1500,-1500
+SOUND WHITE odom=(-410,-4,69 deg) cam=visible gray=121 raw 79 61 45 61 359 grad=0.2738 spread=3 want=98 err=29 DRIVE cmd=850,1338
+SOUND WHITE odom=(-403,16,73 deg) cam=visible gray=60 raw 79 56 43 58 64 grad=0.3735 spread=10 want=103 err=31 DRIVE cmd=746,1468
+[SOUND] CAN=fresh frames=1879 pose_frames=1865 can_age=21ms seq=170 | x=-399 y=18 ang=75.0 st=0x03 | dist_to_P14=85 | idx=50/54 | to-centre audio=WHITE gray=63 odom=(-399,29) | last_stop=at gray centre
+SOUND WHITE odom=(-397,35,77 deg) cam=visible gray=65 raw 84 59 51 66 64 grad=0.2765 spread=14 want=103 err=26 DRIVE cmd=709,1507
+SOUND WHITE odom=(-394,56,83 deg) cam=visible gray=64 raw 83 60 49 60 66 grad=0.1887 spread=14 want=103 err=20 DRIVE cmd=722,1498
+SOUND WHITE odom=(-392,77,88 deg) cam=visible gray=189 raw 74 64 50 65 691 grad=0.1158 spread=15 want=107 err=19 DRIVE cmd=711,1510
+AUDIO CMD field=1 snr=1 dB amp=0.07 seq=16 -> go to WHITE
+[SOUND] CAN=fresh frames=1900 pose_frames=1885 can_age=10ms seq=180 | x=-393 y=91 ang=88.0 st=0x03 | dist_to_P14=28 | idx=50/54 | to-centre audio=WHITE gray=72 odom=(-392,92) | last_stop=at gray centre
+SOUND WHITE odom=(-392,92,97 deg) cam=visible gray=75 raw 78 67 56 68 104 grad=0.0700 spread=15 want=180 err=83 PIVOT AT-EDGE cmd=-1500,1500
+SOUND WHITE odom=(-391,92,121 deg) cam=visible gray=97 raw 84 62 50 63 224 grad=0.0746 spread=15 want=180 err=59 PIVOT AT-EDGE cmd=-1500,1500
+SOUND WHITE odom=(-390,94,142 deg) cam=visible gray=65 raw 81 65 49 56 72 grad=0.0949 spread=15 want=-164 err=53 PIVOT AT-EDGE cmd=-1500,1500
+SOUND WHITE odom=(-390,95,164 deg) cam=visible gray=66 raw 83 65 53 61 69 grad=0.0885 spread=16 want=-150 err=47 DRIVE AT-EDGE cmd=721,1556
+[SOUND] CAN=fresh frames=1919 pose_frames=1904 can_age=40ms seq=189 | x=-390 y=98 ang=151.0 st=0x03 | dist_to_P14=30 | idx=50/54 | to-centre audio=WHITE gray=66 odom=(-393,95) | last_stop=at gray centre
+SOUND WHITE odom=(-409,102,165 deg) cam=visible gray=63 raw 80 65 47 55 70 grad=0.0762 spread=14 want=-151 err=44 DRIVE AT-EDGE cmd=691,1524
+AUDIO CMD field=1 snr=-5 dB amp=0.04 seq=17 -> go to WHITE
+SOUND WHITE odom=(-430,108,165 deg) cam=visible gray=69 raw 88 72 54 58 73 grad=0.0629 spread=11 want=-173 err=22 DRIVE AT-EDGE cmd=896,1312
+SOUND WHITE odom=(-451,114,165 deg) cam=visible gray=64 raw 80 65 50 56 69 grad=0.0308 spread=13 want=-163 err=32 DRIVE AT-EDGE cmd=680,1528
+[SOUND] CAN=fresh frames=1940 pose_frames=1924 can_age=31ms seq=199 | x=-446 y=117 ang=165.0 st=0x03 | dist_to_P14=31 | idx=50/54 | to-centre audio=WHITE gray=62 odom=(-461,117) | last_stop=at gray centre
+SOUND WHITE odom=(-473,120,170 deg) cam=visible gray=63 raw 77 68 47 57 66 grad=0.0164 spread=14 want=-161 err=30 DRIVE AT-EDGE cmd=614,1600
+SOUND WHITE odom=(-495,124,171 deg) cam=visible gray=59 raw 75 58 46 51 65 grad=0.0174 spread=14 want=180 err=9 DRIVE AT-EDGE cmd=809,1410
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+SOUND WHITE odom=(-517,128,172 deg) cam=visible gray=64 raw 81 65 49 56 71 grad=0.0140 spread=14 want=180 err=8 DRIVE AT-EDGE cmd=832,1392
+[SOUND] CAN=fresh frames=1960 pose_frames=1944 can_age=20ms seq=208 | x=-520 y=133 ang=170.0 st=0x03 | dist_to_P14=105 | idx=50/54 | to-centre audio=WHITE gray=62 odom=(-532,130) | last_stop=at gray centre
+SOUND WHITE odom=(-538,132,173 deg) cam=visible gray=57 raw 68 56 42 50 70 grad=0.0068 spread=14 want=180 err=7 DRIVE AT-EDGE cmd=918,1310
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+SOUND WHITE odom=(-556,134,173 deg) cam=visible gray=60 raw 77 58 44 52 68 grad=0.0155 spread=14 want=180 err=7 DRIVE AT-EDGE cmd=1069,1261
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+AUDIO CMD field=1 snr=-6 dB amp=0.03 seq=18 -> go to WHITE
+[key '[' received, state=SOUND]
+SOUND WHITE odom=(-554,131,175 deg) cam=visible gray=473 raw 636 431 327 317 655 grad=0.0521 spread=14 want=-102 err=83 DRIVE AT-EDGE cmd=555,1894
+[key 'C' received, state=SOUND]
+[SOUND] CAN=fresh frames=1981 pose_frames=1964 can_age=10ms seq=220 | x=-360 y=-55 ang=162.0 st=0x03 | dist_to_P14=166 | idx=50/54 | to-centre audio=WHITE gray=1110 odom=(-360,-55) | last_stop=at gray centre
+SOUND WHITE odom=(-360,-55,169 deg) cam=visible gray=860 raw 1087 798 616 653 1148 grad=0.0004 spread=0 want=-8 err=-177 PIVOT (gradient weak: holding) cmd=1500,-1500
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+SOUND WHITE odom=(-352,-59,185 deg) cam=visible gray=202 raw 210 179 149 199 274 grad=0.0415 spread=4 want=-32 err=143 PIVOT cmd=-1500,1500
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+SOUND WHITE odom=(-340,-63,213 deg) cam=visible gray=183 raw 178 167 142 169 257 grad=0.0534 spread=6 want=-40 err=107 PIVOT cmd=-1500,1500
+[key '[' received, state=SOUND]
+[key 'C' received, state=SOUND]
+SOUND WHITE odom=(-334,-64,239 deg) cam=visible gray=168 raw 174 154 118 149 244 grad=0.0465 spread=7 want=-46 err=75 PIVOT cmd=-1500,1500
+[SOUND] CAN=fresh frames=2001 pose_frames=1984 can_age=10ms seq=228 | x=-312 y=-71 ang=-171.0 st=0x03 | dist_to_P14=202 | idx=50/54 | to-centre audio=WHITE gray=168 odom=(-334,-64) | last_stop=at gray centre
+SOUND WHITE odom=(-329,-67,266 deg) cam=visible gray=152 raw 157 141 112 144 204 grad=0.0426 spread=8 want=-51 err=44 PIVOT cmd=-1500,1500
+AUDIO CMD field=1 snr=-3 dB amp=0.04 seq=19 -> go to WHITE
+SOUND WHITE odom=(-325,-75,286 deg) cam=visible gray=138 raw 147 135 106 133 170 grad=0.0408 spread=10 want=-50 err=23 DRIVE cmd=674,1556
+SOUND WHITE odom=(-319,-97,285 deg) cam=visible gray=128 raw 144 125 97 119 155 grad=0.0379 spread=10 want=-47 err=28 DRIVE cmd=613,1592
+[SOUND] CAN=fresh frames=2022 pose_frames=2004 can_age=0ms seq=240 | x=-329 y=-105 ang=-97.0 st=0x03 | dist_to_P14=224 | idx=50/54 | to-centre audio=WHITE gray=136 odom=(-318,-107) | last_stop=at gray centre
+SOUND WHITE odom=(-316,-121,285 deg) cam=visible gray=122 raw 133 120 94 112 149 grad=0.0289 spread=12 want=-34 err=41 DRIVE cmd=541,1654
+SOUND WHITE odom=(-318,-144,286 deg) cam=visible gray=112 raw 128 107 86 111 130 grad=0.0308 spread=15 want=-28 err=45 DRIVE cmd=582,1613
+SOUND WHITE odom=(-317,-167,289 deg) cam=visible gray=108 raw 129 108 81 99 125 grad=0.0321 spread=16 want=-30 err=41 DRIVE cmd=713,1496
+AUDIO CMD field=1 snr=2 dB amp=0.09 seq=20 -> go to WHITE
+[SOUND] CAN=fresh frames=2041 pose_frames=2022 can_age=81ms seq=249 | x=-335 y=-181 ang=-80.0 st=0x03 | dist_to_P14=294 | idx=50/54 | to-centre audio=WHITE gray=110 odom=(-314,-181) | last_stop=at gray centre
+SOUND WHITE odom=(-313,-189,291 deg) cam=visible gray=107 raw 130 106 83 99 116 grad=0.0292 spread=15 want=-31 err=38 DRIVE cmd=776,1443
+SOUND WHITE odom=(-304,-211,294 deg) cam=covered gray=102 raw 118 101 79 93 120 grad=0.0237 spread=14 want=-36 err=30 DRIVE cmd=816,1381
+SOUND WHITE odom=(-298,-235,295 deg) cam=visible gray=93 raw 113 93 72 85 103 grad=0.0224 spread=14 want=-42 err=23 DRIVE cmd=805,1383
+[SOUND] CAN=fresh frames=2061 pose_frames=2042 can_age=20ms seq=255 | x=-309 y=-266 ang=-70.0 st=0x03 | dist_to_P14=382 | idx=50/54 | to-centre audio=WHITE gray=88 odom=(-294,-258) | last_stop=at gray centre
+SOUND WHITE odom=(-293,-260,295 deg) cam=visible gray=88 raw 104 87 69 82 97 grad=0.0231 spread=14 want=-51 err=15 DRIVE cmd=809,1386
+SOUND WHITE odom=(-289,-282,296 deg) cam=visible gray=91 raw 112 91 69 80 102 grad=0.0207 spread=14 want=-54 err=10 DRIVE cmd=814,1411
+SOUND WHITE odom=(-281,-301,301 deg) cam=visible gray=82 raw 101 76 66 76 93 grad=0.0208 spread=14 want=-57 err=2 DRIVE cmd=921,1317
+SOUND WHITE odom=(-273,-320,302 deg) cam=visible gray=81 raw 99 82 60 72 91 grad=0.0211 spread=14 want=-60 err=-2 DRIVE cmd=1015,1226
+[SOUND] CAN=fresh frames=2081 pose_frames=2062 can_age=10ms seq=8 | x=-285 y=-322 ang=-62.0 st=0x03 | dist_to_P14=443 | idx=50/54 | to-centre audio=WHITE gray=81 odom=(-272,-322) | last_stop=at gray centre
+AUDIO CMD field=1 snr=-6 dB amp=0.03 seq=21 -> go to WHITE
+SOUND WHITE odom=(-263,-338,303 deg) cam=visible gray=81 raw 97 79 62 73 95 grad=0.0182 spread=14 want=-59 err=-2 DRIVE cmd=1107,1133
+SOUND WHITE odom=(-253,-355,303 deg) cam=visible gray=79 raw 99 77 56 70 91 grad=0.0153 spread=14 want=-56 err=1 DRIVE cmd=1175,1077
+SOUND WHITE odom=(-242,-372,303 deg) cam=covered gray=76 raw 96 74 56 67 89 grad=0.0152 spread=14 want=-50 err=7 DRIVE cmd=1168,1085
+[SOUND] CAN=stale frames=2101 pose_frames=2081 can_age=41ms seq=12 | x=-275 y=-339 ang=-61.0 st=0x01 | dist_to_P14=462 | idx=50/54 | to-centre audio=WHITE gray=79 odom=(-238,-379) | last_stop=at gray centre
+SOUND WHITE odom=(-231,-390,304 deg) cam=covered gray=73 raw 92 69 53 66 83 grad=0.0161 spread=14 want=-52 err=4 DRIVE cmd=1205,1048
+SOUND WHITE odom=(-219,-407,304 deg) cam=covered gray=71 raw 88 68 54 64 79 grad=0.0176 spread=14 want=-51 err=5 DRIVE cmd=1141,1118
+SOUND WHITE odom=(-207,-425,305 deg) cam=covered gray=69 raw 87 66 53 64 77 grad=0.0195 spread=14 want=-52 err=3 DRIVE cmd=1068,1188
+AUDIO CMD field=1 snr=0 dB amp=0.05 seq=22 -> go to WHITE
+[SOUND] CAN=stale frames=2122 pose_frames=2101 can_age=30ms seq=12 | x=-275 y=-339 ang=-61.0 st=0x01 | dist_to_P14=462 | idx=50/54 | to-centre audio=WHITE gray=71 odom=(-200,-435) | last_stop=at gray centre
+SOUND WHITE odom=(-195,-442,306 deg) cam=covered gray=69 raw 86 67 53 61 76 grad=0.0186 spread=14 want=-53 err=1 DRIVE cmd=1004,1261
+SOUND WHITE odom=(-182,-461,308 deg) cam=visible gray=67 raw 85 64 50 60 75 grad=0.0167 spread=14 want=-57 err=-5 DRIVE cmd=1020,1246
+SOUND WHITE odom=(-168,-479,309 deg) cam=visible gray=61 raw 71 62 48 54 69 grad=0.0186 spread=14 want=-54 err=-3 DRIVE cmd=1006,1262
+[SOUND] CAN=fresh frames=2142 pose_frames=2121 can_age=10ms seq=22 | x=-155 y=-497 ang=-47.0 st=0x03 | dist_to_P14=653 | idx=50/54 | to-centre audio=WHITE gray=61 odom=(-156,-494) | last_stop=at gray centre
+SOUND WHITE odom=(-154,-497,311 deg) cam=visible gray=63 raw 77 63 47 58 72 grad=0.0200 spread=14 want=-49 err=0 DRIVE cmd=1033,1238
+SOUND WHITE odom=(-139,-513,312 deg) cam=covered gray=63 raw 80 61 47 55 70 grad=0.0183 spread=14 want=-45 err=2 DRIVE cmd=1099,1174
+AUDIO CMD field=1 snr=-2 dB amp=0.04 seq=23 -> go to WHITE
+SOUND WHITE odom=(-125,-529,312 deg) cam=covered gray=62 raw 76 62 48 54 70 grad=0.0159 spread=14 want=-46 err=2 DRIVE cmd=1203,1077
+SOUND WHITE odom=(-110,-545,312 deg) cam=covered gray=61 raw 80 60 46 52 65 grad=0.0150 spread=14 want=-48 err=0 DRIVE cmd=1271,1012
+[SOUND] CAN=stale frames=2163 pose_frames=2141 can_age=0ms seq=22 | x=-155 y=-497 ang=-47.0 st=0x01 | dist_to_P14=653 | idx=50/54 | to-centre audio=WHITE gray=61 odom=(-109,-546) | last_stop=at gray centre
+SOUND WHITE odom=(-96,-561,311 deg) cam=covered gray=55 raw 71 53 44 51 57 grad=0.0131 spread=14 want=-57 err=-9 DRIVE cmd=1376,913
+SOUND WHITE odom=(-81,-578,311 deg) cam=visible gray=58 raw 78 57 44 51 62 grad=0.0148 spread=14 want=-73 err=-24 DRIVE cmd=1500,786
+SOUND WHITE odom=(-66,-595,308 deg) cam=visible gray=56 raw 72 53 41 50 63 grad=0.0190 spread=14 want=-88 err=-36 DRIVE cmd=1545,743
+[SOUND] CAN=fresh frames=2182 pose_frames=2160 can_age=40ms seq=27 | x=-61 y=-596 ang=-48.0 st=0x03 | dist_to_P14=783 | idx=50/54 | to-centre audio=WHITE gray=55 odom=(-61,-601) | last_stop=at gray centre
+SOUND WHITE odom=(-51,-613,307 deg) cam=visible gray=54 raw 67 52 40 49 60 grad=0.0211 spread=14 want=-84 err=-31 DRIVE cmd=1407,874
+SOUND WHITE odom=(-36,-631,307 deg) cam=visible gray=53 raw 66 52 39 46 62 grad=0.0199 spread=14 want=-77 err=-24 DRIVE cmd=1287,999
+SOUND WHITE odom=(-21,-648,308 deg) cam=visible gray=52 raw 66 50 38 47 58 grad=0.0179 spread=14 want=-71 err=-19 DRIVE cmd=1254,1035
+[SOUND] CAN=fresh frames=2202 pose_frames=2180 can_age=20ms seq=35 | x=-19 y=-646 ang=-50.0 st=0x03 | dist_to_P14=847 | idx=50/54 | to-centre audio=WHITE gray=54 odom=(-13,-658) | last_stop=at gray centre
+SOUND WHITE odom=(-7,-665,308 deg) cam=visible gray=56 raw 68 55 44 52 61 grad=0.0087 spread=14 want=-68 err=-16 DRIVE cmd=1296,990
+SOUND WHITE odom=(8,-683,308 deg) cam=visible gray=55 raw 74 54 39 47 59 grad=0.0072 spread=14 want=-49 err=3 DRIVE cmd=1165,1131
+AUDIO CMD field=1 snr=-3 dB amp=0.07 seq=24 -> go to WHITE
+SOUND WHITE odom=(22,-700,310 deg) cam=visible gray=52 raw 68 48 38 45 60 grad=0.0086 spread=14 want=-15 err=36 DRIVE cmd=842,1461
+[SOUND] CAN=fresh frames=2223 pose_frames=2200 can_age=10ms seq=47 | x=34 y=-713 ang=-47.0 st=0x03 | dist_to_P14=931 | idx=50/54 | to-centre audio=WHITE gray=54 odom=(35,-714) | last_stop=at gray centre
+SOUND WHITE odom=(38,-717,317 deg) cam=visible gray=56 raw 75 52 40 48 64 grad=0.0039 spread=14 want=12 err=55 DRIVE cmd=634,1675
+SOUND WHITE odom=(55,-731,327 deg) cam=visible gray=53 raw 68 51 41 47 59 grad=0.0044 spread=14 want=24 err=56 DRIVE cmd=582,1730
+SOUND WHITE odom=(74,-741,335 deg) cam=visible gray=54 raw 74 54 42 49 52 grad=0.0072 spread=15 want=-31 err=-6 DRIVE cmd=1249,1070
+SOUND WHITE odom=(94,-752,331 deg) cam=visible gray=54 raw 70 53 41 49 57 grad=0.0208 spread=15 want=-90 err=-60 DRIVE cmd=1804,492
+[SOUND] CAN=fresh frames=2242 pose_frames=2219 can_age=42ms seq=56 | x=86 y=-751 ang=-21.0 st=0x03 | dist_to_P14=990 | idx=50/54 | to-centre audio=WHITE gray=54 odom=(95,-752) | last_stop=at gray centre
+SOUND WHITE odom=(113,-765,322 deg) cam=visible gray=52 raw 69 50 40 45 55 grad=0.0253 spread=14 want=-112 err=-74 DRIVE cmd=1742,560
+SOUND WHITE odom=(132,-780,318 deg) cam=visible gray=51 raw 66 51 39 44 57 grad=0.0252 spread=14 want=-118 err=-75 DRIVE cmd=1733,569
+AUDIO CMD field=1 snr=-1 dB amp=0.08 seq=25 -> go to WHITE
+SOUND WHITE odom=(150,-798,312 deg) cam=visible gray=53 raw 70 51 41 48 56 grad=0.0273 spread=15 want=-117 err=-69 DRIVE cmd=1768,521
+[SOUND] CAN=fresh frames=2263 pose_frames=2239 can_age=30ms seq=66 | x=149 y=-793 ang=-39.0 st=0x03 | dist_to_P14=1059 | idx=50/54 | to-centre audio=WHITE gray=53 odom=(155,-803) | last_stop=at gray centre
+SOUND WHITE odom=(166,-817,302 deg) cam=visible gray=53 raw 66 51 41 49 59 grad=0.0244 spread=15 want=-125 err=-67 DRIVE cmd=1860,438
+SOUND WHITE odom=(178,-837,292 deg) cam=visible gray=54 raw 71 50 40 48 59 grad=0.0229 spread=14 want=-127 err=-60 DRIVE cmd=1961,341
+SOUND WHITE odom=(186,-860,279 deg) cam=visible gray=52 raw 62 50 40 46 60 grad=0.0123 spread=15 want=-136 err=-55 DRIVE cmd=1984,310
+[SOUND] CAN=fresh frames=2283 pose_frames=2259 can_age=10ms seq=77 | x=198 y=-861 ang=-69.0 st=0x03 | dist_to_P14=1143 | idx=50/54 | to-centre audio=WHITE gray=53 odom=(188,-871) | last_stop=at gray centre
+SOUND WHITE odom=(189,-881,268 deg) cam=visible gray=53 raw 67 55 39 45 58 grad=0.0061 spread=15 want=-151 err=-59 DRIVE cmd=2039,262
+SOUND WHITE odom=(190,-905,256 deg) cam=visible gray=52 raw 70 47 39 47 59 grad=0.0078 spread=15 want=-156 err=-52 DRIVE cmd=1914,386
+AUDIO CMD field=1 snr=3 dB amp=0.11 seq=26 -> go to WHITE
+SOUND WHITE odom=(188,-929,249 deg) cam=visible gray=51 raw 63 50 39 47 55 grad=0.0058 spread=15 want=-149 err=-38 DRIVE cmd=1653,635
+[SOUND] CAN=fresh frames=2304 pose_frames=2279 can_age=0ms seq=87 | x=207 y=-944 ang=-100.0 st=0x03 | dist_to_P14=1218 | idx=50/54 | to-centre audio=WHITE gray=51 odom=(187,-945) | last_stop=at gray centre
+SOUND WHITE odom=(187,-951,252 deg) cam=visible gray=52 raw 61 52 41 48 59 grad=0.0151 spread=14 want=-74 err=34 DRIVE cmd=677,1622
+SOUND WHITE odom=(186,-973,266 deg) cam=visible gray=52 raw 63 53 41 49 56 grad=0.0165 spread=14 want=-45 err=49 DRIVE cmd=444,1873
+SOUND WHITE odom=(190,-996,282 deg) cam=visible gray=49 raw 60 49 38 44 54 grad=0.0188 spread=15 want=-31 err=46 DRIVE cmd=477,1826
+SOUND WHITE odom=(200,-1018,296 deg) cam=visible gray=50 raw 64 47 39 44 57 grad=0.0131 spread=16 want=-21 err=43 DRIVE cmd=577,1728
+[SOUND] CAN=fresh frames=2324 pose_frames=2299 can_age=0ms seq=97 | x=205 y=-1015 ang=-69.0 st=0x03 | dist_to_P14=1278 | idx=50/54 | to-centre audio=WHITE gray=50 odom=(200,-1018) | last_stop=at gray centre
+AUDIO CMD field=1 snr=-6 dB amp=0.11 seq=27 -> go to WHITE
+SOUND WHITE odom=(214,-1038,311 deg) cam=visible gray=55 raw 71 51 43 51 59 grad=0.0103 spread=16 want=3 err=52 DRIVE cmd=563,1748
+SOUND WHITE odom=(233,-1055,326 deg) cam=visible gray=55 raw 71 54 43 50 59 grad=0.0057 spread=15 want=61 err=95 DRIVE cmd=572,1729
+SOUND WHITE odom=(243,-1062,347 deg) cam=visible gray=52 raw 68 50 41 48 55 grad=0.0108 spread=15 want=86 err=99 PIVOT cmd=-1500,1500
+[SOUND] CAN=fresh frames=2344 pose_frames=2318 can_age=30ms seq=107 | x=258 y=-1074 ang=-14.0 st=0x03 | dist_to_P14=1356 | idx=50/54 | to-centre audio=WHITE gray=52 odom=(244,-1063) | last_stop=at gray centre
+SOUND WHITE odom=(244,-1065,13 deg) cam=visible gray=52 raw 63 51 40 47 59 grad=0.0127 spread=15 want=99 err=86 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(246,-1068,38 deg) cam=visible gray=56 raw 70 53 43 49 64 grad=0.0161 spread=15 want=118 err=80 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(249,-1071,64 deg) cam=visible gray=50 raw 59 50 39 46 58 grad=0.0185 spread=16 want=139 err=75 PIVOT cmd=-1500,1500
+AUDIO CMD field=1 snr=4 dB amp=0.09 seq=28 -> go to WHITE
+[SOUND] CAN=fresh frames=2365 pose_frames=2338 can_age=20ms seq=117 | x=258 y=-1075 ang=55.0 st=0x03 | dist_to_P14=1357 | idx=50/54 | to-centre audio=WHITE gray=52 odom=(250,-1072) | last_stop=at gray centre
+SOUND WHITE odom=(250,-1073,89 deg) cam=visible gray=51 raw 58 47 40 47 61 grad=0.0312 spread=17 want=141 err=52 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(254,-1075,113 deg) cam=visible gray=49 raw 61 47 38 48 51 grad=0.0492 spread=13 want=156 err=42 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(255,-1075,136 deg) cam=visible gray=52 raw 65 48 41 48 60 grad=0.0379 spread=13 want=171 err=36 PIVOT cmd=-1500,1500
+[SOUND] CAN=fresh frames=2385 pose_frames=2358 can_age=0ms seq=125 | x=263 y=-1063 ang=88.0 st=0x03 | dist_to_P14=1349 | idx=50/54 | to-centre audio=WHITE gray=53 odom=(250,-1069) | last_stop=at gray centre
+SOUND WHITE odom=(245,-1063,139 deg) cam=visible gray=55 raw 66 55 43 49 61 grad=0.0269 spread=11 want=158 err=19 DRIVE cmd=788,1408
+SOUND WHITE odom=(237,-1040,125 deg) cam=visible gray=51 raw 57 52 41 45 59 grad=0.0252 spread=13 want=160 err=35 DRIVE cmd=685,1517
+AUDIO CMD field=1 snr=-3 dB amp=0.06 seq=29 -> go to WHITE
+SOUND WHITE odom=(229,-1019,122 deg) cam=visible gray=52 raw 60 51 40 45 62 grad=0.0217 spread=17 want=-179 err=59 DRIVE cmd=483,1731
+[SOUND] CAN=fresh frames=2405 pose_frames=2377 can_age=40ms seq=136 | x=254 y=-985 ang=100.0 st=0x03 | dist_to_P14=1277 | idx=50/54 | to-centre audio=WHITE gray=51 odom=(225,-999) | last_stop=at gray centre
+SOUND WHITE odom=(224,-997,123 deg) cam=visible gray=52 raw 59 53 38 48 63 grad=0.0316 spread=17 want=-169 err=69 DRIVE cmd=511,1719
+SOUND WHITE odom=(224,-973,121 deg) cam=visible gray=51 raw 64 50 38 44 61 grad=0.0387 spread=15 want=-166 err=73 DRIVE cmd=477,1735
+SOUND WHITE odom=(217,-950,125 deg) cam=visible gray=52 raw 68 51 39 44 60 grad=0.0508 spread=13 want=-169 err=66 DRIVE cmd=396,1815
+SOUND WHITE odom=(208,-929,132 deg) cam=visible gray=51 raw 65 53 40 46 51 grad=0.0398 spread=13 want=-168 err=60 DRIVE cmd=302,1923
+[SOUND] CAN=fresh frames=2425 pose_frames=2397 can_age=20ms seq=144 | x=233 y=-917 ang=112.0 st=0x03 | dist_to_P14=1209 | idx=50/54 | to-centre audio=WHITE gray=51 odom=(206,-927) | last_stop=at gray centre
+SOUND WHITE odom=(200,-908,140 deg) cam=visible gray=52 raw 66 51 39 47 59 grad=0.0372 spread=14 want=-160 err=61 DRIVE cmd=230,1994
+AUDIO CMD field=1 snr=3 dB amp=0.09 seq=30 -> go to WHITE
+SOUND WHITE odom=(188,-891,150 deg) cam=visible gray=51 raw 65 48 38 45 58 grad=0.0313 spread=15 want=-153 err=57 DRIVE cmd=227,1999
+SOUND WHITE odom=(174,-874,158 deg) cam=visible gray=50 raw 59 49 38 45 57 grad=0.0294 spread=15 want=-151 err=51 DRIVE cmd=337,1904
+[SOUND] CAN=fresh frames=2446 pose_frames=2417 can_age=10ms seq=155 | x=185 y=-844 ang=132.0 st=0x03 | dist_to_P14=1121 | idx=50/54 | to-centre audio=WHITE gray=52 odom=(169,-866) | last_stop=at gray centre
+SOUND WHITE odom=(158,-858,162 deg) cam=visible gray=51 raw 60 50 40 47 56 grad=0.0227 spread=14 want=-149 err=49 DRIVE cmd=439,1790
+SOUND WHITE odom=(138,-846,166 deg) cam=visible gray=54 raw 70 52 41 47 60 grad=0.0122 spread=14 want=-136 err=58 DRIVE cmd=415,1807
+SOUND WHITE odom=(121,-832,167 deg) cam=visible gray=52 raw 65 50 38 44 61 grad=0.0116 spread=14 want=-116 err=77 DRIVE cmd=470,1759
+AUDIO CMD field=1 snr=4 dB amp=0.12 seq=31 -> go to WHITE
+[SOUND] CAN=fresh frames=2467 pose_frames=2437 can_age=0ms seq=164 | x=127 y=-799 ang=147.0 st=0x03 | dist_to_P14=1052 | idx=50/54 | to-centre audio=WHITE gray=54 odom=(109,-822) | last_stop=at gray centre
+SOUND WHITE odom=(104,-818,168 deg) cam=visible gray=53 raw 68 50 40 46 61 grad=0.0139 spread=14 want=-111 err=81 DRIVE cmd=481,1753
+SOUND WHITE odom=(85,-803,170 deg) cam=visible gray=53 raw 68 51 40 45 60 grad=0.0124 spread=13 want=-99 err=90 DRIVE cmd=433,1795
+SOUND WHITE odom=(65,-794,177 deg) cam=visible gray=53 raw 67 51 40 48 59 grad=0.0106 spread=13 want=-100 err=83 DRIVE cmd=348,1886
+[SOUND] CAN=fresh frames=2486 pose_frames=2456 can_age=40ms seq=174 | x=53 y=-763 ang=168.0 st=0x03 | dist_to_P14=984 | idx=50/54 | to-centre audio=WHITE gray=55 odom=(46,-789) | last_stop=at gray centre
+SOUND WHITE odom=(44,-787,186 deg) cam=visible gray=56 raw 70 56 43 50 62 grad=0.0054 spread=14 want=-55 err=118 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(40,-780,211 deg) cam=visible gray=55 raw 70 53 41 48 63 grad=0.0084 spread=14 want=-2 err=147 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(37,-776,236 deg) cam=visible gray=56 raw 71 55 43 49 62 grad=0.0142 spread=14 want=3 err=127 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(30,-775,260 deg) cam=visible gray=57 raw 72 55 43 51 62 grad=0.0162 spread=13 want=11 err=111 PIVOT cmd=-1500,1500
+[SOUND] CAN=fresh frames=2506 pose_frames=2476 can_age=20ms seq=184 | x=3 y=-764 ang=-157.0 st=0x03 | dist_to_P14=962 | idx=50/54 | to-centre audio=WHITE gray=57 odom=(30,-775) | last_stop=at gray centre
+SOUND WHITE odom=(22,-774,283 deg) cam=visible gray=57 raw 73 57 42 50 62 grad=0.0166 spread=13 want=23 err=100 PIVOT cmd=-1500,1500
+AUDIO CMD field=1 snr=0 dB amp=0.20 seq=32 -> go to WHITE
+SOUND WHITE odom=(15,-775,310 deg) cam=visible gray=57 raw 73 54 43 50 65 grad=0.0083 spread=11 want=72 err=122 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(-3,-779,337 deg) cam=visible gray=56 raw 71 55 43 48 62 grad=0.0130 spread=11 want=141 err=164 PIVOT cmd=-1500,1500
+[SOUND] CAN=fresh frames=2527 pose_frames=2496 can_age=11ms seq=195 | x=-54 y=-795 ang=-124.0 st=0x03 | dist_to_P14=967 | idx=50/54 | to-centre audio=WHITE gray=58 odom=(-11,-782) | last_stop=at gray centre
+SOUND WHITE odom=(-15,-784,1 deg) cam=visible gray=56 raw 70 55 43 50 62 grad=0.0122 spread=12 want=165 err=163 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(-24,-788,24 deg) cam=visible gray=57 raw 72 55 42 51 63 grad=0.0079 spread=12 want=173 err=149 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(-31,-792,49 deg) cam=visible gray=57 raw 72 56 44 51 63 grad=0.0016 spread=11 want=-174 err=137 PIVOT (gradient weak: holding) cmd=-1500,1500
+[SOUND] CAN=fresh frames=2547 pose_frames=2516 can_age=0ms seq=205 | x=-75 y=-825 ang=-72.0 st=0x03 | dist_to_P14=987 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(-35,-795) | last_stop=at gray centre
+SOUND WHITE odom=(-35,-794,75 deg) cam=visible gray=55 raw 69 52 42 49 63 grad=0.0051 spread=11 want=136 err=61 PIVOT cmd=-1500,1500
+AUDIO CMD field=1 snr=-3 dB amp=0.06 seq=33 -> go to WHITE
+SOUND WHITE odom=(-49,-804,79 deg) cam=visible gray=55 raw 71 53 42 48 63 grad=0.0066 spread=12 want=120 err=41 DRIVE cmd=468,1789
+SOUND WHITE odom=(-48,-794,72 deg) cam=visible gray=55 raw 71 54 40 50 62 grad=0.0055 spread=10 want=144 err=73 DRIVE cmd=287,1963
+[SOUND] CAN=fresh frames=2567 pose_frames=2535 can_age=40ms seq=214 | x=-55 y=-855 ang=-19.0 st=0x03 | dist_to_P14=1022 | idx=50/54 | to-centre audio=WHITE gray=54 odom=(-43,-787) | last_stop=at gray centre
+SOUND WHITE odom=(-42,-791,64 deg) cam=visible gray=55 raw 69 54 42 49 62 grad=0.0087 spread=9 want=153 err=89 DRIVE cmd=332,1868
+SOUND WHITE odom=(-28,-794,60 deg) cam=visible gray=52 raw 65 51 40 47 59 grad=0.0162 spread=7 want=127 err=67 DRIVE cmd=424,1793
+SOUND WHITE odom=(-17,-785,65 deg) cam=visible gray=55 raw 69 53 42 49 64 grad=0.0141 spread=8 want=103 err=38 DRIVE cmd=766,1474
+AUDIO CMD field=1 snr=6 dB amp=0.13 seq=34 -> go to WHITE
+SOUND WHITE odom=(2,-792,56 deg) cam=visible gray=53 raw 71 51 38 46 57 grad=0.0068 spread=8 want=80 err=24 DRIVE cmd=953,1284
+[SOUND] CAN=fresh frames=2588 pose_frames=2555 can_age=20ms seq=225 | x=29 y=-865 ang=23.0 st=0x03 | dist_to_P14=1064 | idx=50/54 | to-centre audio=WHITE gray=53 odom=(6,-797) | last_stop=at gray centre
+SOUND WHITE odom=(24,-796,47 deg) cam=visible gray=53 raw 71 48 39 46 63 grad=0.0052 spread=8 want=36 err=-11 DRIVE cmd=1370,865
+SOUND WHITE odom=(46,-793,37 deg) cam=visible gray=52 raw 69 48 37 43 63 grad=0.0058 spread=8 want=-14 err=-51 DRIVE cmd=1789,455
+SOUND WHITE odom=(72,-803,20 deg) cam=visible gray=54 raw 74 50 39 47 59 grad=0.0132 spread=8 want=-61 err=-81 DRIVE cmd=1793,475
+[SOUND] CAN=fresh frames=2608 pose_frames=2575 can_age=21ms seq=234 | x=89 y=-843 ang=15.0 st=0x03 | dist_to_P14=1072 | idx=50/54 | to-centre audio=WHITE gray=55 odom=(79,-801) | last_stop=at gray centre
+SOUND WHITE odom=(95,-807,7 deg) cam=visible gray=55 raw 74 48 41 51 59 grad=0.0136 spread=9 want=-94 err=-101 PIVOT cmd=1500,-1500
+AUDIO CMD field=1 snr=6 dB amp=0.09 seq=35 -> go to WHITE
+SOUND WHITE odom=(101,-817,341 deg) cam=visible gray=55 raw 66 56 44 50 59 grad=0.0023 spread=11 want=-82 err=-64 PIVOT cmd=1500,-1500
+SOUND WHITE odom=(116,-828,336 deg) cam=visible gray=52 raw 62 53 41 48 57 grad=0.0014 spread=13 want=38 err=62 DRIVE (gradient weak: holding) cmd=292,1914
+[SOUND] CAN=fresh frames=2629 pose_frames=2595 can_age=0ms seq=245 | x=131 y=-856 ang=-27.0 st=0x03 | dist_to_P14=1103 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(128,-836) | last_stop=at gray centre
+SOUND WHITE odom=(136,-839,355 deg) cam=visible gray=53 raw 65 55 42 49 54 grad=0.0021 spread=13 want=61 err=66 DRIVE cmd=404,1838
+SOUND WHITE odom=(156,-843,10 deg) cam=visible gray=52 raw 66 51 41 47 56 grad=0.0044 spread=14 want=65 err=55 DRIVE cmd=523,1719
+SOUND WHITE odom=(175,-843,15 deg) cam=visible gray=53 raw 67 51 41 48 56 grad=0.0091 spread=17 want=28 err=13 DRIVE cmd=1099,1159
+[SOUND] CAN=fresh frames=2648 pose_frames=2614 can_age=30ms seq=255 | x=189 y=-850 ang=18.0 st=0x03 | dist_to_P14=1128 | idx=50/54 | to-centre audio=WHITE gray=52 odom=(190,-841) | last_stop=at gray centre
+SOUND WHITE odom=(193,-841,15 deg) cam=visible gray=53 raw 64 55 40 47 60 grad=0.0084 spread=17 want=6 err=-9 DRIVE cmd=1410,866
+AUDIO CMD field=1 snr=4 dB amp=0.08 seq=36 -> go to WHITE
+SOUND WHITE odom=(212,-837,15 deg) cam=visible gray=53 raw 68 51 39 46 61 grad=0.0110 spread=15 want=43 err=28 DRIVE cmd=899,1363
+SOUND WHITE odom=(233,-832,20 deg) cam=visible gray=53 raw 69 51 40 45 59 grad=0.0068 spread=14 want=79 err=59 DRIVE cmd=432,1829
+SOUND WHITE odom=(251,-825,32 deg) cam=visible gray=53 raw 71 53 40 48 53 grad=0.0054 spread=14 want=121 err=90 DRIVE cmd=347,1932
+[SOUND] CAN=fresh frames=2669 pose_frames=2634 can_age=22ms seq=8 | x=251 y=-831 ang=25.0 st=0x03 | dist_to_P14=1148 | idx=50/54 | to-centre audio=WHITE gray=53 odom=(253,-824) | last_stop=at gray centre
+SOUND WHITE odom=(258,-822,51 deg) cam=visible gray=54 raw 68 53 40 48 61 grad=0.0098 spread=15 want=-157 err=151 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(257,-825,74 deg) cam=visible gray=53 raw 59 54 42 48 61 grad=0.0075 spread=15 want=-149 err=136 PIVOT cmd=-1500,1500
+AUDIO CMD field=1 snr=2 dB amp=0.08 seq=37 -> go to WHITE
+SOUND WHITE odom=(257,-828,98 deg) cam=visible gray=56 raw 65 55 44 51 63 grad=0.0163 spread=16 want=-178 err=83 PIVOT cmd=-1500,1500
+[SOUND] CAN=fresh frames=2689 pose_frames=2653 can_age=20ms seq=18 | x=255 y=-833 ang=72.0 st=0x03 | dist_to_P14=1152 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(257,-829) | last_stop=at gray centre
+SOUND WHITE odom=(257,-831,122 deg) cam=visible gray=52 raw 63 49 40 51 55 grad=0.0171 spread=17 want=-169 err=69 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(255,-831,143 deg) cam=visible gray=53 raw 68 51 40 47 59 grad=0.0174 spread=13 want=-155 err=62 PIVOT cmd=-1500,1500
+SOUND WHITE odom=(255,-831,164 deg) cam=visible gray=52 raw 69 49 38 45 61 grad=0.0164 spread=12 want=-146 err=51 PIVOT cmd=-1500,1500
+[SOUND] CAN=fresh frames=2709 pose_frames=2673 can_age=0ms seq=28 | x=249 y=-819 ang=96.0 st=0x03 | dist_to_P14=1137 | idx=50/54 | to-centre audio=WHITE gray=55 odom=(255,-830) | last_stop=at gray centre
+SOUND WHITE odom=(248,-827,168 deg) cam=visible gray=53 raw 69 48 39 47 60 grad=0.0155 spread=11 want=-174 err=18 DRIVE cmd=1029,1208
+SOUND WHITE odom=(227,-813,149 deg) cam=visible gray=53 raw 62 53 41 48 60 grad=0.0121 spread=12 want=-177 err=34 DRIVE cmd=759,1440
+SOUND WHITE odom=(209,-798,149 deg) cam=visible gray=53 raw 66 50 41 46 60 grad=0.0176 spread=18 want=-156 err=55 DRIVE cmd=401,1814
+AUDIO CMD field=1 snr=-7 dB amp=0.05 seq=38 -> go to WHITE
+[SOUND] CAN=fresh frames=2729 pose_frames=2692 can_age=41ms seq=37 | x=237 y=-760 ang=103.0 st=0x03 | dist_to_P14=1082 | idx=50/54 | to-centre audio=WHITE gray=52 odom=(200,-782) | last_stop=at gray centre
+SOUND WHITE odom=(197,-780,153 deg) cam=visible gray=54 raw 68 53 41 48 59 grad=0.0147 spread=17 want=-140 err=67 DRIVE cmd=283,1945
+SOUND WHITE odom=(192,-756,152 deg) cam=visible gray=50 raw 59 52 41 46 53 grad=0.0160 spread=14 want=-134 err=74 DRIVE cmd=235,1985
+SOUND WHITE odom=(175,-744,166 deg) cam=visible gray=50 raw 58 52 40 44 58 grad=0.0257 spread=13 want=-146 err=49 DRIVE cmd=361,1867
+SOUND WHITE odom=(153,-740,176 deg) cam=covered gray=52 raw 63 52 40 46 58 grad=0.0249 spread=14 want=-149 err=35 DRIVE cmd=578,1659
+[SOUND] CAN=stale frames=2749 pose_frames=2712 can_age=22ms seq=45 | x=212 y=-704 ang=127.0 st=0x03 | dist_to_P14=1023 | idx=50/54 | to-centre audio=WHITE gray=52 odom=(152,-740) | last_stop=at gray centre
+SOUND WHITE odom=(147,-716,170 deg) cam=visible gray=52 raw 62 50 39 47 61 grad=0.0280 spread=14 want=-146 err=44 DRIVE cmd=573,1659
+AUDIO CMD field=1 snr=-1 dB amp=0.06 seq=39 -> go to WHITE
+SOUND WHITE odom=(127,-708,174 deg) cam=visible gray=55 raw 67 56 43 50 58 grad=0.0226 spread=14 want=-137 err=49 DRIVE cmd=589,1632
+SOUND WHITE odom=(115,-687,173 deg) cam=visible gray=55 raw 69 54 42 51 60 grad=0.0205 spread=14 want=-122 err=64 DRIVE cmd=512,1722
+[SOUND] CAN=fresh frames=2770 pose_frames=2732 can_age=10ms seq=57 | x=141 y=-652 ang=155.0 st=0x03 | dist_to_P14=938 | idx=50/54 | to-centre audio=WHITE gray=55 odom=(109,-686) | last_stop=at gray centre
+SOUND WHITE odom=(100,-673,177 deg) cam=visible gray=55 raw 70 53 42 50 62 grad=0.0251 spread=14 want=-100 err=83 DRIVE cmd=492,1750
+[key 'x' received, state=SOUND]
+Manual stop: motors off, state=DONE. Press B to start again.
+RX ID=0x101 DLC=8 Data=00 65 FD 87 06 7C 03 3F 
+RX POSE x=101 mm y=-633 mm angle=166.0 deg status=0x03 seq=63
+RX ID=0x101 DLC=8 Data=00 5B FD 8A 06 A4 03 40 
+RX POSE x=91 mm y=-630 mm angle=170.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=00 5B FD 8A 06 A4 03 40 
+RX POSE x=91 mm y=-630 mm angle=170.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=00 5B FD 8A 06 A4 03 40 
+RX POSE x=91 mm y=-630 mm angle=170.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=00 5B FD 8A 06 A4 03 40 
+RX POSE x=91 mm y=-630 mm angle=170.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=00 5B FD 8A 06 A4 03 40 
+RX POSE x=91 mm y=-630 mm angle=170.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 43 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 43 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 43 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 44 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=68
+[DONE] CAN=fresh frames=2790 pose_frames=2752 can_age=0ms seq=68 | x=86 y=-631 ang=174.0 st=0x03 | dist_to_P14=889 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 44 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=68
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 45 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=69
+RX ID=0x102 DLC=4 Data=01 F9 0D 28 
+AUDIO CMD field=1 snr=-7 dB amp=0.05 seq=40 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 45 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=69
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 46 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=70
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 46 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=70
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 46 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=70
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 46 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=70
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 46 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=70
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 49 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=73
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 4A 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 4A 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 4A 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 4A 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 4B 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=75
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 4C 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=76
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 4C 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=76
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 4D 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=77
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 4D 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=77
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 4E 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=78
+[DONE] CAN=fresh frames=2810 pose_frames=2771 can_age=40ms seq=78 | x=83 y=-629 ang=174.0 st=0x03 | dist_to_P14=886 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 4E 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=78
+RX ID=0x101 DLC=8 Data=00 55 FD 8A 06 C2 03 4F 
+RX POSE x=85 mm y=-630 mm angle=173.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=00 55 FD 8A 06 C2 03 4F 
+RX POSE x=85 mm y=-630 mm angle=173.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 50 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=80
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 50 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=80
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 51 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 51 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 51 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 51 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 53 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=83
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 C2 03 54 
+RX POSE x=86 mm y=-633 mm angle=173.0 deg status=0x03 seq=84
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 C2 03 54 
+RX POSE x=86 mm y=-633 mm angle=173.0 deg status=0x03 seq=84
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 55 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 55 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 55 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 56 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=86
+RX ID=0x102 DLC=4 Data=01 03 0A 29 
+AUDIO CMD field=1 snr=3 dB amp=0.04 seq=41 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 56 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 C2 03 57 
+RX POSE x=86 mm y=-633 mm angle=173.0 deg status=0x03 seq=87
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 C2 03 57 
+RX POSE x=86 mm y=-633 mm angle=173.0 deg status=0x03 seq=87
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 58 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=88
+[DONE] CAN=fresh frames=2831 pose_frames=2791 can_age=40ms seq=88 | x=85 y=-632 ang=174.0 st=0x03 | dist_to_P14=889 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 58 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=88
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 CC 03 59 
+RX POSE x=83 mm y=-630 mm angle=174.0 deg status=0x03 seq=89
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 5A 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=90
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 5A 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=90
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 5B 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=91
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 5B 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=91
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 5C 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=92
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 5C 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=92
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 5D 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 5D 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 5D 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 C2 03 5E 
+RX POSE x=84 mm y=-629 mm angle=173.0 deg status=0x03 seq=94
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 C2 03 5E 
+RX POSE x=84 mm y=-629 mm angle=173.0 deg status=0x03 seq=94
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 B8 03 5F 
+RX POSE x=86 mm y=-634 mm angle=172.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 B8 03 5F 
+RX POSE x=86 mm y=-634 mm angle=172.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 B8 03 5F 
+RX POSE x=86 mm y=-634 mm angle=172.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 B8 03 5F 
+RX POSE x=86 mm y=-634 mm angle=172.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 61 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=97
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 62 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=98
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 62 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=98
+[DONE] CAN=fresh frames=2851 pose_frames=2811 can_age=30ms seq=98 | x=85 y=-634 ang=174.0 st=0x03 | dist_to_P14=891 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 63 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=99
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 63 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=99
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 C2 03 64 
+RX POSE x=84 mm y=-629 mm angle=173.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 C2 03 64 
+RX POSE x=84 mm y=-629 mm angle=173.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 C2 03 64 
+RX POSE x=84 mm y=-629 mm angle=173.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 65 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=101
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 65 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=101
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 66 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=102
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 66 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=102
+RX ID=0x101 DLC=8 Data=00 53 FD 8D 06 C2 03 67 
+RX POSE x=83 mm y=-627 mm angle=173.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=00 53 FD 8C 06 CC 03 68 
+RX POSE x=83 mm y=-628 mm angle=174.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=00 53 FD 8C 06 CC 03 68 
+RX POSE x=83 mm y=-628 mm angle=174.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 C2 03 69 
+RX POSE x=83 mm y=-630 mm angle=173.0 deg status=0x03 seq=105
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 C2 03 69 
+RX POSE x=83 mm y=-630 mm angle=173.0 deg status=0x03 seq=105
+RX ID=0x101 DLC=8 Data=00 58 FD 87 06 CC 03 6A 
+RX POSE x=88 mm y=-633 mm angle=174.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=00 58 FD 87 06 CC 03 6A 
+RX POSE x=88 mm y=-633 mm angle=174.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=00 58 FD 87 06 CC 03 6A 
+RX POSE x=88 mm y=-633 mm angle=174.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=00 58 FD 87 06 CC 03 6A 
+RX POSE x=88 mm y=-633 mm angle=174.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=00 57 FD 86 06 CC 03 6B 
+RX POSE x=87 mm y=-634 mm angle=174.0 deg status=0x03 seq=107
+RX ID=0x101 DLC=8 Data=00 57 FD 86 06 CC 03 6B 
+RX POSE x=87 mm y=-634 mm angle=174.0 deg status=0x03 seq=107
+[DONE] CAN=fresh frames=2871 pose_frames=2831 can_age=20ms seq=107 | x=87 y=-634 ang=174.0 st=0x03 | dist_to_P14=892 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 57 FD 86 06 CC 03 6B 
+RX POSE x=87 mm y=-634 mm angle=174.0 deg status=0x03 seq=107
+RX ID=0x101 DLC=8 Data=00 57 FD 86 06 CC 03 6B 
+RX POSE x=87 mm y=-634 mm angle=174.0 deg status=0x03 seq=107
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 6E 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=00 58 FD 86 06 CC 03 6F 
+RX POSE x=88 mm y=-634 mm angle=174.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=00 58 FD 86 06 CC 03 6F 
+RX POSE x=88 mm y=-634 mm angle=174.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=00 58 FD 86 06 CC 03 6F 
+RX POSE x=88 mm y=-634 mm angle=174.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=00 58 FD 86 06 CC 03 6F 
+RX POSE x=88 mm y=-634 mm angle=174.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 70 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=112
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 71 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 71 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 71 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 71 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 71 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 71 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 74 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 74 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 75 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=117
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 76 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 76 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 76 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=118
+[DONE] CAN=fresh frames=2891 pose_frames=2851 can_age=10ms seq=118 | x=86 y=-631 ang=174.0 st=0x03 | dist_to_P14=889 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 58 FD 87 06 CC 03 77 
+RX POSE x=88 mm y=-633 mm angle=174.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=00 58 FD 87 06 CC 03 77 
+RX POSE x=88 mm y=-633 mm angle=174.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 78 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 78 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 78 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 78 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 7A 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=122
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 7A 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=122
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 7B 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=123
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 7B 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=123
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 7C 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 7D 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 7D 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 7D 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=00 58 FD 86 06 C2 03 7E 
+RX POSE x=88 mm y=-634 mm angle=173.0 deg status=0x03 seq=126
+RX ID=0x101 DLC=8 Data=00 58 FD 85 06 B8 03 7F 
+RX POSE x=88 mm y=-635 mm angle=172.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=00 58 FD 85 06 B8 03 7F 
+RX POSE x=88 mm y=-635 mm angle=172.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=00 58 FD 85 06 B8 03 7F 
+RX POSE x=88 mm y=-635 mm angle=172.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=00 58 FD 88 06 CC 03 80 
+RX POSE x=88 mm y=-632 mm angle=174.0 deg status=0x03 seq=128
+RX ID=0x101 DLC=8 Data=00 58 FD 88 06 CC 03 80 
+RX POSE x=88 mm y=-632 mm angle=174.0 deg status=0x03 seq=128
+[DONE] CAN=fresh frames=2911 pose_frames=2871 can_age=0ms seq=128 | x=88 y=-632 ang=174.0 st=0x03 | dist_to_P14=891 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 81 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 C2 03 82 
+RX POSE x=84 mm y=-629 mm angle=173.0 deg status=0x03 seq=130
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 C2 03 82 
+RX POSE x=84 mm y=-629 mm angle=173.0 deg status=0x03 seq=130
+RX ID=0x101 DLC=8 Data=00 58 FD 87 06 CC 03 83 
+RX POSE x=88 mm y=-633 mm angle=174.0 deg status=0x03 seq=131
+RX ID=0x101 DLC=8 Data=00 58 FD 87 06 CC 03 83 
+RX POSE x=88 mm y=-633 mm angle=174.0 deg status=0x03 seq=131
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 84 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=132
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 85 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 85 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 85 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 85 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 85 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 85 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 85 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 85 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 88 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 CC 03 89 
+RX POSE x=84 mm y=-629 mm angle=174.0 deg status=0x03 seq=137
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 8A 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=138
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 8A 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=138
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 8A 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=138
+[DONE] CAN=fresh frames=2930 pose_frames=2890 can_age=40ms seq=138 | x=87 y=-633 ang=174.0 st=0x03 | dist_to_P14=891 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 B8 03 8B 
+RX POSE x=83 mm y=-630 mm angle=172.0 deg status=0x03 seq=139
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 B8 03 8B 
+RX POSE x=83 mm y=-630 mm angle=172.0 deg status=0x03 seq=139
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 8C 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 8C 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 8C 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 8C 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 8C 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 8E 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=142
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 8F 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=143
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 8F 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=143
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 8F 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=143
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 90 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 90 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 90 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 90 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 92 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=146
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 CC 03 93 
+RX POSE x=84 mm y=-630 mm angle=174.0 deg status=0x03 seq=147
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 C2 03 94 
+RX POSE x=85 mm y=-631 mm angle=173.0 deg status=0x03 seq=148
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 C2 03 94 
+RX POSE x=85 mm y=-631 mm angle=173.0 deg status=0x03 seq=148
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 C2 03 94 
+RX POSE x=85 mm y=-631 mm angle=173.0 deg status=0x03 seq=148
+[DONE] CAN=fresh frames=2950 pose_frames=2910 can_age=30ms seq=148 | x=85 y=-631 ang=173.0 st=0x03 | dist_to_P14=888 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 C2 03 95 
+RX POSE x=84 mm y=-628 mm angle=173.0 deg status=0x03 seq=149
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 96 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 96 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 96 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 96 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 97 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=151
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 97 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=151
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 C2 03 98 
+RX POSE x=85 mm y=-632 mm angle=173.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 C2 03 98 
+RX POSE x=85 mm y=-632 mm angle=173.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 C2 03 98 
+RX POSE x=85 mm y=-632 mm angle=173.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 C2 03 98 
+RX POSE x=85 mm y=-632 mm angle=173.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 9A 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=154
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 9B 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=155
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 9C 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=156
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 9C 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=156
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 9D 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=157
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 9D 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=157
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 9E 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 9E 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 9E 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=158
+[DONE] CAN=fresh frames=2970 pose_frames=2930 can_age=20ms seq=158 | x=85 y=-632 ang=174.0 st=0x03 | dist_to_P14=889 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 9F 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=159
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 9F 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=159
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 9F 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=159
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 A0 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=160
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 A1 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=161
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 A2 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 A2 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=00 56 FD 8A 06 CC 03 A3 
+RX POSE x=86 mm y=-630 mm angle=174.0 deg status=0x03 seq=163
+RX ID=0x101 DLC=8 Data=00 56 FD 8A 06 CC 03 A3 
+RX POSE x=86 mm y=-630 mm angle=174.0 deg status=0x03 seq=163
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 A4 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=164
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 A4 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=164
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 A4 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=164
+RX ID=0x101 DLC=8 Data=00 57 FD 86 06 C2 03 A5 
+RX POSE x=87 mm y=-634 mm angle=173.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=00 57 FD 86 06 C2 03 A5 
+RX POSE x=87 mm y=-634 mm angle=173.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=00 57 FD 86 06 C2 03 A6 
+RX POSE x=87 mm y=-634 mm angle=173.0 deg status=0x03 seq=166
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 A7 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=167
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 A7 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=167
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 A7 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=167
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 A7 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=167
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 A8 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=168
+[DONE] CAN=fresh frames=2990 pose_frames=2950 can_age=10ms seq=168 | x=85 y=-632 ang=174.0 st=0x03 | dist_to_P14=889 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 A9 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 A9 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 A9 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=00 53 FD 8C 06 C2 03 AA 
+RX POSE x=83 mm y=-628 mm angle=173.0 deg status=0x03 seq=170
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 AB 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=171
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 B8 03 AC 
+RX POSE x=84 mm y=-631 mm angle=172.0 deg status=0x03 seq=172
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 B8 03 AC 
+RX POSE x=84 mm y=-631 mm angle=172.0 deg status=0x03 seq=172
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 B8 03 AD 
+RX POSE x=84 mm y=-632 mm angle=172.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 B8 03 AD 
+RX POSE x=84 mm y=-632 mm angle=172.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 B8 03 AD 
+RX POSE x=84 mm y=-632 mm angle=172.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 B8 03 AD 
+RX POSE x=84 mm y=-632 mm angle=172.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 B8 03 AD 
+RX POSE x=84 mm y=-632 mm angle=172.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 CC 03 B0 
+RX POSE x=83 mm y=-630 mm angle=174.0 deg status=0x03 seq=176
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 CC 03 B0 
+RX POSE x=83 mm y=-630 mm angle=174.0 deg status=0x03 seq=176
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 CC 03 B0 
+RX POSE x=83 mm y=-630 mm angle=174.0 deg status=0x03 seq=176
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 C2 03 B1 
+RX POSE x=84 mm y=-630 mm angle=173.0 deg status=0x03 seq=177
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 C2 03 B1 
+RX POSE x=84 mm y=-630 mm angle=173.0 deg status=0x03 seq=177
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 B2 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=178
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 B3 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=179
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 B3 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=179
+[DONE] CAN=fresh frames=3010 pose_frames=2970 can_age=0ms seq=179 | x=83 y=-629 ang=174.0 st=0x03 | dist_to_P14=886 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 B4 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 B4 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 B4 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 B4 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 B5 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=181
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 B6 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=182
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 C2 03 B7 
+RX POSE x=83 mm y=-630 mm angle=173.0 deg status=0x03 seq=183
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 C2 03 B7 
+RX POSE x=83 mm y=-630 mm angle=173.0 deg status=0x03 seq=183
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 C2 03 B8 
+RX POSE x=83 mm y=-629 mm angle=173.0 deg status=0x03 seq=184
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 C2 03 B8 
+RX POSE x=83 mm y=-629 mm angle=173.0 deg status=0x03 seq=184
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 C2 03 B8 
+RX POSE x=83 mm y=-629 mm angle=173.0 deg status=0x03 seq=184
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 B9 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=185
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 B9 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=185
+RX ID=0x101 DLC=8 Data=00 52 FD 8B 06 CC 03 BA 
+RX POSE x=82 mm y=-629 mm angle=174.0 deg status=0x03 seq=186
+RX ID=0x101 DLC=8 Data=00 52 FD 8B 06 CC 03 BA 
+RX POSE x=82 mm y=-629 mm angle=174.0 deg status=0x03 seq=186
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 BB 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=187
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 BB 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=187
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 BC 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=188
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 C2 03 BD 
+RX POSE x=83 mm y=-629 mm angle=173.0 deg status=0x03 seq=189
+[DONE] CAN=fresh frames=3029 pose_frames=2989 can_age=40ms seq=189 | x=83 y=-629 ang=173.0 st=0x03 | dist_to_P14=886 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 C2 03 BD 
+RX POSE x=83 mm y=-629 mm angle=173.0 deg status=0x03 seq=189
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 BE 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=190
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 BE 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=190
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 CC 03 BF 
+RX POSE x=83 mm y=-630 mm angle=174.0 deg status=0x03 seq=191
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 C2 03 C0 
+RX POSE x=83 mm y=-629 mm angle=173.0 deg status=0x03 seq=192
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 C2 03 C0 
+RX POSE x=83 mm y=-629 mm angle=173.0 deg status=0x03 seq=192
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 C2 03 C0 
+RX POSE x=83 mm y=-629 mm angle=173.0 deg status=0x03 seq=192
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 C2 03 C0 
+RX POSE x=83 mm y=-629 mm angle=173.0 deg status=0x03 seq=192
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 C1 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=193
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 C1 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=193
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 C2 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=194
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 C3 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=195
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 C3 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=195
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 C4 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=196
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 C4 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=196
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 C5 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=197
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 C5 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=197
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 CC 03 C6 
+RX POSE x=84 mm y=-630 mm angle=174.0 deg status=0x03 seq=198
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 CC 03 C6 
+RX POSE x=84 mm y=-630 mm angle=174.0 deg status=0x03 seq=198
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 CC 03 C6 
+RX POSE x=84 mm y=-630 mm angle=174.0 deg status=0x03 seq=198
+[DONE] CAN=fresh frames=3049 pose_frames=3009 can_age=30ms seq=198 | x=84 y=-630 ang=174.0 st=0x03 | dist_to_P14=887 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 C7 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=199
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 C7 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=199
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 C8 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=200
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 B8 03 C9 
+RX POSE x=86 mm y=-634 mm angle=172.0 deg status=0x03 seq=201
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 B8 03 C9 
+RX POSE x=86 mm y=-634 mm angle=172.0 deg status=0x03 seq=201
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 CA 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=202
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 CA 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=202
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 CB 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=203
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 CB 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=203
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 CC 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=204
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 CD 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=205
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 CD 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=205
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 CC 03 CE 
+RX POSE x=84 mm y=-630 mm angle=174.0 deg status=0x03 seq=206
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 CC 03 CE 
+RX POSE x=84 mm y=-630 mm angle=174.0 deg status=0x03 seq=206
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 CC 03 CE 
+RX POSE x=84 mm y=-630 mm angle=174.0 deg status=0x03 seq=206
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 CF 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=207
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 CF 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=207
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 D0 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=208
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 D0 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=208
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D1 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=209
+[DONE] CAN=fresh frames=3069 pose_frames=3029 can_age=20ms seq=209 | x=83 y=-629 ang=174.0 st=0x03 | dist_to_P14=886 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D1 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=209
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D2 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=210
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D2 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=210
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D2 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=210
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D2 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=210
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D4 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=212
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D4 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=212
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D4 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=212
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D4 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=212
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 D6 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=214
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D7 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=215
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D7 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=215
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 D7 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=215
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 D8 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=216
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 D8 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=216
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 C2 03 D9 
+RX POSE x=86 mm y=-633 mm angle=173.0 deg status=0x03 seq=217
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 C2 03 D9 
+RX POSE x=86 mm y=-633 mm angle=173.0 deg status=0x03 seq=217
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 DA 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=218
+RX ID=0x101 DLC=8 Data=00 53 FD 89 06 CC 03 DB 
+RX POSE x=83 mm y=-631 mm angle=174.0 deg status=0x03 seq=219
+RX ID=0x101 DLC=8 Data=00 53 FD 89 06 CC 03 DB 
+RX POSE x=83 mm y=-631 mm angle=174.0 deg status=0x03 seq=219
+[DONE] CAN=fresh frames=3089 pose_frames=3049 can_age=10ms seq=219 | x=83 y=-631 ang=174.0 st=0x03 | dist_to_P14=887 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 DC 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=220
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 DC 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=220
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 B8 03 DD 
+RX POSE x=86 mm y=-633 mm angle=172.0 deg status=0x03 seq=221
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 B8 03 DD 
+RX POSE x=86 mm y=-633 mm angle=172.0 deg status=0x03 seq=221
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 B8 03 DD 
+RX POSE x=86 mm y=-633 mm angle=172.0 deg status=0x03 seq=221
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 DE 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=222
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 DE 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=222
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 DF 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=223
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 DF 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=223
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 B8 03 E0 
+RX POSE x=84 mm y=-629 mm angle=172.0 deg status=0x03 seq=224
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 E1 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=225
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 E1 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=225
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 C2 03 E2 
+RX POSE x=83 mm y=-630 mm angle=173.0 deg status=0x03 seq=226
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 C2 03 E2 
+RX POSE x=83 mm y=-630 mm angle=173.0 deg status=0x03 seq=226
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 E3 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=227
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 E3 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=227
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 E3 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=227
+RX ID=0x101 DLC=8 Data=00 53 FD 8A 06 CC 03 E4 
+RX POSE x=83 mm y=-630 mm angle=174.0 deg status=0x03 seq=228
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 E5 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=229
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 E5 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=229
+[DONE] CAN=fresh frames=3109 pose_frames=3069 can_age=0ms seq=229 | x=85 y=-632 ang=174.0 st=0x03 | dist_to_P14=889 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 E6 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=230
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 E6 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=230
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 E7 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=231
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 E7 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=231
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 CC 03 E8 
+RX POSE x=84 mm y=-629 mm angle=174.0 deg status=0x03 seq=232
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 E9 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=233
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 E9 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=233
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 EA 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=234
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 EA 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=234
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 EA 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=234
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 EB 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=235
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 EB 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=235
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 EB 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=235
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 EB 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=235
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 ED 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=237
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 C2 03 EE 
+RX POSE x=84 mm y=-630 mm angle=173.0 deg status=0x03 seq=238
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 C2 03 EE 
+RX POSE x=84 mm y=-630 mm angle=173.0 deg status=0x03 seq=238
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 C2 03 EE 
+RX POSE x=84 mm y=-630 mm angle=173.0 deg status=0x03 seq=238
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 EF 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=239
+[DONE] CAN=fresh frames=3128 pose_frames=3088 can_age=40ms seq=239 | x=83 y=-629 ang=174.0 st=0x03 | dist_to_P14=886 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 53 FD 8B 06 CC 03 EF 
+RX POSE x=83 mm y=-629 mm angle=174.0 deg status=0x03 seq=239
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 F0 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=240
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 F1 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=241
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 F1 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=241
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 F1 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=241
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 F1 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=241
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 F3 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=243
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 F3 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=243
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 F3 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=243
+RX ID=0x101 DLC=8 Data=00 54 FD 8C 06 CC 03 F3 
+RX POSE x=84 mm y=-628 mm angle=174.0 deg status=0x03 seq=243
+RX ID=0x101 DLC=8 Data=00 54 FD 8B 06 B8 03 F4 
+RX POSE x=84 mm y=-629 mm angle=172.0 deg status=0x03 seq=244
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 C2 03 F5 
+RX POSE x=84 mm y=-630 mm angle=173.0 deg status=0x03 seq=245
+RX ID=0x101 DLC=8 Data=00 54 FD 8A 06 C2 03 F5 
+RX POSE x=84 mm y=-630 mm angle=173.0 deg status=0x03 seq=245
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 CC 03 F6 
+RX POSE x=84 mm y=-633 mm angle=174.0 deg status=0x03 seq=246
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 CC 03 F7 
+RX POSE x=84 mm y=-633 mm angle=174.0 deg status=0x03 seq=247
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 CC 03 F7 
+RX POSE x=84 mm y=-633 mm angle=174.0 deg status=0x03 seq=247
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 F8 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 F8 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 F8 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 F8 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=248
+[DONE] CAN=fresh frames=3148 pose_frames=3108 can_age=30ms seq=248 | x=85 y=-633 ang=174.0 st=0x03 | dist_to_P14=890 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 F8 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 F8 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 F9 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=249
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 FB 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=251
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 FC 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=252
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 FC 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=252
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 C2 03 FD 
+RX POSE x=84 mm y=-631 mm angle=173.0 deg status=0x03 seq=253
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 C2 03 FD 
+RX POSE x=84 mm y=-631 mm angle=173.0 deg status=0x03 seq=253
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 C2 03 FD 
+RX POSE x=84 mm y=-631 mm angle=173.0 deg status=0x03 seq=253
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 C2 03 FE 
+RX POSE x=84 mm y=-632 mm angle=173.0 deg status=0x03 seq=254
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 C2 03 FE 
+RX POSE x=84 mm y=-632 mm angle=173.0 deg status=0x03 seq=254
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 FF 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=255
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 00 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=0
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 00 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=0
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 01 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=1
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 01 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=1
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 02 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=2
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 03 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=3
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 03 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=3
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 03 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=3
+[DONE] CAN=fresh frames=3168 pose_frames=3128 can_age=20ms seq=3 | x=85 y=-633 ang=174.0 st=0x03 | dist_to_P14=890 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 03 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=3
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 04 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=4
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 04 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=4
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 B8 03 05 
+RX POSE x=85 mm y=-634 mm angle=172.0 deg status=0x03 seq=5
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 B8 03 06 
+RX POSE x=86 mm y=-634 mm angle=172.0 deg status=0x03 seq=6
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 C2 03 07 
+RX POSE x=85 mm y=-632 mm angle=173.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 C2 03 07 
+RX POSE x=85 mm y=-632 mm angle=173.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 C2 03 07 
+RX POSE x=85 mm y=-632 mm angle=173.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 C2 03 07 
+RX POSE x=85 mm y=-632 mm angle=173.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 08 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=8
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 09 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=9
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 09 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=9
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0A 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=10
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0D 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=13
+[DONE] CAN=fresh frames=3188 pose_frames=3148 can_age=10ms seq=13 | x=85 y=-633 ang=174.0 st=0x03 | dist_to_P14=890 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0E 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=14
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0E 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=14
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 0E 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=14
+RX ID=0x101 DLC=8 Data=00 54 FD 86 06 CC 03 10 
+RX POSE x=84 mm y=-634 mm angle=174.0 deg status=0x03 seq=16
+RX ID=0x101 DLC=8 Data=00 54 FD 86 06 CC 03 10 
+RX POSE x=84 mm y=-634 mm angle=174.0 deg status=0x03 seq=16
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 11 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=17
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 11 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=17
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 11 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=17
+RX ID=0x101 DLC=8 Data=00 54 FD 85 06 CC 03 12 
+RX POSE x=84 mm y=-635 mm angle=174.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=00 54 FD 85 06 CC 03 12 
+RX POSE x=84 mm y=-635 mm angle=174.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 13 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=19
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 13 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=19
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 C2 03 14 
+RX POSE x=84 mm y=-632 mm angle=173.0 deg status=0x03 seq=20
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 C2 03 14 
+RX POSE x=84 mm y=-632 mm angle=173.0 deg status=0x03 seq=20
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 15 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=21
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 16 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=22
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 16 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=22
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 16 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=22
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 17 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=23
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 CC 03 18 
+RX POSE x=84 mm y=-633 mm angle=174.0 deg status=0x03 seq=24
+[DONE] CAN=fresh frames=3208 pose_frames=3168 can_age=0ms seq=24 | x=84 y=-633 ang=174.0 st=0x03 | dist_to_P14=890 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 CC 03 18 
+RX POSE x=84 mm y=-633 mm angle=174.0 deg status=0x03 seq=24
+RX ID=0x101 DLC=8 Data=00 53 FD 89 06 CC 03 19 
+RX POSE x=83 mm y=-631 mm angle=174.0 deg status=0x03 seq=25
+RX ID=0x101 DLC=8 Data=00 53 FD 89 06 CC 03 19 
+RX POSE x=83 mm y=-631 mm angle=174.0 deg status=0x03 seq=25
+RX ID=0x101 DLC=8 Data=00 54 FD 86 06 CC 03 1A 
+RX POSE x=84 mm y=-634 mm angle=174.0 deg status=0x03 seq=26
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 1B 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=27
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 1B 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=27
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 1B 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=27
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 1B 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=27
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 C2 03 1C 
+RX POSE x=84 mm y=-632 mm angle=173.0 deg status=0x03 seq=28
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 C2 03 1C 
+RX POSE x=84 mm y=-632 mm angle=173.0 deg status=0x03 seq=28
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 1D 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=29
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 1E 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=30
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 1E 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=30
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 1F 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=31
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 1F 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=31
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 20 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=32
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 21 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=33
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 21 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=33
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 21 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=33
+[DONE] CAN=fresh frames=3227 pose_frames=3187 can_age=40ms seq=33 | x=85 y=-634 ang=174.0 st=0x03 | dist_to_P14=891 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 21 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=33
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 22 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=34
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 CC 03 23 
+RX POSE x=84 mm y=-633 mm angle=174.0 deg status=0x03 seq=35
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 CC 03 23 
+RX POSE x=84 mm y=-633 mm angle=174.0 deg status=0x03 seq=35
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 24 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=36
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 25 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 25 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 25 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 25 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 25 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 25 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 25 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 C2 03 28 
+RX POSE x=84 mm y=-633 mm angle=173.0 deg status=0x03 seq=40
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 C2 03 28 
+RX POSE x=84 mm y=-633 mm angle=173.0 deg status=0x03 seq=40
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 29 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=41
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 29 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=41
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 2A 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=42
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 2A 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=42
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 2B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=43
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 2B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=43
+[DONE] CAN=fresh frames=3247 pose_frames=3207 can_age=30ms seq=43 | x=85 y=-633 ang=174.0 st=0x03 | dist_to_P14=890 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 2C 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=44
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 2C 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=44
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 2C 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=44
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 2C 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=44
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 C2 03 2E 
+RX POSE x=86 mm y=-633 mm angle=173.0 deg status=0x03 seq=46
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 C2 03 2E 
+RX POSE x=86 mm y=-633 mm angle=173.0 deg status=0x03 seq=46
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 2F 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=47
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 2F 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=47
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 30 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=48
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 30 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=48
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 31 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=49
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 32 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=50
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 32 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=50
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 33 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=51
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 33 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=51
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 33 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=51
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 34 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=52
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 34 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=52
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 35 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=53
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 35 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=53
+[DONE] CAN=fresh frames=3267 pose_frames=3227 can_age=20ms seq=53 | x=85 y=-634 ang=173.0 st=0x03 | dist_to_P14=891 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 36 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=54
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 37 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=55
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 37 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=55
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 38 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=56
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 38 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=56
+RX ID=0x101 DLC=8 Data=00 54 FD 86 06 C2 03 39 
+RX POSE x=84 mm y=-634 mm angle=173.0 deg status=0x03 seq=57
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 3A 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=58
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 3A 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=58
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 3A 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=58
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 3A 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=58
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 3B 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=59
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 3B 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=59
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 3C 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=60
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 3C 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=60
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 3C 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=60
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 3C 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=60
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 3D 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=61
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 3D 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=61
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 3D 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=61
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 3D 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=61
+[DONE] CAN=fresh frames=3287 pose_frames=3247 can_age=10ms seq=61 | x=86 y=-634 ang=173.0 st=0x03 | dist_to_P14=892 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 3E 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=62
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 3E 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=62
+RX ID=0x101 DLC=8 Data=00 57 FD 86 06 C2 03 3F 
+RX POSE x=87 mm y=-634 mm angle=173.0 deg status=0x03 seq=63
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 40 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 40 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 41 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=65
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 41 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=65
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 42 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=66
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 43 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 43 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 43 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 43 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 43 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=00 54 FD 86 06 C2 03 45 
+RX POSE x=84 mm y=-634 mm angle=173.0 deg status=0x03 seq=69
+RX ID=0x101 DLC=8 Data=00 54 FD 86 06 C2 03 45 
+RX POSE x=84 mm y=-634 mm angle=173.0 deg status=0x03 seq=69
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 46 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=70
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 46 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=70
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 47 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=71
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 48 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=72
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 48 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=72
+[DONE] CAN=fresh frames=3307 pose_frames=3267 can_age=0ms seq=72 | x=85 y=-634 ang=174.0 st=0x03 | dist_to_P14=891 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 49 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=73
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 49 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=73
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 49 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=73
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 4A 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 4A 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 4A 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 4A 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 4A 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 4A 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 4D 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=77
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 4D 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=77
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 4D 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=77
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 4D 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=77
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 4F 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 4F 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 4F 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 4F 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 51 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 51 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 51 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=81
+[DONE] CAN=fresh frames=3327 pose_frames=3287 can_age=0ms seq=81 | x=85 y=-633 ang=174.0 st=0x03 | dist_to_P14=890 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 51 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=00 54 FD 85 06 C2 03 53 
+RX POSE x=84 mm y=-635 mm angle=173.0 deg status=0x03 seq=83
+RX ID=0x101 DLC=8 Data=00 54 FD 85 06 C2 03 53 
+RX POSE x=84 mm y=-635 mm angle=173.0 deg status=0x03 seq=83
+RX ID=0x101 DLC=8 Data=00 54 FD 85 06 C2 03 53 
+RX POSE x=84 mm y=-635 mm angle=173.0 deg status=0x03 seq=83
+RX ID=0x101 DLC=8 Data=00 54 FD 85 06 C2 03 53 
+RX POSE x=84 mm y=-635 mm angle=173.0 deg status=0x03 seq=83
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 55 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 55 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 56 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 56 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=00 55 FD 84 06 B8 03 57 
+RX POSE x=85 mm y=-636 mm angle=172.0 deg status=0x03 seq=87
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 58 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=88
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 58 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=88
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 58 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=88
+RX ID=0x101 DLC=8 Data=00 54 FD 86 06 CC 03 59 
+RX POSE x=84 mm y=-634 mm angle=174.0 deg status=0x03 seq=89
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 5A 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=90
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 5A 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=90
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 5B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=91
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 5B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=91
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 5B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=91
+[DONE] CAN=fresh frames=3346 pose_frames=3306 can_age=40ms seq=91 | x=85 y=-633 ang=174.0 st=0x03 | dist_to_P14=890 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 5B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=91
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 5B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=91
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 5D 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 5D 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 5D 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 5D 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 5F 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 5F 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 5F 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 5F 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 61 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=97
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 61 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=97
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 61 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=97
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 61 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=97
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 63 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=99
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 64 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 64 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 65 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=101
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 65 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=101
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 66 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=102
+[DONE] CAN=fresh frames=3366 pose_frames=3326 can_age=30ms seq=102 | x=85 y=-633 ang=174.0 st=0x03 | dist_to_P14=890 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 67 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 67 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 67 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 67 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 68 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 69 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=105
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 69 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=105
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 6A 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=00 56 FD 86 06 C2 03 6A 
+RX POSE x=86 mm y=-634 mm angle=173.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 6B 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=107
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 6C 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 6C 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 6C 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 6C 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 C2 03 6E 
+RX POSE x=84 mm y=-633 mm angle=173.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 C2 03 6E 
+RX POSE x=84 mm y=-633 mm angle=173.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=00 54 FD 87 06 C2 03 6E 
+RX POSE x=84 mm y=-633 mm angle=173.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=00 54 FD 88 06 CC 03 6F 
+RX POSE x=84 mm y=-632 mm angle=174.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 70 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=112
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 CC 03 70 
+RX POSE x=85 mm y=-634 mm angle=174.0 deg status=0x03 seq=112
+[DONE] CAN=fresh frames=3386 pose_frames=3346 can_age=20ms seq=112 | x=85 y=-634 ang=174.0 st=0x03 | dist_to_P14=891 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 71 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 71 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 71 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 71 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 71 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 71 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=00 56 FD 85 06 B8 03 73 
+RX POSE x=86 mm y=-635 mm angle=172.0 deg status=0x03 seq=115
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 74 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 74 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 75 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=117
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 76 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 C2 03 76 
+RX POSE x=85 mm y=-633 mm angle=173.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=00 54 FD 86 06 CC 03 77 
+RX POSE x=84 mm y=-634 mm angle=174.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=00 54 FD 86 06 CC 03 77 
+RX POSE x=84 mm y=-634 mm angle=174.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 78 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 78 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 78 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 79 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=121
+RX ID=0x101 DLC=8 Data=00 55 FD 87 06 CC 03 79 
+RX POSE x=85 mm y=-633 mm angle=174.0 deg status=0x03 seq=121
+RX ID=0x101 DLC=8 Data=00 54 FD 89 06 CC 03 7A 
+RX POSE x=84 mm y=-631 mm angle=174.0 deg status=0x03 seq=122
+[DONE] CAN=fresh frames=3406 pose_frames=3366 can_age=10ms seq=122 | x=84 y=-631 ang=174.0 st=0x03 | dist_to_P14=888 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 7B 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=123
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 7B 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=123
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 7C 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 7C 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 7D 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 7D 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 7D 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 7F 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 7F 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 7F 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=00 56 FD 87 06 CC 03 7F 
+RX POSE x=86 mm y=-633 mm angle=174.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 80 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=128
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 80 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=128
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 80 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=128
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 80 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=128
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 82 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=130
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 83 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=131
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 83 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=131
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 83 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=131
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 CC 03 84 
+RX POSE x=86 mm y=-632 mm angle=174.0 deg status=0x03 seq=132
+[DONE] CAN=fresh frames=3426 pose_frames=3386 can_age=0ms seq=132 | x=86 y=-632 ang=174.0 st=0x03 | dist_to_P14=890 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 56 FD 88 06 C2 03 85 
+RX POSE x=86 mm y=-632 mm angle=173.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 86 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 86 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 86 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 87 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 87 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 88 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=00 55 FD 89 06 CC 03 88 
+RX POSE x=85 mm y=-631 mm angle=174.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 89 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=137
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 89 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=137
+RX ID=0x101 DLC=8 Data=00 57 FD 86 06 C2 03 8A 
+RX POSE x=87 mm y=-634 mm angle=173.0 deg status=0x03 seq=138
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 8B 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=139
+RX ID=0x101 DLC=8 Data=00 55 FD 88 06 CC 03 8B 
+RX POSE x=85 mm y=-632 mm angle=174.0 deg status=0x03 seq=139
+RX ID=0x101 DLC=8 Data=00 58 FD 86 06 C2 03 8C 
+RX POSE x=88 mm y=-634 mm angle=173.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=00 58 FD 86 06 C2 03 8C 
+RX POSE x=88 mm y=-634 mm angle=173.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=00 58 FD 86 06 C2 03 8C 
+RX POSE x=88 mm y=-634 mm angle=173.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=00 58 FD 86 06 C2 03 8C 
+RX POSE x=88 mm y=-634 mm angle=173.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=00 55 FD 86 06 C2 03 8D 
+RX POSE x=85 mm y=-634 mm angle=173.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 8E 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=142
+[DONE] CAN=fresh frames=3445 pose_frames=3405 can_age=40ms seq=142 | x=87 y=-633 ang=174.0 st=0x03 | dist_to_P14=891 | idx=50/54 | to-centre audio=WHITE gray=56 odom=(82,-666) | last_stop=manual stop (X)
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 8E 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=142
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 8E 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=142
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 8E 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=142
+RX ID=0x101 DLC=8 Data=00 57 FD 87 06 CC 03 8E 
+RX POSE x=87 mm y=-633 mm angle=174.0 deg status=0x03 seq=142
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 91 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=145
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 91 
+RX POSE x=86 mm y=-631 mm angle=174.0 deg status=0x03 seq=145
+RX ID=0x101 DLC=8 Data=00 56 FD 89 06 CC 03 91 

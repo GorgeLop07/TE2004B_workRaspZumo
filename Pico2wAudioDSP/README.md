@@ -55,7 +55,7 @@ WiFi). Los pines ADC del header son GP26/27/28. Si el micrófono está soldado a
 mover el cable a **GP26** y poner `#define MIC_GPIO 26` en `main.c`.
 
 ### Integración con el robot
-El mensaje está en `audio_can.h` (`0x102`, DLC 4: campo, SNR, amplitud, seq). Este proyecto es
-independiente de `Pico2wLocalPositioningCAN` (que usa WiFi y el chip CYW43, y ya manda `0x101` cada 50 ms):
-para correr los dos en la misma placa hay que llamar a `audio_input_*` y al detector desde ese
-bucle, y el Zumo debe decodificar `0x102` (todavía no lo hace).
+El mensaje está en `audio_can.h` (`0x102`, DLC 4: campo, SNR, amplitud, seq). Para correr el detector en
+la misma Pico 2 W que manda la pose (`0x101`, WiFi), `Pico2wLocalPositioningCAN` ya incluye
+`audio_cmd.c/h` (compila `dsp/dsp_runtime.c` de esta carpeta, sin copiarla) y el Zumo
+(`Avance2/route_follower.c`) decodifica `0x102`: campo 1 = ir hacia el blanco, campo 2 = hacia el negro.

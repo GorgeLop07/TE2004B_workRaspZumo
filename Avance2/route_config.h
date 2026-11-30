@@ -20,27 +20,84 @@
 #define ROUTE_ORDER_COUNT            15
 
 /* Conservative initial settings. Tune only after reliable full laps. */
-#define ROUTE_CAPTURE_RADIUS_MM      100
+#define ROUTE_CAPTURE_RADIUS_MM      100  /* final P14 capture */
 #define ROUTE_START_RADIUS_MM        120
 #define ROUTE_SEQUENCE_TIMEOUT_MS    300
 #define ROUTE_CAN_TIMEOUT_MS         300
 #define ROUTE_LOOP_PERIOD_MS         10
-#define ROUTE_CRUISE_SPEED           1300
-#define ROUTE_PIVOT_SPEED             1150
-#define ROUTE_NEAR_SPEED             700
-#define ROUTE_NEAR_DISTANCE_MM       250
-#define ROUTE_HEADING_KP             0.45f /* PWM per tenth-degree */
-#define ROUTE_MAX_TURN_CORRECTION    1300
-#define ROUTE_HEADING_ALIGN_ENTER_DDEG 50
-#define ROUTE_HEADING_ALIGN_EXIT_DDEG 40
-#define ROUTE_MAX_SPEED              2000
+#define ROUTE_MAX_SPEED              5500 /* PWM cap; the motor library allows 6000 */
+
+/* Smooth path (Bezier through the waypoints) + pure pursuit tracking.
+ * Speeds are motor PWM units, like the previous cruise/near speeds. */
+#define ROUTE_PATH_SPACING_MM        15.0f /* distance between path samples   */
+#define ROUTE_PATH_TANGENT_SCALE     0.33f /* Bezier handle / chord; 0 = lines,
+                                              ~0.33 round, >0.4 may loop      */
+#define ROUTE_CRUISE_SPEED           2500  /* straights                        */
+#define ROUTE_LAP_CRUISE_LIMIT      5000  /* highest lap cruise reachable with + (the outer wheel in curves needs headroom) */
+#define ROUTE_MIN_SPEED               1300  /* tightest curves (must still move)*/
+#define ROUTE_SLOW_RADIUS_MM          400  /* reduce speed below this radius   */
+#define ROUTE_DECEL_PER_MM            6.0f /* PWM lost per mm before a curve   */
+#define ROUTE_ACCEL_PER_MM            5.0f
+#define ROUTE_END_SPEED               1000
+#define ROUTE_LOOKAHEAD_MIN_MM        80  /* pure-pursuit lookahead range     */
+#define ROUTE_LOOKAHEAD_MAX_MM        200
+#define ROUTE_TRACK_WIDTH_MM          98.0f /* distance between wheel centres  */
+#define ROUTE_SEARCH_WINDOW_PTS       40   /* forward search for closest point */
+#define ROUTE_LOST_DISTANCE_MM        350  /* farther than this from the path: stop */
+#define ROUTE_MAX_CURVATURE        0.030f /* 1/mm cap on commanded curvature (R >= 33 mm) */
+#define ROUTE_PIVOT_SPEED            1150
+#define ROUTE_PIVOT_ENTER_DDEG        900  /* lookahead more than 90 deg off: pivot */
+#define ROUTE_PIVOT_EXIT_DDEG         300
 
 /* Expected encoder counts per PWM unit over a 100 ms control interval. */
-#define ROUTE_ENCODER_TICKS_PER_PWM_100MS 0.10f
+#define ROUTE_ENCODER_TICKS_PER_PWM_100MS 0.057f /* measured, 2nd lap log: left 0.055, right 0.059 (battery dependent) */
 #define ROUTE_ENCODER_KP              1.5f
 #define ROUTE_ENCODER_KI              0.10f
 #define ROUTE_ENCODER_MAX_TRIM        500
 #define ROUTE_ENCODER_MAX_INTEGRAL    2500
+
+
+/* ---- After the lap: go to the centre of the gray field, then "sound mode" ----
+ * Centre read from the camera with the robot on it: ID 1 at (0.05, -0.58) m, 89 deg. */
+#define ROUTE_GRAY_ENABLED           1
+#define GRAY_CENTER_X_MM             50
+#define GRAY_CENTER_Y_MM           -580
+#define GRAY_FIELD_HALF_MM           750   /* 1.5 m x 1.5 m field, assumed aligned with the camera axes */
+#define GRAY_EDGE_MARGIN_MM           80   /* robot centre stays this far inside the edge */
+#define CENTER_CRUISE_SPEED         1500
+#define CENTER_MIN_SPEED             800
+#define CENTER_END_SPEED             800
+#define CENTER_CAPTURE_MM             50
+#define GRAY_SENSOR_FORWARD_MM        35   /* sensor row ahead of the marker/robot centre: MEASURE */
+
+/* Which tone means what: field 1 = 1000 Hz, field 2 = 1300 Hz (dsp_config.h). */
+#define SOUND_WHITE_FIELD              1
+#define SOUND_BLACK_FIELD              2
+#define SOUND_SPEED                 1100
+#define SOUND_HEADING_KP             1.2f  /* PWM per 0.1 deg of heading error */
+#define SOUND_MAX_TURN               700
+#define SOUND_PIVOT_SPEED           1500   /* 1000 was too slow to turn on the gray sheet */
+#define SOUND_PIVOT_ENTER_DEG       100.0f
+#define SOUND_PIVOT_EXIT_DEG         30.0f
+#define SOUND_WEAVE_PWM             150.0f /* sideways weave so the field slope across the path shows */
+#define SOUND_WEAVE_PERIOD_MS       3000
+#define SOUND_GRAD_MIN              0.002f /* reflectance-index units/mm below which the gradient is noise */
+#define SOUND_DIR_SMOOTH             0.35f
+/* Sound mode runs on the encoders (odometry) and the five gray sensors only: the camera
+ * is used just to re-anchor the pose when it is visible, so the ArUco can be covered. */
+#define ODOM_MM_PER_TICK            0.123f /* measured from the lap logs (0.117-0.124)      */
+#define ODOM_PIVOT_TRACK_MM          146.0f   /* effective pivot track, 141-151 measured with the camera (re-measured at every calibration turn) */
+#define GRAY_WHITE_US                  0   /* white arrival DISABLED: the light half of the field reads a flat 44-53 us, so any reference stops the robot early; it stops at the field edge */
+#define GRAY_BLACK_US                  334   /* reading on the darkest area                                           */
+#define GRAY_ARRIVE_FRACTION         0.05f /* stop when within this fraction of the white/black reference           */
+#define SOUND_PERIOD_MS              100   /* control period of sound mode                  */
+#define SOUND_SPIN_PWM              1500   /* calibration turn in place; 1000 turned only ~15 deg/s */
+#define SOUND_SPIN_STEP_DEG            3   /* one reading set every 3 deg of turn           */
+#define SOUND_SPIN_TIMEOUT_MS      25000
+#define SOUND_SPIN_MIN_SNR           3.0f  /* below this the calibration turn is not trusted */
+#define GRAY_SENSOR_SPACING_MM      10.0f  /* distance between adjacent sensors: MEASURE    */
+#define SOUND_FIT_WINDOW               100  /* points in the plane fit: 5 sensors x 20 control steps (~2 s) */
+#define SOUND_FIT_RIDGE            3000.0f
 
 typedef struct {
     const char *name;

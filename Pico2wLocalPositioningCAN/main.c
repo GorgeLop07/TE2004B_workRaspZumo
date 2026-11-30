@@ -8,6 +8,7 @@
 #include "lwip/pbuf.h"
 #include "mcp2515.h"
 #include "lp_can.h"
+#include "audio_cmd.h"
 
 // Replace these with the network you want the Pico W to join.
 static const char *WIFI_SSID = "embedded";
@@ -154,10 +155,16 @@ int main(void) {
     udp_bind(pcb, IP_ADDR_ANY, TELEMETRY_PORT);
     udp_recv(pcb, on_udp_packet, NULL);
 
+    audio_cmd_init();   /* tone detector (MAX4466 on GP26), sends CAN 0x102 */
+
     absolute_time_t next_send = make_timeout_time_ms(CAN_PERIOD_MS);
     while (true) {
         cyw43_arch_poll();
         cyw43_arch_wait_for_work_until(make_timeout_time_ms(1));
+        audio_cmd_poll();
+        int key = getchar_timeout_us(0);
+        if (key == 'c') audio_cmd_recalibrate();      /* recalibrate the tone detector */
+        else if (key == 'v') audio_cmd_toggle_verbose();
 
         if (time_reached(next_send)) {
             next_send = make_timeout_time_ms(CAN_PERIOD_MS);

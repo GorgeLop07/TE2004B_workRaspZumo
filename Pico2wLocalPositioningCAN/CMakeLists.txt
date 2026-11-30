@@ -35,7 +35,10 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(Pico2wLocalPositioningCAN main.c mcp2515.c)
+# Tone detector: the DSP core is shared with Pico2wAudioDSP (single source of truth).
+set(AUDIO_DSP_DIR ${CMAKE_CURRENT_LIST_DIR}/../Pico2wAudioDSP)
+add_executable(Pico2wLocalPositioningCAN main.c mcp2515.c audio_cmd.c audio_input.c
+        ${AUDIO_DSP_DIR}/dsp/dsp_runtime.c)
 
 pico_set_program_name(Pico2wLocalPositioningCAN "Pico2wLocalPositioningCAN")
 pico_set_program_version(Pico2wLocalPositioningCAN "0.1")
@@ -48,11 +51,14 @@ pico_enable_stdio_usb(Pico2wLocalPositioningCAN 1)
 target_link_libraries(Pico2wLocalPositioningCAN
         pico_stdlib
         hardware_spi
+        hardware_adc
+        hardware_dma
         pico_cyw43_arch_lwip_poll)
 
 # Add the standard include files to the build
 target_include_directories(Pico2wLocalPositioningCAN PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
+        ${AUDIO_DSP_DIR}/dsp
 )
 
 pico_add_extra_outputs(Pico2wLocalPositioningCAN)
