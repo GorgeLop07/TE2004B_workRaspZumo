@@ -1,0 +1,12 @@
+\section{Conclusion}
+\subsection{Technical achievements}
+Implemented and verified by the PC unit tests: odometry from encoder ticks, the planned path (exact straight runs, semicircular U-turns, corner arcs; 293 points, 7.96~m), the PI wheel-speed loop (mismatch 7.0\% $\to$ 1.4\% in 30~s in simulation with the measured gains), the plane-fit gradient and the tone detector. Implemented and exercised on hardware in earlier sessions: Wi-Fi $\to$ CAN pose link at 50~ms, tone detection at $F_s=8$~kHz with no ADC overruns, and the sound mode with the 360$^\circ$ calibration turn. In this revision the two processors use their two cores: reflectance sampling moved to Zumo core~1 and the audio DSP to Pico core~1, with a critical-section sample and a queue as the only shared objects. Requirements COM-01 to COM-07, AUD-01 to AUD-05, LOC-01, LOC-09, ZUM-01 and ZUM-02 are met (Table~\ref{tab:req}).
+\subsection{Limitations and opportunities for improvement}
+\begin{itemize}
+\item \textbf{Radius and alpha estimation (LOC-07, 08, 13; IT-1, IT-2) are not implemented.} The firmware estimates the gradient direction instead. The method of Figures~\ref{fig:ad-radius}--\ref{fig:ad-alpha} needs the calibration table first.
+\item AUD-07 (lowest-cost path with Dijkstra), CAM-02 (window filter on the camera pose), CAM-04 (dwell time at a waypoint) and CAM-05 (buzzer/LED actions) are absent.
+\item The wheel-speed loop converges slowly ($K_I$ small): a short run may end before the trim settles.
+\item At high cruise speed the camera (about 6~Hz, 150~ms latency) limits stability; the pose could be extrapolated with the encoder odometry.
+\item The hardware measurements of Section~5 (IT-3, ST-1 to ST-3) are pending; this report lists exactly which data to add.
+\item No RTOS is used; cooperative loops on each core were chosen for simplicity. A real-time operating system would be a next step if more tasks are added.
+\end{itemize}

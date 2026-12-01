@@ -1,0 +1,68 @@
+Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+Compiler: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc 
+Build flags: ;-mcpu=cortex-m0plus;-mthumb;-mfloat-abi=soft;-ftls-model=local-exec
+Id flags:  
+
+The output was:
+1
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-exit.o): in function `exit':
+exit.c:(.text.exit+0x16): undefined reference to `_exit'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_exit): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-exit.o)
+exit.c:(.text.exit+0x16): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): undefined reference to `_close'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_close): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-closer.o)
+closer.c:(.text._close_r+0xc): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): undefined reference to `_lseek'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_lseek): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-lseekr.o)
+lseekr.c:(.text._lseek_r+0x10): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): undefined reference to `_read'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_read): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-readr.o)
+readr.c:(.text._read_r+0x10): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): undefined reference to `_write'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_write): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-writer.o)
+writer.c:(.text._write_r+0x10): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-sbrkr.o): in function `_sbrk_r':
+sbrkr.c:(.text._sbrk_r+0xc): undefined reference to `_sbrk'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_sbrk): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-sbrkr.o)
+sbrkr.c:(.text._sbrk_r+0xc): dangerous relocation: unsupported relocation
+collect2: error: ld returned 1 exit status
+
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+Compiler: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++ 
+Build flags: ;-mcpu=cortex-m0plus;-mthumb;-mfloat-abi=soft;-ftls-model=local-exec
+Id flags:  
+
+The output was:
+1
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-exit.o): in function `exit':
+exit.c:(.text.exit+0x16): undefined reference to `_exit'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_exit): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-exit.o)
+exit.c:(.text.exit+0x16): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-closer.o): in function `_close_r':
+closer.c:(.text._close_r+0xc): undefined reference to `_close'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_close): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-closer.o)
+closer.c:(.text._close_r+0xc): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+lseekr.c:(.text._lseek_r+0x10): undefined reference to `_lseek'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_lseek): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-lseekr.o)
+lseekr.c:(.text._lseek_r+0x10): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-readr.o): in function `_read_r':
+readr.c:(.text._read_r+0x10): undefined reference to `_read'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_read): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-readr.o)
+readr.c:(.text._read_r+0x10): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-writer.o): in function `_write_r':
+writer.c:(.text._write_r+0x10): undefined reference to `_write'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_write): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-writer.o)
+writer.c:(.text._write_r+0x10): dangerous relocation: unsupported relocation
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-sbrkr.o): in function `_sbrk_r':
+sbrkr.c:(.text._sbrk_r+0xc): undefined reference to `_sbrk'
+/home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_sbrk): Unknown destination type (ARM/Thumb) in /home/dafondron/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-sbrkr.o)
+sbrkr.c:(.text._sbrk_r+0xc): dangerous relocation: unsupported relocation
+collect2: error: ld returned 1 exit status
+
+

@@ -1,0 +1,39 @@
+\section{Product description}
+AgroZumo is a scaled autonomous tractor built on the Pololu Zumo~2040. A ceiling camera tracks an ArUco marker on the tractor and plays the role of a GPS (``GPS emulation''); a custom shield with a Raspberry Pi Pico~2~W receives that position over Wi-Fi, listens to audio commands through a microphone and forwards both to the Zumo over a CAN bus. The Zumo, running on its own RP2040, drives a lap along the black line of a model farm, goes to a gray-level field and moves toward its white or black side according to the tone it hears. Both microcontrollers use their two cores: blocking or heavy work (reflectance reads on the Zumo, audio DSP on the Pico) runs on core~1 while core~0 keeps the real-time communication and control loops.
+
+\subsection{Vision}
+Provide a low-cost, reproducible scale model in which the main functions of an autonomous farm tractor can be studied and verified: absolute localization from an external camera, local sensing of the field (reflectance), voice/tone commands from the operator, and distributed real-time computation over a serial bus. The intended contribution is a verified reference design in which every function is traceable to a requirement and a test.
+
+\subsection{Needs and problem definition}
+Precision-agriculture tractors need centimetre-level localization and a steering controller that follows a planned path \cite{qu2024}. GNSS alone is limited by signal disruptions and weather, so hybrid solutions (RTK-GNSS plus other sensors) are used \cite{qu2024,drenjanac2014}; vision-inertial approaches struggle in repetitive crop scenes and with vibration \cite{cremona2022}. The challenge asks for a prototype that (i) obtains its position from a camera instead of GNSS, (ii) estimates its position on a field from floor reflectance when the camera is not available, (iii) recognises audio commands in a noisy environment and (iv) splits the computation among two processors and their cores. The proposed solution uses only the Zumo's own sensors, one microphone and one low-cost CAN link.
+
+\subsection{Target group}
+The immediate users are students and instructors of embedded-systems courses who need a complete, inspectable example of a multi-processor, multi-core real-time system. The industrial partner (John Deere challenge) benefits from a validated scale model of localization and command interfaces. The operator needs: a start button, a serial console with diagnostics, and tone commands that work in a noisy shed; the system gives these through button B, the USB console and the filtered tone detector.
+
+\subsection{Technological background}
+\paragraph{Tractor localization.} Table~\ref{tab:lit-tractor} summarises three verified references.
+\begin{table}[H]\centering\small
+\caption{Tractor localization technologies.}\label{tab:lit-tractor}
+\begin{tabularx}{\textwidth}{p{2.6cm}p{1.1cm}XXX}\toprule
+Authors & Year & Approach & Principal contribution & Relevance here\\\midrule
+Qu, Zhang, Qin, Guo, Li \cite{qu2024} & 2024 & Literature review of 123--125 studies on perception, path planning/tracking and motion control of unmanned tractors & Macroscopic overview of navigation technologies and their bottlenecks & Frames our split into perception (camera, reflectance), tracking (pure pursuit) and motion control (encoders)\\
+Drenjanac, Tomic, Ag\"uera, Perez-Ruiz \cite{drenjanac2014} & 2014 & Hybrid localization: RSSI distances to Wi-Fi routers fused with RTK-GNSS & 2.4~cm RMS with RTK between rows; RSSI alone about 4~m; useful where GNSS is obstructed & Shows why a second absolute reference is needed; our camera plays the RTK role in the lab\\
+Cremona, Comelli, Pire \cite{cremona2022} & 2022 & Evaluation of visual-inertial odometry/SLAM systems on a wheeled robot in a soybean field & Failures with repetitive scenes, vibration, wind and IMU saturation & Motivates keeping wheel odometry as a second source and correcting it with the camera\\\bottomrule
+\end{tabularx}\end{table}
+\paragraph{Localization using gray-level measurements.} Table~\ref{tab:lit-gray}.
+\begin{table}[H]\centering\small
+\caption{Localization using gray-level / reflectance measurements.}\label{tab:lit-gray}
+\begin{tabularx}{\textwidth}{p{2.6cm}p{1.1cm}XXX}\toprule
+Authors & Year & Approach & Principal contribution & Relevance here\\\midrule
+Pyo, Hasegawa, Tsuji, Kurazume, Morooka \cite{pyo2014} & 2014 & Laser range finder measures distance and reflection intensity of floor tags; coded reflection gives robot pose & Floor-sensing localization with reduced occlusion & Position from reflected intensity, not from range\\
+Pololu QTR application note \cite{pololuqtr} & --- & RC discharge-time reflectance sensors; time grows with darkness & Defines the measurement our five sensors give (time in $\mu$s) & Exact sensor principle used in \code{graylevel.c}\\
+\todo{third peer-reviewed reference on grayscale/reflectance localization (not found in the searches done for this report)} & & & &\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Proposed solution}
+Two processing units connected by CAN (Figure~\ref{fig:deploy}):
+\begin{itemize}
+\item \textbf{Pico~2~W shield} (core~0: Wi-Fi/UDP reception, CAN transmission; core~1: microphone acquisition and tone detection). It publishes the pose on CAN \code{0x101} every 50~ms and each accepted tone on \code{0x102}.
+\item \textbf{Zumo~2040} (core~0: 10~ms control loop with encoders, CAN reception, pure-pursuit path following and sound-mode navigation; core~1: five-sensor reflectance sampling). It follows the route, then at the gray field turns 360$^\circ$ in place to calibrate the sensors and moves toward the white (1000~Hz) or black (1300~Hz) side using the estimated reflectance gradient.
+\end{itemize}
+Needs addressed: GPS emulation (pose via Wi-Fi$\to$CAN), audio command recognition with noise rejection, reflectance-based local sensing, closed-loop differential drive, and a measurable multi-core split.

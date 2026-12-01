@@ -1,0 +1,69 @@
+\section{Testing}
+Tests follow the instructor's format (team, responsible, description, function, components, hardware, then procedure / expected behavior with acceptance criteria / actual behavior / result). \textbf{Honesty rule of this report:} a result is written only if it was obtained. Unit tests UT-01 to UT-06 were \emph{executed on the PC} with the same C sources that run on the boards (\code{tests/}, \code{make test}); their logs are in \code{tests/results/}. Hardware measurements that have not been taken yet are marked \todo{}, and tests whose function is not implemented say so.
+\newcommand{\tc}[7]{\begin{table}[H]\centering\footnotesize\begin{tabularx}{\textwidth}{@{}p{2.2cm}X@{}}\toprule
+\multicolumn{2}{@{}l}{\textbf{#1}}\\\midrule
+Team & \todo{team number}\\ Responsible & \todo{responsible member}\\ Description & #2\\ Function & #3\\ Components & #4\\ Hardware & #5\\\bottomrule\end{tabularx}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}XXp{1.5cm}@{}}\toprule Procedure & Expected (acceptance) & Actual behavior & Result\\\midrule #6 \\\bottomrule\end{tabularx}\\[2pt]\parbox{\textwidth}{\footnotesize\textbf{Comments:} #7}\end{table}}
+\newcommand{\pr}[4]{#1 & #2 & #3 & #4 \\}
+
+\subsection{Unit tests}
+\tc{UT-01 Encoder ticks to distance and heading (odometry)}{Encoder tick counts are converted to traveled distance and heading.}{Distance traveled; REQ-ZUM-01}{\code{odometry.c}, \code{route\_config.h} constants}{PC (gcc); no hardware}
+{\pr{1000 ticks on both wheels ($0.123$~mm/tick)}{$x=123.000$~mm, $y=0$, $\theta=0$}{$x=123.000$, $y=0.000$, $\theta=0$}{PASS}
+\pr{Pivot: wheels $\pm\pi\cdot146/0.123$ ticks in 100 steps}{$\theta=360^\circ\pm3^\circ$, drift $<2$~mm}{$357.2^\circ$, drift 0.00~mm}{PASS}
+\pr{Left wheel 500, right 1500 ticks}{$\theta=(1500-500)\cdot0.123/98=1.2551$~rad, CCW positive}{1.2551 rad}{PASS}}
+{Output: \code{tests/results/unit\_zumo.txt}. The 2.8$^\circ$ pivot error is the 100-step integration with integer ticks.}
+
+\tc{UT-02 Path generation}{The planned path has exact straight runs, semicircular U-turns of the right radius, and the right start and end.}{Waypoint path (REQ-CAM-03)}{\code{path.c}}{PC}
+{\pr{Two points 1000~mm apart}{Length $1000\pm1$~mm, curvature 0}{1000.0~mm, 0}{PASS}
+\pr{Two runs 200~mm apart joined by a U-turn}{Radius $100\pm1$~mm; length $2314\pm8$~mm; ends at $(200,0)$}{100.0~mm; 2313.5~mm; $(200.0,0.0)$}{PASS}
+\pr{Real route (14 waypoints, 7 runs, 5 U-turns, 2 corners)}{Builds in $\le700$ points; min radius $\ge49$~mm (half track); starts at P14; speed within 1000--2500}{293 points, 7963~mm; min radius 80~mm; start $(-420,100)$; 1000--2500}{PASS}}
+{The path ends about 68~mm beyond P14 because P14 lies inside the final corner arc.}
+
+\tc{UT-03 Closed-loop wheel speed}{With wheels of different gain, the encoder PI trim equalizes the left and right speeds.}{Closed-loop motion (REQ-ZUM-02)}{\code{drive.c}}{PC; simulated motors with the gains measured on the robot (left 0.055, right 0.059 ticks/PWM per 100~ms)}
+{\pr{Request 2000/2000 for 30 s, 100~ms steps}{Left/right mismatch $<3\%$ at 30~s and lower than at start}{7.0\% at 0.1~s, 3.9\% at 10~s, 1.4\% at 30~s}{PASS}
+\pr{Trim limits and clamp}{$|$trim$|\le500$; request $\pm9000\to\pm5500$}{trim $58/-56$; $5500/-5500$}{PASS}
+\pr{\code{drive\_stop}}{Motors 0,0}{0,0}{PASS}}
+{Finding: convergence is slow (about 10~s to reach 4\%) because $K_I=0.10$ is small compared with the plant gain; the clamp check re-initializes the drive because the cap is applied before the trim. Corrective action to evaluate on the robot: raise $K_I$.}
+
+\tc{UT-04 Reflectance gradient (plane fit)}{A plane fit recovers a known gradient from noisy samples.}{Gray-level direction (REQ-LOC-09/10)}{\code{gradient.c}}{PC}
+{\pr{100 random points, gradient $(0.004,-0.002)$ per mm, noise $\pm0.01$}{Angle error $<2^\circ$, magnitude error $<5\%$}{$-26.5^\circ$ vs $-26.6^\circ$; $0.00447$ vs $0.00447$}{PASS}
+\pr{3 samples}{Fit rejected}{rejected}{PASS}}{}
+
+\tc{UT-05 Goertzel amplitude}{The FIR-chain Goertzel block reports the amplitude of a known 1000~Hz tone (0.20 full scale, with 0.2 DC offset and noise).}{Tone energy (REQ-AUD-03/04)}{\code{dsp\_runtime.c}}{PC (same source as Pico core 1)}
+{\pr{Calibrate on quiet noise, then 0.20 tone}{Amplitude error $<10\%$}{0.2008 (0.4\%); thresholds 0.0100 / 0.0100}{PASS}}{}
+
+\tc{UT-06 Tone detector decision}{The detector accepts one clear tone and rejects noise and ambiguous input.}{Tone recognition (REQ-AUD-05)}{\code{dsp\_runtime.c}}{PC; synthetic tones, noise $\sigma=0.005$ or $0.05$}
+{\pr{1000 Hz tone}{Field 1, one event}{field 1}{PASS}
+\pr{1300 Hz tone}{Field 2}{field 2}{PASS}
+\pr{Each tone in noise $\sigma=0.05$}{Field 1 / field 2}{field 1 / field 2}{PASS}
+\pr{Noise only}{No event}{none}{PASS}
+\pr{Both tones, equal amplitude}{Rejected (ambiguous)}{none}{PASS}}
+{Synthetic signals: they test the algorithm, not the microphone. Board-level audio measurements are in ST-2.}
+
+\subsection{Integration tests}
+\tc{IT-1 Radius estimation}{Estimate the radial distance at a known position on the gray-level section and compare it with the reference.}{REQ-LOC-07/08/13}{Reflectance sensors, calibration table, estimator}{Zumo 2040 on the 1.5 m $\times$ 1.5 m radial-gradient terrain; ruler}
+{\pr{Place S3 at $(0.60,0.80)$~m from the white corner (radius 1.00~m); read the five sensors}{Estimated radius within \todo{tolerance} of 1.00~m}{\todo{not executed}}{Not run}}
+{\textbf{The radius estimator of Figure~\ref{fig:ad-radius} is not implemented in the firmware}, so there is nothing to measure yet. The five raw times on the real terrain were recorded in sound-mode logs (e.g. white side $\approx$44--72~$\mu$s, darkest area about 334~$\mu$s), which are the data the calibration table would be built from.}
+
+\tc{IT-2 Alpha-angle estimation}{Estimate $\alpha$ at a known position and orientation and quantify the error.}{REQ-LOC-07/13}{As IT-1 plus the fit of Figure~\ref{fig:ad-alpha}}{As IT-1; protractor or overhead camera}
+{\pr{Test point of IT-1, $\alpha=45^\circ$ and $90^\circ$}{$|\alpha_{est}-\alpha_{ref}|<\todo{tolerance}$}{\todo{not executed}}{Not run}}
+{Same status as IT-1. For comparison, the firmware's alternative (gradient direction) was checked only in simulation: \code{host\_test/sim\_sound.py} recovers a gradient direction of $41^\circ$ for a true $44^\circ$ with a simulated field (a simulation, not a measurement on the tractor).}
+
+\tc{IT-3 Multicore operation}{The tasks distributed on the two cores of each processor run together correctly.}{Workload distribution}{\code{sampler.c}, \code{audio\_core.c}, \code{route\_follower.c}, \code{main.c}}{Zumo 2040 and Pico 2 W connected by CAN, tones played, camera running}
+{\pr{Power both boards, play 1000 and 1300 Hz, move the marker; read the status/\code{[MC]} lines}{Zumo: core-1 reads continue (counter grows, last read $\le5.1$~ms); core-0 loop max $<$ \todo{limit, e.g. 12~ms}. Pico: DSP overruns 0, dropped events 0, tones reach the Zumo}{\todo{paste the measured lines}}{\todo{}}}
+{Verified so far: both firmwares build without warnings. Static RAM: Zumo $.bss$ 146.8~kB of 264~kB, Pico $.bss$ 55.4~kB; flash 66.8~kB and 352~kB. Earlier recorded Pico sessions (single core) show the 8~kHz sampling with \code{overruns=0}, which core~1 must keep.}
+
+\subsection{System tests}
+\tc{ST-1 Autonomous navigation using local positioning}{The tractor completes the lap P14$\to$P1$\to\dots\to$P14 following the planned path with the camera pose.}{REQ-CAM-03, REQ-ZUM-02, REQ-COM-04/05}{Pico shield, Zumo, camera, track}{Complete prototype on the green track}
+{\pr{Place the tractor on P14 facing P1, press B; log the lap (\code{D} key) and analyze with \code{analyze\_log.py}}{Finishes without ``too far from path'' (350~mm); max cross-track $\le$ \todo{tolerance, e.g.\ 60~mm}; all waypoints reported; lap time reported}{\todo{run the new path generator on the robot and attach the CSV, trajectory overlay and error table}}{\todo{}}}
+{Baseline from Delivery~2 (previous straight-line controller, real runs): lap times 140, 142 and 135~s (mean 139~s). The simulation of the new path (\code{sim\_path.py}, kinematic model, not a measurement) predicts 55~s at cruise 2500 and 34~s at 4000 with max cross-track 17 and 50~mm.}
+
+\tc{ST-2 Audio-tone recognition and response under noise}{Each tone is recognized and produces its action.}{REQ-AUD-01..06}{Pico core 1 DSP, CAN, Zumo sound mode}{Prototype, speaker, noisy room}
+{\pr{Apply 1000~Hz}{Detected field 1; Zumo goes toward white}{\todo{applied-tone log}}{\todo{}}
+\pr{Apply 1300~Hz}{Detected field 2; Zumo goes toward black}{\todo{}}{\todo{}}
+\pr{Noise only / both tones}{No command}{\todo{}}{\todo{}}}
+{Recorded sessions (real hardware, applied tones not logged, so no pass/fail): one Pico log shows calibration thresholds 0.0162 (1000~Hz) and 0.0180 (1300~Hz), $F_s=8000$~Hz, \code{overruns=0}, 17 field-1 events sent on CAN \code{0x102} (amplitude 0.20--0.27 for the first ones); another has 27 field-1 and 14 field-2 events. A Zumo log shows 16 \code{AUDIO CMD} field-1 frames received with SNR $-2$ to 61~dB and amplitude 0.03--0.27, including weak detections accepted at the $-10$~dB floor. To judge recognition errors separately from action errors, log the applied tone with each run.}
+
+\tc{ST-3 Innovative functionality: gray-level navigation with reflectance and camera}{The tractor goes to the center of the gray field, calibrates its sensors in a 360$^\circ$ turn and moves toward the white or black side by tone, using encoders plus reflectance (camera optional).}{Approved function: \todo{professor's approval}}{\code{sound\_mode.c}, \code{gradient.c}, \code{spinscan.c}, \code{soundnav.c}}{Prototype on the gray terrain}
+{\pr{Finish the lap; observe the transfer to the center and the calibration turn; send a tone}{Reaches the center within 50~mm; calibration succeeds; moves along the gradient toward the commanded side and stops at the field edge or the black reference}{\todo{trajectory, reflectance readings, camera data and final position of the accepted run}}{\todo{}}}
+{A recorded session printed: \code{Calibration turn: 362 deg by encoders (camera not available); sensor offsets S1..S5 = 12 -1 -12 -5 6 us}, then \code{gradient weak: holding} while waiting for a tone, which is the intended behavior with no tone received. The corrected-heading logic was tested only in simulation (\code{sim\_sound.py}: offsets recovered exactly in the model, final position within 136~mm of the white corner, inside the field).}

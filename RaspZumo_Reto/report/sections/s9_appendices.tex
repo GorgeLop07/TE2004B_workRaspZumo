@@ -1,0 +1,53 @@
+\appendix
+\section{Software listings and repository}
+Workspace \code{RaspZumo\_Reto/}: \code{Zumo2040\_RouteSoundNav/} (Zumo firmware), \code{Pico2w\_PositioningAudio\_CAN/} (Pico firmware, \code{dsp/} core), \code{common/can\_protocol/} (CAN payloads), \code{tests/} (PC unit tests), \code{report/} (this document). Remote: \todo{repository URL}.
+\subsection{C-function tables}
+{\footnotesize
+\begin{longtable}{p{3.7cm}p{5.3cm}p{3.2cm}p{3cm}}
+\caption{Zumo 2040 functions.}\\\toprule Function & Purpose & Inputs & Outputs\\\midrule\endfirsthead
+\code{main} & Init, launch core 1, 10 ms loop & --- & ---\\
+\code{poll\_encoders} & Ticks $\to$ feedback window and odometry & PIO counts & \code{drive}, \code{odom}\\
+\code{poll\_can} & Read MCP2515; decode pose and tone; freshness & CAN frame & \code{pose}, \code{audio\_dir}, \code{pose\_fresh}\\
+\code{lap\_request\_start} & Check start conditions, rebuild path, start lap & pose, encoders & state RUNNING\\
+\code{lap\_step} & Pose-loss pause (R8), call \code{follow\_sample} & state, pose & state\\
+\code{follow\_sample} & Pure pursuit step and stop conditions & pose, path & wheel commands, log sample\\
+\code{transfer\_step} & Path to the gray centre & pose & center path\\
+\code{sound\_begin/step} & Calibration turn, gradient steering by tone & odometry, gray sample, tone & wheel commands\\
+\code{drive\_command/pivot/stop/feedback} & Closed-loop wheel speed; only motor writer & requests, ticks & motor PWM\\
+\code{sampler\_start/latest} & Core 1 sensor loop; copy newest sample & --- & \code{gray\_sample\_t}\\
+\code{graylevel\_read\_us} & RC read of 5 sensors & --- & times [$\mu$s], timeout mask\\
+\code{path\_build} & Straight runs, U-turns, corners, speed profile & waypoints, segment types & \code{path\_t}\\
+\code{path\_closest/lookahead\_index} & Progress and pure-pursuit target & pose & index\\
+\code{odom\_update} & Dead reckoning & ticks, tracks & $x,y,\theta$\\
+\code{grad\_add/grad\_fit} & Plane fit of reflectance & points & gradient, spread\\
+\code{spinscan\_add/solve} & Sensor offsets and gradient from a full turn & heading, readings & offsets, gradient\\
+\code{soundnav\_step} & Direction, pivot, edge, weave & gradient, tone, pose & left/right PWM\\
+\code{console\_poll/status} & Keys, 1 s status & characters & requests, text\\
+\code{mcp2515\_*} & CAN controller driver & frames & frames\\
+\code{lp\_pack/unpack}, \code{audio\_pack/unpack} & Payload codecs & struct / frame & frame / struct\\\bottomrule
+\end{longtable}
+\begin{longtable}{p{3.7cm}p{5.3cm}p{3.2cm}p{3cm}}
+\caption{Pico 2 W functions.}\\\toprule Function & Purpose & Inputs & Outputs\\\midrule\endfirsthead
+\code{main} (core 0) & Wi-Fi, UDP, CAN TX loop, stats & --- & ---\\
+\code{on\_udp\_packet} & Receive and parse the telemetry line & UDP pbuf & \code{lp\_latest}\\
+\code{parse\_team\_marker} & Find marker ID 1 in the JSON & text & $x,y,\theta$\\
+\code{send\_lp\_frame} & Pack and send 0x101 & \code{lp\_latest} & CAN frame\\
+\code{send\_tone\_frame} & Pack and send 0x102 & \code{audio\_event\_t} & CAN frame\\
+\code{audio\_core\_start / core1\_main} & Core 1: pull samples, DSP, detect & ADC ring & queue events\\
+\code{audio\_core\_pop\_event} & Core 0 reads the queue & queue & event\\
+\code{audio\_input\_init/pull} & ADC clock, DMA ring & GPIO, $F_s$ & samples\\
+\code{dsp\_pipeline\_push} & DC, FIR, IIR, Goertzel per sample & sample & block magnitudes\\
+\code{dsp\_det\_update} & Calibration, threshold, ambiguity, SNR, persistence & block & event\\\bottomrule
+\end{longtable}}
+\subsection{Pin assignments}
+{\small\begin{tabular}{lll}\toprule Signal & Pico 2 W & Zumo 2040\\\midrule
+MCP2515 MISO / CS / SCK / MOSI & GP4 / 5 / 6 / 7 (SPI0) & GP0 / 1 / 2 / 3 (SPI0)\\
+MCP2515 INT & GP20 & not connected\\
+Microphone & GP26 (ADC0) & ---\\
+Encoders & --- & left GP12/13, right GP8/9\\
+Reflectance S1..S5 / emitters & --- & GP22..18 / GP26\\
+Motor PWM & --- & GP14 / GP15\\\bottomrule\end{tabular}}
+\section{Extended results and logs}
+Unit-test logs: \code{tests/results/unit\_zumo.txt}, \code{unit\_dsp.txt}. Recorded console sessions: \code{Zumo2040\_RouteSoundNav/host\_test/*.txt}. Delivery~2 trajectory (previous controller):
+\begin{center}\includegraphics[height=7cm]{trajectory_delivery2.png}\end{center}
+\todo{additional test logs from the hardware sessions}

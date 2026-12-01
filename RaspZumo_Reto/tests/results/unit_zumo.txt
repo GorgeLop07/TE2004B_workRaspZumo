@@ -1,0 +1,26 @@
+UT-01 odometry (ODOM_MM_PER_TICK=0.123, drive track 98 mm, pivot track 146 mm)
+  [PASS] straight 1000 ticks: x=123.000 mm (expected 123.000), y=0.000, theta=0.00000 rad
+  [PASS] pivot 360 deg: theta=357.2 deg (expected 360 +-3), drift=0.00 mm
+  [PASS] left arc: theta=1.2551 rad (expected 1.2551, CCW positive)
+UT-02 path generation
+  [PASS] straight build: ok
+  [PASS] straight length: length=1000.0 mm (expected 1000)
+  [PASS] straight curvature: max |curvature| = 0.000000 1/mm
+  [PASS] U-turn build: ok
+  [PASS] U-turn radius: min radius=100.0 mm (expected 100)
+  [PASS] U-turn length: length=2313.5 mm (expected 2314.2, tolerance 8 from the 15 mm sampling)
+  [PASS] U-turn end point: end=(200.0, 0.0) expected (200, 0)
+  [PASS] route build: 293 points, 7963 mm
+  [PASS] route min radius: min radius=80 mm (>= 49 mm, the half track, so no wheel must reverse)
+  [PASS] route start: start=(-420,100) = P14
+  [PASS] speed profile: speed range 1000..5000 PWM
+UT-03 closed-loop wheel speed (simulated motors with the measured gains: left 0.055, right 0.059 ticks/PWM per 100 ms)
+  [PASS] wheel mismatch: left/right speed mismatch: 7.0 % at 0.1 s, 3.9 % at 10 s, 1.4 % at 30 s (limit 3 % at 30 s)
+  [PASS] trim limits: trim=58,-56 (limit +-500)
+  [PASS] stop: motors=0,0
+  [PASS] clamp: 9000 -> 5500, -9000 -> -5500 (cap 5500)
+UT-04 reflectance gradient (plane fit)
+  [PASS] fit: gradient angle -26.5 deg (true -26.6), magnitude 0.00447 (true 0.00447)
+  [PASS] too few samples: 3 samples -> rejected
+
+ALL TESTS PASSED (0 failing checks)

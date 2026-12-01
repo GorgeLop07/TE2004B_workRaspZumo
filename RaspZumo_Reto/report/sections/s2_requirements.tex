@@ -1,0 +1,63 @@
+\section{Requirements}
+\subsection{Context diagram}
+Figure~\ref{fig:context} shows the system boundary (the tractor with its shield) and the external actors. The ceiling camera and the operator's laptop are outside the boundary; the tone source (a speaker or phone), the track (black line) and the gray-level field are environment.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=2.2cm and 2.6cm,>=Stealth]
+\node[draw,rounded corners,fill=blue!5,minimum width=4.2cm,minimum height=2.6cm,align=center,font=\small] (T) {\textbf{AgroZumo tractor}\\Pico 2 W shield + Zumo 2040\\(system boundary)};
+\node[node1,above left=of T] (cam) {Ceiling camera + PC\\(ArUco tracking)};
+\node[node1,above right=of T] (tone) {Tone source\\(1000 / 1300 Hz, noisy room)};
+\node[node1,below left=of T] (op) {Operator laptop\\(USB serial console)};
+\node[node1,below right=of T] (field) {Track and gray field\\(black line, radial gradient)};
+\node[node1,below=2.2cm of T] (bat) {Battery\\(4 AA)};
+\draw[fl] (cam) -- node[lab,sloped,above]{Wi-Fi/UDP :5000, JSON markers (x,y,$\theta$)} (T);
+\draw[fl] (tone) -- node[lab,sloped,above]{sound pressure $\to$ MAX4466} (T);
+\draw[fl,<->] (op) -- node[lab,sloped,above]{keys, status, run log (CSV)} (T);
+\draw[fl,<->] (field) -- node[lab,sloped,above]{reflectance (5 sensors), motion} (T);
+\draw[fl] (bat) -- node[lab,right]{power} (T);
+\end{tikzpicture}
+\caption{Context diagram. Principal data: pose $(x,y,\theta)$ at about 6--20~Hz, tone frequency, five reflectance times in $\mu$s, console commands and logs.}\label{fig:context}
+\end{figure}
+The camera is the only absolute reference; it is used for the lap and, when visible, to correct the encoder odometry inside the gray field. The tone source commands the sound mode. The operator starts the run (button B or key \code{B}) and reads diagnostics. The track and field close the loop physically: the tractor's motion changes what the reflectance sensors read.
+
+\subsection{Requirements table}
+The requirements below come from the challenge statement (identifiers unchanged). \emph{Status} states what the firmware in this repository does today: \textbf{Met}, \textbf{Partial} (with the gap) or \textbf{Not implemented}. F = functional, NF = non-functional.
+{\footnotesize
+\begin{longtable}{p{1.7cm}p{6.6cm}p{0.6cm}p{1.6cm}p{4.6cm}}
+\toprule ID & Requirement (abridged) & Cl. & Status & Implementation / gap\\\midrule\endhead
+\REQ{COM-01} & Custom shield based on Raspberry Pi Pico 2 W & F & Met & Custom PCB with Pico 2 W\\
+\REQ{COM-02} & Microphone and conditioning to capture audio & F & Met & MAX4466 amplifier on GP26 (ADC0), DC blocker in software\\
+\REQ{COM-03} & CAN controller and 3.3 V-compatible transceiver & F & Met & MCP2515 modules at both nodes, 500 kbps. \todo{confirm transceiver part number and 3.3 V compatibility}\\
+\REQ{COM-04} & Receive $(x,y,\theta)$ wirelessly from the camera & F & Met & UDP port 5000, JSON line, marker ID 1 (\code{main.c})\\
+\REQ{COM-05} & Forward position and orientation over CAN & F & Met & ID \code{0x101}, every 50~ms\\
+\REQ{COM-06} & Send detected tones with confidence/magnitude & F & Met & ID \code{0x102}: field, SNR [dB], amplitude\\
+\REQ{COM-07} & Message IDs, sequence number/timestamp, error detection & F & Met & Standard IDs, sequence byte in both messages; CRC and ACK by the CAN protocol (MCP2515)\\
+\REQ{AUD-01} & Predefined tone per crop field & F & Met & 1000~Hz field 1, 1300~Hz field 2\\
+\REQ{AUD-02} & Sampling sufficient for all tones & NF & Met & $F_s=8$~kHz by ADC clock divider + DMA (Nyquist 4~kHz)\\
+\REQ{AUD-03} & Digital filter against noise and unstable decisions & F & Met & DC blocker, multiband FIR ($M=256$) and IIR bank, 4-block persistence, hold-off\\
+\REQ{AUD-04} & Spectral energy at each command frequency & F & Met & Goertzel, $N=320$ (40~ms), Hann window\\
+\REQ{AUD-05} & Reject ambiguous / low-SNR commands & F & Met & Ambiguity ratio 0.5, SNR floor, calibrated threshold $\mu+6\sigma$\\
+\REQ{AUD-06} & Valid tone selects the destination crop field & F & Partial & The tone selects the white or black \emph{side} of the gray field, not a crop-field destination\\
+\REQ{AUD-07} & Lowest-cost path barn $\to$ field after a tone & F & Not impl. & The route is a fixed, ordered waypoint list; no Dijkstra\\
+\REQ{CAM-01} & Camera estimates $x,y,\theta$ & F & Met & Provided by the ceiling-camera system\\
+\REQ{CAM-02} & Digital filter on a window of position/heading samples & NF & Not impl. & Raw pose is used; the controller only checks freshness\\
+\REQ{CAM-03} & Distance and heading error to the next waypoint & F & Met & Pure pursuit on the planned path: cross-track error and $\alpha$ to the lookahead point\\
+\REQ{CAM-04} & Waypoint reached only if within tolerance for a defined time & F & Not impl. & Progress is by closest path index; no dwell time\\
+\REQ{CAM-05} & Simulated agricultural operation with buzzer/LEDs & F & Not impl. & Not used\\
+\REQ{CAM-06} & Count and record completed work waypoints & F & Partial & \code{next\_wp} counts and prints ``Passed Pn''; not stored/shown\\
+\REQ{CAM-07} & Return route to the barn after the work & F & Partial & The lap ends at P14 (start); then the gray-field phase\\
+\REQ{CAM-08} & Encoders/orientation to detect slip or localization errors & F & Partial & Encoder odometry compared with camera rotation in the calibration turn (slip factor); no continuous detection\\
+\REQ{LOC-01} & Reflectance from the downward sensor array & F & Met & Five RC sensors, GP18--22, read on core~1\\
+\REQ{LOC-02}--06 & 1.5 m $\times$ 1.5 m terrain, white corner, radial darkening & F & Met (environment) & Provided; limits in \code{GRAY\_FIELD\_HALF\_MM}\\
+\REQ{LOC-07}, 08 & Calibration relating readings to known radii over the terrain & F & Not impl. & Method specified in Delivery~2 (per-sensor table); firmware instead calibrates sensor offsets in a 360$^\circ$ turn\\
+\REQ{LOC-09} & Combine sensors into a representative reading & F & Met & Offset-corrected mean and plane fit over all five sensors\\
+\REQ{LOC-10} & Filter/average reflectance & NF & Partial & Plane fit over a window of 100 points ($\approx2$~s)\\
+\REQ{LOC-11}, 12 & Detect readings outside the calibrated range & F & Partial & Timeout flag at 5000~$\mu$s; no calibrated range\\
+\REQ{LOC-13} & Localization mode estimating radial position & F & Not impl. & See LOC-07; gradient direction is estimated, not radius\\
+\REQ{LOC-14} & Encoders/camera to identify slip or errors & F & Partial & As CAM-08\\
+\REQ{ZUM-01} & Encoders: speed, distance, left/right difference & F & Met & PIO quadrature decoder, odometry, per-wheel trim\\
+\REQ{ZUM-02} & Closed-loop or corrected differential drive & F & Met & PI trim per wheel from encoder ticks (\code{drive.c})\\
+\REQ{ZUM-07} & Pushbuttons for start / stop & F & Partial & Button B = start; stop by console \code{X}\\
+\bottomrule
+\caption{Requirements (challenge identifiers) and implementation status. Not listed: ZUM-03 to ZUM-06, ZUM-08 to ZUM-10 (not used).}\label{tab:req}
+\end{longtable}}
+\noindent\textbf{Optimal-design considerations} (minimise completion time, CPU utilisation, CAN traffic): the path planner uses straight runs at the cruise speed and arcs only in the turns; the Zumo's control loop is kept free of blocking reads by core~1; CAN traffic is one 8-byte frame per 50~ms plus tone events.

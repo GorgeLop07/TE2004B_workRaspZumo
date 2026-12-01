@@ -1,0 +1,37 @@
+\section{Methodology and collaboration}
+\subsection{Description of tasks/actions performed}
+Dates below are taken from the repository history (commits of 26~Oct, 19~Nov, 22~Nov and 29~Nov) where a commit exists; confirm them and fill the responsible members.
+{\footnotesize\begin{longtable}{p{4.2cm}p{2.6cm}p{1.8cm}p{1.8cm}p{4cm}}\toprule Activity & Responsible & Start & End & Deliverable\\\midrule\endhead
+\multicolumn{5}{l}{\textit{Requirements analysis}}\\
+Context diagram & \todo{} & \todo{} & \todo{} & Fig.~\ref{fig:context}\\
+Requirements table & \todo{} & \todo{} & \todo{} & Table~\ref{tab:req}\\
+\multicolumn{5}{l}{\textit{Design, implementation, testing}}\\
+Open-loop tractor motion & \todo{} & \todo{} & \todo{} & \code{drive\_pivot}, Fig.~\ref{fig:ad-open}\\
+Closed-loop tractor motion (encoders) & \todo{} & 4 Oct (commit) & \todo{} & \code{EncoderCounts}, \code{drive.c}\\
+CAN communication & \todo{} & 26 Oct (commit) & 19 Nov (commit: SPI pins fixed, CAN working) & \code{mcp2515.c}, Table~\ref{tab:can}\\
+Reflectance sensor programming & \todo{} & \todo{} & \todo{} & \code{graylevel.c}, \code{sampler.c}\\
+Local positioning interfacing & \todo{} & 26 Oct (ArUco practice) & 19 Nov & \code{main.c}, \code{lap.c}\\
+Workload distribution among threads/cores & \todo{} & this report's revision & \todo{} & Table~\ref{tab:cores}\\
+PCB design & \todo{} & \todo{} & \todo{} & PCB photos\\
+Microphone interfacing and DSP & \todo{} & 19 Nov (commit) & 22 Nov (DSP report) & \code{audio\_core.c}, \code{dsp/}\\
+Deployment diagram & \todo{} & \todo{} & \todo{} & Fig.~\ref{fig:deploy}\\
+Subsystem integration and testing & \todo{} & \todo{} & 29 Nov (commit: waypoints, gray scale, DSP working) & Sections 4--5\\
+System testing and validation & \todo{} & \todo{} & \todo{} & ST-1 to ST-3\\\bottomrule
+\end{longtable}}
+\paragraph{Coordination.} \todo{how responsibilities were coordinated, how differing technical approaches were resolved (e.g.\ the gradient method used in firmware versus the radius/alpha method of Delivery 2)}.
+
+\subsection{Gantt chart}
+\begin{figure}[H]\centering\small
+\begin{ganttchart}[hgrid,vgrid={*{1}{dotted}},x unit=0.7cm,y unit chart=0.5cm,bar height=0.55,title height=0.7,time slot format=isodate,time slot unit=day,title label font=\tiny]{2026-10-01}{2026-12-06}
+\gantttitlecalendar{month=name} \\
+\ganttbar{Closed-loop motion}{2026-10-01}{2026-10-12}\\
+\ganttbar{Local positioning / ArUco}{2026-10-20}{2026-11-02}\\
+\ganttbar{CAN communication}{2026-10-26}{2026-11-19}\\
+\ganttbar{Route following}{2026-11-10}{2026-11-19}\\
+\ganttbar{Audio DSP}{2026-11-15}{2026-11-22}\\
+\ganttbar{Gray level + multicore}{2026-11-22}{2026-12-01}\\
+\ganttbar{Testing, report}{2026-11-24}{2026-12-06}\\
+\ganttmilestone{Delivery 2}{2026-11-21}
+\end{ganttchart}
+\caption{Schedule. \todo{replace with the real 15-week schedule (the course starts in August); only the periods supported by commits are drawn here, and bar lengths are approximate.}}
+\end{figure}

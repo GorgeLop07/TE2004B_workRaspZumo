@@ -1,0 +1,46 @@
+% Final Challenge Report - AgroZumo (TE2004B). Build: pdflatex main.tex (twice) from this folder.
+% Items marked \todo{...} are data that do not exist in the repository (measurements, costs, dates,
+% photos, names): fill them in; nothing in this report is a made-up measurement.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,xcolor,hyperref,caption,float,listings,pgfgantt,amsmath,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,fit,backgrounds,calc}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\graphicspath{{figs/}}
+\setlist{nosep}
+\captionsetup{font=small}
+\newcommand{\todo}[1]{{\color{red}\textbf{[TODO: #1]}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\REQ}[1]{\textsc{#1}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,language=C,keywordstyle=\color{blue!60!black},commentstyle=\color{gray}}
+
+% ---- UML activity / deployment diagram styles ----
+\tikzset{
+  act/.style={draw,rounded corners=4pt,fill=blue!6,align=center,minimum width=3.6cm,minimum height=.65cm,font=\scriptsize,inner sep=3pt},
+  dec/.style={draw,diamond,aspect=3,fill=yellow!14,align=center,font=\scriptsize,inner sep=1pt},
+  st/.style={draw,circle,fill=black,inner sep=2.5pt},
+  en/.style={draw,circle,fill=white,double,inner sep=2.5pt},
+  fl/.style={-{Stealth[length=2mm]},thick},
+  lab/.style={font=\tiny,inner sep=1pt},
+  node1/.style={draw,rectangle,fill=gray!10,align=center,font=\scriptsize,minimum height=.7cm,inner sep=4pt},
+  dev/.style={draw,rectangle,fill=white,align=center,font=\scriptsize,inner sep=3pt},
+  c0/.style={act,fill=green!10}, c1/.style={act,fill=orange!15}, sh/.style={act,fill=purple!10},
+}
+
+\begin{document}
+\input{sections/cover}
+\tableofcontents
+\clearpage
+\input{sections/s1_product}
+\input{sections/s2_requirements}
+\input{sections/s3_design}
+\input{sections/s4_implementation}
+\input{sections/s5_testing}
+\input{sections/s6_method}
+\input{sections/s7_conclusion}
+\input{sections/s8_references}
+\input{sections/s9_appendices}
+\end{document}

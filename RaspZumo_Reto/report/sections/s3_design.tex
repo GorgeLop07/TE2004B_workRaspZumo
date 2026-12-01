@@ -1,0 +1,41 @@
+\section{High and low-level design}
+\subsection{Deployment diagram}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth]
+\node[node1] (pc) at (2.4,3.2) {«node» Ceiling camera PC\\ArUco tracking, JSON/UDP};
+\node[c0,minimum width=3.9cm] (p0) at (0,0) {core 0\\Wi-Fi/lwIP UDP, CAN TX\\\code{main.c}};
+\node[c1,minimum width=3.9cm] (p1) at (4.8,0) {core 1\\ADC+DMA 8 kHz, DSP\\\code{audio\_core.c}};
+\node[dev,minimum width=3.9cm] (mcpA) at (0,-1.6) {«device» MCP2515, SPI0 GP4-7};
+\node[dev,minimum width=3.9cm] (mic) at (4.8,-1.6) {«device» MAX4466 mic, GP26};
+\node[draw,fit=(p0)(p1)(mcpA)(mic),inner sep=7pt,label={[font=\scriptsize]above:«device» Pico 2 W shield (PCB), RP2350, 2 cores}] (pico) {};
+\node[node1] (spk) at (9.4,-1.6) {Tone source\\1000 / 1300 Hz};
+\node[c0,minimum width=3.9cm] (z0) at (0,-5.2) {core 0 (10 ms loop)\\CAN RX, state machine,\\pure pursuit, motors\\\code{route\_follower.c}};
+\node[c1,minimum width=3.9cm] (z1) at (5.2,-5.2) {core 1\\5 reflectance sensors\\\code{sampler.c}};
+\node[dev,minimum width=3.9cm] (mcpB) at (0,-6.9) {«device» MCP2515, SPI0 GP0-3};
+\node[dev,minimum width=3.9cm] (ref) at (4.8,-6.9) {Reflectance GP18--22, emitter GP26};
+\node[dev,minimum width=3.9cm] (enc) at (0,-8.2) {Encoders (PIO) GP8/9, GP12/13};
+\node[dev,minimum width=3.9cm] (mot) at (4.8,-8.2) {Motors PWM GP14/15};
+\node[draw,fit=(z0)(z1)(mcpB)(ref)(enc)(mot),inner sep=7pt,label={[font=\scriptsize]above:«device» Zumo 2040, RP2040, 2 cores}] (zumo) {};
+\draw[fl] (pc) -- node[lab,right]{Wi-Fi 2.4 GHz, UDP :5000} (pico.north -| pc);
+\draw[fl] (spk) -- node[lab,above]{sound} (mic);
+\draw[fl,<->,thick] (mcpA.south west) ++(.5,0) -- node[lab,right]{CAN bus 500 kbps (CANH/CANL)} ($(mcpB.north west)+(.5,0)$);
+\draw[fl] (mic) -- (p1);
+\draw[fl,<->,dashed] (p1) -- node[lab,above]{queue} (p0);
+\draw[fl,<->,dashed] (z0) -- node[lab,above]{critical section} (z1);
+\end{tikzpicture}
+\caption{UML deployment diagram. Dashed arrows are the inter-core mechanisms (queue on the Pico, critical-section-protected sample on the Zumo).}\label{fig:deploy}
+\end{figure}
+The architecture assigns to the Pico 2~W what needs a radio and a microphone (positioning gateway and tone recognition), and to the Zumo what needs its motors, encoders and reflectance sensors (navigation). CAN decouples them: the Zumo never waits for Wi-Fi, and a stale pose or tone is detected by sequence/time-out. Inside each processor the second core removes the longest blocking activity from the real-time loop (Section~\ref{sec:multicore}).
+
+\subsection{Selected peripheral devices}
+{\footnotesize\begin{longtable}{p{2.3cm}p{2.6cm}p{4.4cm}p{3cm}p{3.2cm}}
+\toprule Component & Function & Specifications & Compatibility & Justification\\\midrule\endhead
+Raspberry Pi Pico 2 W & Shield processor: Wi-Fi, ADC, SPI to CAN & RP2350, dual Arm Cortex-M33, on-board CYW43 Wi-Fi, 12-bit ADC, 3.3 V logic & Pico SDK 2.3.1, lwIP, 3.3 V SPI to MCP2515 & Required by REQ-COM-01; second core hosts the DSP\\
+Zumo 2040 & Tracked platform and main controller & RP2040 dual Cortex-M0+, 2 DC motors with H-bridges, 2 quadrature encoders, 5 reflectance sensors, IMU, 4$\times$AA & Pololu C library, 3.3 V & Platform of the challenge; sensors cover ZUM-01/02 and LOC-01\\
+MCP2515 CAN controller + transceiver module (2) & CAN node at each processor & SPI up to 10 MHz, CAN 2.0B, 500 kbps with 8 MHz crystal (code) & SPI0 on both Picos; module supply and transceiver level \todo{part number, supply voltage} & REQ-COM-03/07; hardware CRC/ACK\\
+MAX4466 microphone amplifier & Audio capture & Electret microphone with op-amp, adjustable gain, 2.4--5.5 V, analog output centred at mid-supply & ADC0 (GP26); DC offset removed in software & REQ-COM-02; analog output lets the DSP choose $F_s$\\
+Custom PCB & Carries the Pico, MCP2515 modules and microphone on the Zumo & Headers to the Zumo \todo{layers, board dimensions, connector pinout} & Mounts above the Zumo & Single replaceable shield\\
+ArUco marker ID 1 & Camera-visible pose reference & Printed marker on top of the PCB & Camera tracks ID 1 (\code{TEAM\_MARKER\_ID}) & Absolute position source (REQ-CAM-01)\\
+4$\times$AA battery pack & Power & 4 cells in the Zumo holder & Zumo regulators & Supplied with the platform\\\bottomrule
+\end{longtable}}
+Contribution to autonomy: the camera link and the CAN bus give the tractor its position without external wiring; the microphone chain lets the operator command it; the encoders and reflectance sensors let it keep going when the camera is covered.

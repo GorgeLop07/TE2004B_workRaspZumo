@@ -1,0 +1,222 @@
+\section{System implementation}
+\newcommand{\A}[3]{\node[act,below=of #2] (#1) {#3}; \draw[fl] (#2) -- (#1);}
+\newcommand{\D}[3]{\node[dec,below=of #2] (#1) {#3}; \draw[fl] (#2) -- (#1);}
+\newcommand{\E}[2]{\node[en,below=of #2] (#1) {}; \draw[fl] (#2) -- (#1);}
+\tikzset{node distance=4.5mm}
+
+\subsection{Subsystem implementation}
+\subsubsection{Motor interfacing}
+\textbf{Purpose:} move the two tracks with the commanded speeds. \textbf{Hardware:} the Zumo's H-bridges, driven by the Pololu library (\code{motors\_set\_speeds}, PWM range $\pm6000$, capped to $\pm5500$ by \code{ROUTE\_MAX\_SPEED}). \textbf{Software:} \code{drive.c} is the only module that calls \code{motors\_set\_speeds}, so ``stop'' and ``reset'' are single calls (\code{drive\_stop}, \code{drive\_reset}). Pivots are open-loop (\code{drive\_pivot}, fixed PWM, no trim); arcs go through the closed loop (\code{drive\_command}). \textbf{Interaction:} receives wheel requests from \code{lap.c} and \code{sound\_mode.c}; its feedback comes from the encoders.
+
+\subsubsection{Encoder interfacing}
+\textbf{Hardware:} quadrature encoders, left on GP12/13 and right on GP8/9, each decoded by a PIO state machine (\code{quadrature\_encoder.pio}); the MCP2515 \code{INT} wire must not be connected to GP12. \textbf{Software:} \code{encoders\_read()} returns the signed counts; every loop pass \code{poll\_encoders()} computes the tick increments, adds them to the feedback window (\code{drive\_add\_ticks}) and integrates the odometry (\code{odom\_update}, \code{ODOM\_MM\_PER\_TICK}\,=\,0.123~mm, track 98~mm driving / 146~mm pivoting). The two different tracks are used because the tracks slip when turning in place (a recorded calibration turn counted 362$^\circ$ by encoders in a test where the camera saw less).
+
+\subsubsection{CAN bus interfacing}
+\textbf{Hardware:} one MCP2515 per node on SPI0 at 500~kbps (8~MHz crystal). Pico~2~W: MISO/CS/SCK/MOSI = GP4/5/6/7, INT = GP20; Zumo: GP0/1/2/3 (INT unused, the driver polls). \textbf{Software:} \code{mcp2515.c} (reset, bit timing, normal mode, send with TX time-out, polled receive) plus the payload codecs in \code{common/can\_protocol/} shared by both firmwares. The Pico transmits from core~0 only, so the SPI bus has a single owner. Message database in Table~\ref{tab:can}.
+\begin{table}[H]\centering\small
+\caption{CAN message database (standard 11-bit IDs, big-endian, 500~kbps).}\label{tab:can}
+\begin{tabularx}{\textwidth}{llllX}\toprule ID & Name & Sender $\to$ receiver & Rate & Payload\\\midrule
+\code{0x101} & LP\_DATA & Pico 2 W $\to$ Zumo & 50 ms & D0--1 $x$ [mm] int16; D2--3 $y$ [mm] int16; D4--5 $\theta$ [0.1$^\circ$] int16; D6 status (bit0 valid, bit1 fresh $<$500 ms); D7 sequence (+1 per new camera sample)\\
+\code{0x102} & AUDIO\_CMD & Pico 2 W $\to$ Zumo & on event & D0 field (1 = 1000 Hz, 2 = 1300 Hz); D1 SNR [dB] int8; D2 amplitude [1/255 of full scale]; D3 sequence (+1 per command)\\
+\code{0x7F0} & DIAG & Zumo $\to$ bus & on key \code{C} & \code{5A 55 <seq> A5}, link test\\\bottomrule\end{tabularx}\end{table}
+\paragraph{Decoding a recorded frame.} The Zumo console recorded \code{RX ID=0x101 DLC=8 Data=FE 58 00 C6 03 84 03 68}. \code{lp\_unpack()} gives $x=\text{0xFE58}=-424$~mm, $y=\text{0x00C6}=198$~mm, $\theta=\text{0x0384}=900\times0.1^\circ=90.0^\circ$, status \code{0x03} (valid and fresh), sequence \code{0x68}~=~104 (the console printed \code{seq=104}). \code{poll\_can()} marks a new sample because the sequence changed; \code{lap\_step()} then calls the pure-pursuit step with that pose.
+
+\subsubsection{Reflectance sensor interfacing}
+\textbf{Hardware:} five RC reflectance sensors S1--S5 on GP22--GP18 (outer left to outer right), emitters on GP26. \textbf{Software:} \code{graylevel\_read\_us()} charges the five lines for 12~$\mu$s, releases them and measures the time each takes to fall low (longer = darker; time-out 5000~$\mu$s); interrupts are disabled during the read, which lasts hundreds of microseconds on white and up to 5~ms on black. This is the activity moved to core~1 (\code{sampler.c}). In sound mode the readings are corrected by per-sensor offsets obtained in the 360$^\circ$ calibration turn (\code{spinscan.c}), converted to a reflectance index $-1000/t$, and fitted with a plane over a window of 100 samples (\code{gradient.c}); the gradient direction steers the tractor toward the white or black side (\code{soundnav.c}).
+
+\subsubsection{Wireless interfacing}
+\textbf{Hardware:} the Pico 2~W's on-board Wi-Fi (CYW43), station mode, power saving disabled so that broadcast packets are not delayed. \textbf{Software:} \code{main.c} joins the network, binds UDP port 5000 and, for each datagram, parses the JSON \code{markers} array looking for the team's marker ID, converting $x,y$ [m] to mm and $\theta$ [deg] to 0.1$^\circ$. The sequence byte increases for every new sample and the status byte reports freshness; the Zumo declares the pose stale after 300~ms without a CAN frame or without sequence progress and stops the motors (REQ resilience).
+
+\subsubsection{Workload distribution among threads and processor cores}\label{sec:multicore}
+Both microcontrollers have two cores and no RTOS is used: each core runs one cooperative loop and they exchange data with the Pico SDK primitives. Table~\ref{tab:cores} lists the allocation.
+\begin{table}[H]\centering\small
+\caption{Task allocation and inter-core communication.}\label{tab:cores}
+\begin{tabularx}{\textwidth}{llXX}\toprule Processor/core & Period & Tasks & Communication / synchronization\\\midrule
+Pico 2 W core 0 & 1 ms Wi-Fi poll, 50 ms CAN & lwIP polling, UDP parse, pose frame TX, tone frame TX, console key \code{C} (recalibrate) & Pops \code{queue\_t} (tones); sets a volatile flag for recalibration\\
+Pico 2 W core 1 & 5 ms pass, 40 ms block & ADC/DMA ring pull, DC block, FIR/IIR, Goertzel, detector & Pushes \code{audio\_event\_t} with \code{queue\_try\_add} (8 entries; counts drops); reads the flag\\
+Zumo core 0 & 10 ms & Encoders, CAN RX, state machine, pure pursuit, sound mode, motors, console & Copies the newest \code{gray\_sample\_t} under \code{critical\_section}\\
+Zumo core 1 & 20 ms & Five-sensor RC read (up to 5 ms, interrupts off) & Publishes sample + sequence under the same \code{critical\_section}\\\bottomrule\end{tabularx}\end{table}
+Design rules: (i) only one core touches each peripheral (CAN/SPI and Wi-Fi on core~0 of the Pico, motors/encoders/CAN on core~0 of the Zumo); (ii) shared data is either a queue or a small struct copied under a critical section, never a long-held lock; (iii) the consumer checks a sequence number, so a late producer is visible. \emph{Instrumentation:} the Zumo status line prints the longest core-0 pass and the core-1 read count and duration; the Pico prints every 10~s the core-0 pass maximum, DSP blocks, chunk maximum, ADC overruns and dropped events. Before the change the five-sensor read ran inside the control loop, stalling it for up to 5~ms per pass in sound mode.
+
+\subsubsection{PCB design}
+The custom PCB carries the Pico~2~W, two MCP2515 modules (one is the Pico's CAN node, the other is wired to the Zumo) and the MAX4466, with headers to the Zumo (Figures~\ref{fig:pcb} and~\ref{fig:tractor}). Photographs of the bare and soldered board come from Delivery~2. \todo{PCB schematic and layout exported from the CAD tool, with the Zumo--PCB connection table (power, GND, SPI/CAN, microphone)}. \todo{reference images of the Zumo components from the Pololu user guide}
+\begin{figure}[H]\centering
+\includegraphics[height=4.2cm]{pcb_bare.png}\hfill\includegraphics[height=4.2cm]{pcb_assembled.png}\hfill\includegraphics[height=4.2cm]{tractor_pcb_mounted.png}\hfill\includegraphics[height=4.2cm]{tractor_aruco.png}
+\caption{Bare PCB, assembled PCB (Pico 2 W, MCP2515, MAX4466), PCB mounted on the Zumo, and ArUco marker on top.}\label{fig:pcb}
+\end{figure}
+
+\subsubsection{Microphone interfacing}
+\textbf{Hardware:} MAX4466 on GP26 (ADC0). (GP29 is VSYS/3 on the Pico 2~W, not a header pin.) \textbf{Software:} \code{audio\_input.c} sets the ADC clock divider for exactly $F_s=8$~kHz and a never-ending DMA transfer into a 2048-sample ring, so sampling does not depend on the CPU. Core~1 pulls chunks of up to 256 samples and runs \code{dsp\_runtime.c}: DC blocker, three parallel chains (raw, multiband FIR $M=256$, IIR bank), Goertzel on 40~ms blocks ($N=320$, bins 40 and 52, Hann window) and the detector: threshold $\max(0.01,\mu+6\sigma)$ from 40 calibration blocks of ambient noise (1.6~s), ambiguity if the second tone is $\ge0.5$ of the first, minimum SNR, four consecutive blocks, hold-off of about 1.5~s. Only the FIR chain decides.
+
+\subsection{Activity diagrams}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[st] (s) {};
+\A{a}{s}{Choose PWM $(l,r)$ and stop condition\\(time or heading)}
+\A{b}{a}{\code{drive\_pivot(l, r)}: motors with fixed PWM,\\trim cleared, no encoder feedback}
+\D{c}{b}{stop condition\\reached?}
+\A{d}{c}{\code{drive\_stop()}: PWM $=0$}
+\E{e}{d}
+\draw[fl] (c.east) -- ++(1.6,0) node[lab,above]{no} |- (b.east);
+\node[lab,right=1mm of c.south]{yes};
+\end{tikzpicture}
+\caption{Open-loop motion. In the firmware it is the pivot toward the path at start-up and the 360$^\circ$ calibration turn (stop when the odometry/camera says the turn is complete).}\label{fig:ad-open}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[st] (s) {};
+\A{a}{s}{Requested PWM $(req_l,req_r)$ from the controller}
+\A{b}{a}{Every control step: read encoder ticks\\(window since last feedback, $\Delta t$ ms)}
+\A{c}{b}{target $=|req|\cdot0.057\cdot\Delta t/100$;\\error $=$ target $-$ measured ticks}
+\A{d}{c}{$I\mathrel{+}=$ error (clamped $\pm2500$);\\trim $=1.5\,e+0.10\,I$, $|$trim$|\le500$}
+\A{e}{d}{$cmd=req\pm$trim, clamp $\pm5500$;\\\code{motors\_set\_speeds}}
+\A{f}{e}{Clear window; keep feedback time}
+\draw[fl] (f.east) -- ++(1.8,0) |- (b.east) node[lab,pos=.2,right]{next step};
+\end{tikzpicture}
+\caption{Closed-loop motion (PI wheel-speed trim, \code{drive.c}). The trim is reset to zero when a request is 0 and in pivots.}\label{fig:ad-closed}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=5mm]
+\node[font=\scriptsize\bfseries] (h1) {Pico 2 W core 0};
+\node[act,below=of h1] (p1) {UDP datagram arrives (lwIP callback)};
+\node[act,below=of p1] (p2) {Parse marker ID 1: $x,y,\theta$;\\seq++, timestamp};
+\node[act,below=of p2] (p3) {Every 50 ms: \code{lp\_pack} (0x101)};
+\node[act,below=of p3] (p4) {\code{mcp2515\_send\_message}\\(wait ACK, time-out)};
+\node[act,below=of p4] (p5) {Tone event in queue?\\\code{audio\_pack} (0x102), send};
+\node[font=\scriptsize\bfseries,right=7.5cm of h1] (h2) {Zumo core 0};
+\node[act,below=of h2] (z1) {\code{mcp2515\_read\_message}\\(polled every 10 ms)};
+\node[dec,below=of z1] (z2) {ID?};
+\node[act,below left=5mm and -.4cm of z2] (z3) {0x101: \code{lp\_unpack};\\new seq? $\to$ new\_pose\_sample;\\update freshness times};
+\node[act,below right=5mm and -.4cm of z2] (z4) {0x102: \code{audio\_unpack};\\new seq? $\to$ \code{audio\_dir}};
+\node[act,below=2.2cm of z2] (z5) {Freshness: CAN age $<$300 ms and\\seq progress $<$300 ms, status valid+fresh};
+\draw[fl] (h1) -- (p1); \draw[fl] (p1)--(p2); \draw[fl] (p2)--(p3); \draw[fl] (p3)--(p4); \draw[fl] (p4)--(p5);
+\draw[fl] (h2)--(z1); \draw[fl] (z1)--(z2); \draw[fl] (z2)-|(z3); \draw[fl] (z2)-|(z4);
+\draw[fl] (z3)|-(z5); \draw[fl] (z4)|-(z5);
+\draw[fl,very thick,red!60!black] (p4.east) -- node[above,lab,text=black]{CAN bus} (z1.west);
+\end{tikzpicture}
+\caption{CAN communication between the two processors. Synchronization is by the bus (ACK, CRC) and by the sequence bytes; there is no shared memory.}\label{fig:ad-can}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=4.5mm]
+\node[st] (s) {};
+\A{a}{s}{Calibration (once): mean discharge time of each sensor\\at known radii (0.10 to 2.10 m, step 0.10 m) $\to$ per-sensor table}
+\A{b}{a}{Robot stopped: average 64 readings per sensor;\\discard sensors at the 5000 $\mu$s time-out}
+\A{c}{b}{Interpolate each time in its own table $\to r_i$}
+\D{d}{c}{$\ge3$ valid\\sensors?}
+\A{e}{d}{Radius $r_c$ from the fit (next diagram);\\check inside calibrated range}
+\E{f}{e}
+\node[act,right=1.5cm of d] (inv) {Report measurement invalid / uncertain};
+\draw[fl] (d.east) -- node[lab,above]{no} (inv); \draw[fl] (inv.south) |- (f.east);
+\end{tikzpicture}
+\caption{Radius estimation. \emph{Specified in Delivery 2 (REQ-LOC-07, 11, 12, 13); not implemented in the current firmware.}}\label{fig:ad-radius}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=4.5mm]
+\node[st] (s) {};
+\A{a}{s}{Radii $r_i$ and sensor positions $s_i$ (S3 $=0$, spacing $d$)}
+\A{b}{a}{Law of cosines: $r_i^2=r_c^2+2r_cs_i\sin\alpha+s_i^2$;\\$z_i=r_i^2-s_i^2=A+Bs_i$}
+\A{c}{b}{Least squares over the $N\ge3$ valid sensors:\\$B=\frac{N\sum s_iz_i-\sum s_i\sum z_i}{N\sum s_i^2-(\sum s_i)^2}$, $A=\frac{\sum z_i-B\sum s_i}{N}$}
+\A{d}{c}{$r_c=\sqrt{A}$; $\alpha=\arcsin\!\big(B/(2r_c)\big)$}
+\E{e}{d}
+\end{tikzpicture}
+\caption{Alpha-angle estimation (Delivery 2 method). \emph{Not in the firmware.} What the firmware does with the same sensors is the plane fit of Section~\ref{sec:gray}, which gives the gradient direction in the field frame.}\label{fig:ad-alpha}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=4mm]
+\node[st] (s) {};
+\D{a}{s}{pose fresh?}
+\node[act,right=1.4cm of a] (stop) {Stop motors (PAUSED);\\resume when fresh};
+\D{b}{a}{new camera sample?}
+\A{c}{b}{\code{drive\_feedback}; closest path point;\\cross-track error $e$; passed waypoints++}
+\D{d}{c}{end of path, or $e>350$ mm?}
+\node[act,right=1.4cm of d] (fin) {Stop: lap complete $\to$ path to\\gray centre, or "too far" $\to$ DONE};
+\A{e}{d}{Pure pursuit: lookahead point on the path;\\$\alpha=$ bearing $-\theta$; $k=2\sin\alpha/L$}
+\D{f}{e}{$|\alpha|>90^\circ$?}
+\node[act,right=1.4cm of f] (piv) {Pivot in place (open loop)};
+\A{g}{f}{$v_{l,r}=v(1\mp k\,b/2)$; scale if the outer wheel\\exceeds the limit; \code{drive\_command}}
+\A{h}{g}{Store run-log sample (pose, $e$, $\alpha$, cmd, ticks)}
+\draw[fl] (a)--node[lab,above]{no}(stop); \draw[fl] (d)--node[lab,above]{yes}(fin); \draw[fl] (f)--node[lab,above]{yes}(piv);
+\draw[fl] (piv.south) |- (h.east);
+\end{tikzpicture}
+\caption{Local-positioning-based motion (\code{lap.c}). Waypoints enter through the planned path (straight runs, U-turn arcs, corners).}\label{fig:ad-lp}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=3mm]
+\node[font=\scriptsize\bfseries] (t1) {Zumo core 0};
+\node[c0,below=of t1] (a1) {Encoders, CAN RX};
+\node[c0,below=of a1] (a2) {Console + state machine};
+\node[c0,below=of a2] (a3) {Pure pursuit / sound mode};
+\node[c0,below=of a3] (a4) {Motors (\code{drive.c}), sleep 10 ms};
+\node[font=\scriptsize\bfseries,right=2.2cm of t1] (t2) {Zumo core 1};
+\node[c1,below=of t2] (b1) {Read 5 sensors (RC, $\le$5 ms)};
+\node[sh,below=of b1] (b2) {Publish sample + seq\\(critical section)};
+\node[c1,below=of b2] (b3) {sleep 20 ms};
+\draw[fl] (a1)--(a2); \draw[fl] (a2)--(a3); \draw[fl] (a3)--(a4);
+\draw[fl] (b1)--(b2); \draw[fl] (b2)--(b3); \draw[fl] (b3.east) -- ++(.5,0) |- (b1.east);
+\draw[fl,dashed] (b2.west) -- node[lab,above]{copy} (a3.east);
+\node[font=\scriptsize\bfseries,right=3.6cm of t2] (t3) {Pico core 0};
+\node[c0,below=of t3] (c1) {lwIP poll, UDP parse};
+\node[c0,below=of c1] (c2) {Pop tone queue $\to$ CAN 0x102};
+\node[c0,below=of c2] (c3) {Every 50 ms pose $\to$ CAN 0x101};
+\node[font=\scriptsize\bfseries,right=2.2cm of t3] (t4) {Pico core 1};
+\node[c1,below=of t4] (d1) {Pull ADC ring (DMA fed)};
+\node[c1,below=of d1] (d2) {DSP: DC, FIR/IIR, Goertzel};
+\node[c1,below=of d2] (d3) {Detector $\to$ \code{queue\_try\_add}};
+\node[sh,below=of d3] (d4) {queue (8 events)};
+\draw[fl] (c1)--(c2); \draw[fl] (c2)--(c3); \draw[fl] (d1)--(d2); \draw[fl] (d2)--(d3); \draw[fl] (d3)--(d4);
+\draw[fl,dashed] (d4.west) -| ++(-.7,2.6) |- (c2.east);
+\end{tikzpicture}
+\caption{Multicore workload distribution. Green: core 0 (deadlines and peripherals); orange: core 1 (blocking or heavy work); purple: shared object.}\label{fig:ad-mc}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=4mm]
+\node[st] (s) {};
+\A{a}{s}{ADC clock divider + DMA ring: 8 kHz samples, no CPU}
+\A{b}{a}{Core 1 pulls up to 256 samples; $x=(raw-2048)/2048$}
+\A{c}{b}{DC blocker, FIR/IIR; Goertzel on 40 ms blocks (Hann)}
+\D{d}{c}{calibrating\\(40 blocks)?}
+\A{e}{d}{Threshold, ambiguity and SNR tests;\\4 consecutive blocks of the same tone}
+\D{f}{e}{accepted?}
+\A{g}{f}{\code{queue\_try\_add}; core 0: \code{audio\_pack}, CAN 0x102}
+\A{h}{g}{Zumo: \code{audio\_dir} = white (field 1) or black (field 2)}
+\A{i}{h}{Sound mode: steer by gradient, stop near the black reference}
+\node[act,right=1.6cm of d] (cal) {Update $\mu,\sigma$ of noise;\\threshold $=\max(0.01,\mu+6\sigma)$};
+\draw[fl] (d)--node[lab,above]{yes}(cal); \draw[fl] (cal.north) |- (b.east);
+\draw[fl] (f.west) -- ++(-1.4,0) node[lab,above]{no} |- (b.west);
+\end{tikzpicture}
+\caption{Microphone interfacing, from acquisition to the tractor action.}\label{fig:ad-mic}
+\end{figure}
+
+\subsection{Gray-level navigation (software)}\label{sec:gray}
+After the lap the robot drives to \code{GRAY\_CENTER} $(50,-580)$~mm, turns 360$^\circ$ in place and samples the five sensors every 3$^\circ$ of odometry heading. The mean of each sensor over a full turn is its offset (all sensors see the same surface on average) and the sinusoid left in the heading gives the direction in which the field gets darker. If the camera sees the marker, the rotation it measures replaces the (slip-affected) encoder rotation and re-measures the pivot track. Afterwards the pose is dead-reckoned from the encoders and nudged by the camera when visible; the plane fit of the last 100 sample points gives the gradient, and the tractor steers along it (sign from the tone) with a small sideways weave, stays inside the 1.5~m field with a soft edge and stops when the mean reading is within 5\% of the black reference.
+
+\subsection{Integrated system}
+\begin{figure}[H]\centering
+\includegraphics[width=.3\textwidth]{gray_center.jpeg}\hfill\includegraphics[width=.22\textwidth]{gray_white_extent.jpeg}\hfill\includegraphics[width=.4\textwidth]{path_plan.png}
+\caption{Gray field photographs from the tests, and the planned path with the speed profile (generated by \code{host\_test/pathtool.py} from \code{route\_config.h}).}\label{fig:tractor}
+\end{figure}
+\todo{labeled photograph of the assembled prototype identifying: Zumo 2040, PCB, Pico 2 W, MCP2515, MAX4466, ArUco marker, battery}
+
+\paragraph{Interaction of the subsystems.} Camera $\to$ Wi-Fi $\to$ Pico core~0 $\to$ CAN \code{0x101} $\to$ Zumo core~0 gives the pose; the pure pursuit turns it into wheel requests; the encoders close the speed loop and feed the odometry. The microphone $\to$ DMA $\to$ Pico core~1 $\to$ queue $\to$ CAN \code{0x102} chain gives the tone; the reflectance chain (Zumo core~1 $\to$ shared sample $\to$ core~0) gives the field gradient; the sound mode combines tone, gradient and odometry into wheel requests.
+
+\paragraph{Bill of materials.}
+\begin{table}[H]\centering\small
+\caption{Bill of materials (quantities from the design; costs must be filled in from the purchase receipts).}
+\begin{tabular}{p{5.8cm}cccc}\toprule Item & Qty & Unit cost & Total & Source\\\midrule
+Pololu Zumo 2040 robot (assembled, with motors) & 1 & \todo{} & \todo{} & \todo{}\\
+Raspberry Pi Pico 2 W & 1 & \todo{} & \todo{} & \todo{}\\
+MCP2515 CAN module with transceiver & 2 & \todo{} & \todo{} & \todo{}\\
+MAX4466 microphone amplifier & 1 & \todo{} & \todo{} & \todo{}\\
+Custom PCB (fabrication) & 1 & \todo{} & \todo{} & \todo{}\\
+Headers, wire, connectors & --- & \todo{} & \todo{} & \todo{}\\
+AA batteries (Zumo) & 4 & \todo{} & \todo{} & \todo{}\\
+ArUco marker (printing) & 1 & \todo{} & \todo{} & \todo{}\\\midrule
+\multicolumn{3}{r}{\textbf{Overall system cost}} & \todo{} & \\\bottomrule
+\end{tabular}\end{table}

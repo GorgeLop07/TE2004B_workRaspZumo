@@ -1,0 +1,2231 @@
+RX ID=0x101 DLC=8 Data=02 11 FB C4 FC 5E 03 04 
+RX POSE x=529 mm y=-1084 mm angle=-93.0 deg status=0x03 seq=4
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 05 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=5
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 05 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=5
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 4A 03 06 
+RX POSE x=531 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=6
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 4A 03 06 
+RX POSE x=531 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=6
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 4A 03 06 
+RX POSE x=531 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=6
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 07 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 07 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=7
+[CAN_MONITOR] CAN=fresh frames=14 pose_frames=14 can_age=10ms seq=7 | x=531 y=-1081 ang=-93.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C7 FC 4A 03 08 
+RX POSE x=532 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=8
+RX ID=0x101 DLC=8 Data=02 14 FB C7 FC 4A 03 08 
+RX POSE x=532 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=8
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 09 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=9
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 0A 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=10
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 0A 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=10
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 0B 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 0B 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 0C 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=12
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 0C 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=12
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 0D 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=13
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 0D 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=13
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 0D 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=13
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 0E 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=14
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 0E 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=14
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 0F 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=15
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 10 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=16
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 10 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=16
+RX ID=0x101 DLC=8 Data=02 13 FB C5 FC 54 03 11 
+RX POSE x=531 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=17
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 12 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=18
+[CAN_MONITOR] CAN=fresh frames=33 pose_frames=33 can_age=40ms seq=18 | x=533 y=-1083 ang=-94.0 st=0x03 | dist_to_P14=1519 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 12 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 12 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 12 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 12 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 12 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 14 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=20
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 4A 03 15 
+RX POSE x=533 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=21
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 4A 03 15 
+RX POSE x=533 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=21
+RX ID=0x101 DLC=8 Data=02 18 FB C6 FC 4A 03 16 
+RX POSE x=536 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=22
+RX ID=0x101 DLC=8 Data=02 18 FB C6 FC 4A 03 16 
+RX POSE x=536 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=22
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 17 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=23
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 18 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=24
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 18 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=24
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 19 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=25
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 19 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=25
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 19 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=25
+RX ID=0x101 DLC=8 Data=02 16 FB C6 FC 54 03 1A 
+RX POSE x=534 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=26
+RX ID=0x101 DLC=8 Data=02 16 FB C6 FC 54 03 1A 
+RX POSE x=534 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=26
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 1B 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=27
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 1C 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=28
+[CAN_MONITOR] CAN=fresh frames=53 pose_frames=53 can_age=30ms seq=28 | x=533 y=-1082 ang=-94.0 st=0x03 | dist_to_P14=1518 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 1C 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=28
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 1D 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=29
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 1D 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=29
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 1D 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=29
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 1D 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=29
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 1E 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=30
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 1E 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=30
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 1E 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=30
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 1E 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=30
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 20 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=32
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 21 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=33
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 21 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=33
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 21 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=33
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 22 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=34
+RX ID=0x101 DLC=8 Data=02 13 FB C5 FC 4A 03 23 
+RX POSE x=531 mm y=-1083 mm angle=-95.0 deg status=0x03 seq=35
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 4A 03 24 
+RX POSE x=529 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=36
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 4A 03 24 
+RX POSE x=529 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=36
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 25 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 25 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 26 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=38
+[CAN_MONITOR] CAN=fresh frames=73 pose_frames=73 can_age=30ms seq=38 | x=529 y=-1081 ang=-94.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 26 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=38
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 27 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=39
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 27 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=39
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 27 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=39
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 27 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=39
+RX ID=0x101 DLC=8 Data=02 0E FB C7 FC 54 03 28 
+RX POSE x=526 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=40
+RX ID=0x101 DLC=8 Data=02 0E FB C7 FC 54 03 28 
+RX POSE x=526 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=40
+RX ID=0x101 DLC=8 Data=02 0E FB C7 FC 54 03 28 
+RX POSE x=526 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=40
+RX ID=0x101 DLC=8 Data=02 0E FB C7 FC 54 03 28 
+RX POSE x=526 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=40
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 4A 03 2B 
+RX POSE x=530 mm y=-1083 mm angle=-95.0 deg status=0x03 seq=43
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 4A 03 2B 
+RX POSE x=530 mm y=-1083 mm angle=-95.0 deg status=0x03 seq=43
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 2C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=44
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 2C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=44
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 4A 03 2D 
+RX POSE x=531 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=45
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 4A 03 2D 
+RX POSE x=531 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=45
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 4A 03 2D 
+RX POSE x=531 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=45
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 4A 03 2D 
+RX POSE x=531 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=45
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 2E 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=46
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 2E 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=46
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 2E 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=46
+[CAN_MONITOR] CAN=fresh frames=93 pose_frames=93 can_age=20ms seq=46 | x=529 y=-1081 ang=-94.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 2E 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=46
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 54 03 31 
+RX POSE x=533 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=49
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 54 03 31 
+RX POSE x=533 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=49
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 54 03 31 
+RX POSE x=533 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=49
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 54 03 31 
+RX POSE x=533 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=49
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 40 03 33 
+RX POSE x=530 mm y=-1082 mm angle=-96.0 deg status=0x03 seq=51
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 34 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=52
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 34 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=52
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 34 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=52
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 35 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=53
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 35 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=53
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 35 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=53
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 35 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=53
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 37 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=55
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 37 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=55
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 37 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=55
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 38 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=56
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 39 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=57
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 39 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=57
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 3A 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=58
+[CAN_MONITOR] CAN=fresh frames=113 pose_frames=113 can_age=10ms seq=58 | x=531 y=-1081 ang=-94.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 3A 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=58
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 3B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=59
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 3B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=59
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 3B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=59
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 3B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=59
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 3D 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=61
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 3E 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=62
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 3E 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=62
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 3E 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=62
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 3F 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=63
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 3F 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=63
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 54 03 40 
+RX POSE x=530 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 54 03 40 
+RX POSE x=530 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 41 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=65
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 41 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=65
+RX ID=0x101 DLC=8 Data=02 13 FB C9 FC 54 03 42 
+RX POSE x=531 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=66
+RX ID=0x101 DLC=8 Data=02 13 FB C9 FC 54 03 42 
+RX POSE x=531 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=66
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 43 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 43 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 43 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=67
+[CAN_MONITOR] CAN=fresh frames=133 pose_frames=133 can_age=0ms seq=67 | x=533 y=-1080 ang=-94.0 st=0x03 | dist_to_P14=1517 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 43 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 43 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 54 03 45 
+RX POSE x=531 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=69
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 46 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=70
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 46 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=70
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 47 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=71
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 47 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=71
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 47 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=71
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 47 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=71
+[key 'v' received, state=CAN_MONITOR]
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 47 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=71
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 54 03 4A 
+RX POSE x=530 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 54 03 4A 
+RX POSE x=530 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 4B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=75
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 4B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=75
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 4C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=76
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 4C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=76
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 4C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=76
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 4A 03 4D 
+RX POSE x=533 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=77
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 4A 03 4D 
+RX POSE x=533 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=77
+[CAN_MONITOR] CAN=fresh frames=152 pose_frames=152 can_age=40ms seq=77 | x=533 y=-1079 ang=-95.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 54 03 4E 
+RX POSE x=528 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=78
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 4F 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 4F 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 50 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=80
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 50 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=80
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 5E 03 51 
+RX POSE x=531 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 5E 03 52 
+RX POSE x=531 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=82
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 5E 03 52 
+RX POSE x=531 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=82
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 5E 03 52 
+RX POSE x=531 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=82
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 5E 03 52 
+RX POSE x=531 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=82
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 5E 03 52 
+RX POSE x=531 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=82
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 53 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=83
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 53 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=83
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 53 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=83
+RX ID=0x101 DLC=8 Data=02 11 FB C7 FC 54 03 53 
+RX POSE x=529 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=83
+RX ID=0x101 DLC=8 Data=02 16 FB C9 FC 54 03 56 
+RX POSE x=534 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 16 FB C9 FC 54 03 56 
+RX POSE x=534 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 15 FB C4 FC 72 03 57 
+RX POSE x=533 mm y=-1084 mm angle=-91.0 deg status=0x03 seq=87
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 58 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=88
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 58 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=88
+[CAN_MONITOR] CAN=fresh frames=172 pose_frames=172 can_age=30ms seq=88 | x=528 y=-1082 ang=-95.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 58 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=88
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 58 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=88
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 59 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=89
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 59 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=89
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 59 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=89
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 59 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=89
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 59 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=89
+RX ID=0x101 DLC=8 Data=02 14 FB C7 FC 54 03 5B 
+RX POSE x=532 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=91
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 5E 03 5C 
+RX POSE x=533 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=92
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 5D 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 5D 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 5E 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=94
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 5E 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=94
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 5F 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 5F 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 60 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=96
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 4A 03 61 
+RX POSE x=533 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=97
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 4A 03 61 
+RX POSE x=533 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=97
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 4A 03 61 
+RX POSE x=533 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=97
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 4A 03 61 
+RX POSE x=533 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=97
+[CAN_MONITOR] CAN=fresh frames=192 pose_frames=192 can_age=30ms seq=97 | x=533 y=-1079 ang=-95.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 4A 03 62 
+RX POSE x=530 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=98
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 4A 03 63 
+RX POSE x=533 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=99
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 4A 03 63 
+RX POSE x=533 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=99
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 40 03 64 
+RX POSE x=533 mm y=-1079 mm angle=-96.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 40 03 64 
+RX POSE x=533 mm y=-1079 mm angle=-96.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 65 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=101
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 66 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=102
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 66 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=102
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 66 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=102
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 4A 03 67 
+RX POSE x=533 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 4A 03 67 
+RX POSE x=533 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=02 11 FB C4 FC 54 03 68 
+RX POSE x=529 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 69 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=105
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 69 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=105
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6A 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6A 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6A 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6A 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6A 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=02 10 FB C7 FC 4A 03 6C 
+RX POSE x=528 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=108
+[CAN_MONITOR] CAN=fresh frames=212 pose_frames=212 can_age=20ms seq=108 | x=528 y=-1081 ang=-95.0 st=0x03 | dist_to_P14=1514 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 10 FB C7 FC 4A 03 6C 
+RX POSE x=528 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 10 FB C7 FC 4A 03 6C 
+RX POSE x=528 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 10 FB C7 FC 4A 03 6C 
+RX POSE x=528 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6E 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 6F 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 6F 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 70 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=112
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 71 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 71 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 71 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 54 03 71 
+RX POSE x=533 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 72 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=114
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 72 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=114
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 73 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=115
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 73 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=115
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 74 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=02 16 FB C9 FC 54 03 75 
+RX POSE x=534 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=117
+RX ID=0x101 DLC=8 Data=02 16 FB C9 FC 54 03 75 
+RX POSE x=534 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=117
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 76 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 76 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=118
+[CAN_MONITOR] CAN=fresh frames=232 pose_frames=232 can_age=10ms seq=118 | x=528 y=-1082 ang=-95.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 54 03 77 
+RX POSE x=528 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=119
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 78 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 78 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 78 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 78 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 79 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=121
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 79 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=121
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 79 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=121
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 7A 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=122
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 7B 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=123
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 7B 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=123
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 7B 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=123
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 7C 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 7C 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 7C 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 7C 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 7F 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 7F 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 7F 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=02 10 FB C7 FC 4A 03 80 
+RX POSE x=528 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=128
+[CAN_MONITOR] CAN=fresh frames=252 pose_frames=252 can_age=0ms seq=128 | x=528 y=-1081 ang=-95.0 st=0x03 | dist_to_P14=1514 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 4A 03 81 
+RX POSE x=532 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 4A 03 81 
+RX POSE x=532 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 82 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=130
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 82 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=130
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 4A 03 83 
+RX POSE x=532 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=131
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 4A 03 83 
+RX POSE x=532 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=131
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 4A 03 84 
+RX POSE x=532 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=132
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 85 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 85 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=133
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 86 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 4A 03 86 
+RX POSE x=528 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 4A 03 87 
+RX POSE x=533 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 4A 03 87 
+RX POSE x=533 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 4A 03 87 
+RX POSE x=533 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 4A 03 87 
+RX POSE x=533 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 4A 03 87 
+RX POSE x=533 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 88 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 88 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 88 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 88 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=136
+[CAN_MONITOR] CAN=fresh frames=272 pose_frames=272 can_age=0ms seq=136 | x=531 y=-1081 ang=-94.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=none gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 7C 03 89 
+RX POSE x=530 mm y=-1078 mm angle=-90.0 deg status=0x03 seq=137
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 7C 03 89 
+RX POSE x=530 mm y=-1078 mm angle=-90.0 deg status=0x03 seq=137
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 72 03 8A 
+RX POSE x=530 mm y=-1078 mm angle=-91.0 deg status=0x03 seq=138
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8B 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=139
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8B 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=139
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 8C 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 8C 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 8C 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=140
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8D 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8D 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8D 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8D 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8F 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=143
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8F 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=143
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8F 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=143
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 8F 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=143
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 91 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=145
+RX ID=0x102 DLC=4 Data=01 3D 44 01 
+AUDIO CMD field=1 snr=61 dB amp=0.27 seq=1 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 91 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=145
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 91 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=145
+[CAN_MONITOR] CAN=fresh frames=292 pose_frames=291 can_age=40ms seq=145 | x=532 y=-1082 ang=-94.0 st=0x03 | dist_to_P14=1518 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 91 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=145
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 93 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=147
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 93 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=147
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 93 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=147
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 93 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=147
+RX ID=0x101 DLC=8 Data=02 16 FB C6 FC 54 03 95 
+RX POSE x=534 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=149
+RX ID=0x101 DLC=8 Data=02 16 FB C6 FC 54 03 95 
+RX POSE x=534 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=149
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 96 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=150
+RX ID=0x101 DLC=8 Data=02 15 FB CE FC 5E 03 98 
+RX POSE x=533 mm y=-1074 mm angle=-93.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 15 FB CB FC 5E 03 99 
+RX POSE x=533 mm y=-1077 mm angle=-93.0 deg status=0x03 seq=153
+RX ID=0x101 DLC=8 Data=02 15 FB CB FC 5E 03 99 
+RX POSE x=533 mm y=-1077 mm angle=-93.0 deg status=0x03 seq=153
+[CAN_MONITOR] CAN=fresh frames=312 pose_frames=311 can_age=30ms seq=153 | x=533 y=-1077 ang=-93.0 st=0x03 | dist_to_P14=1514 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 11 FB C5 FC 5E 03 9A 
+RX POSE x=529 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=154
+RX ID=0x101 DLC=8 Data=02 11 FB C5 FC 5E 03 9A 
+RX POSE x=529 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=154
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 9B 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=155
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 9B 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=155
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 4A 03 9C 
+RX POSE x=533 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=156
+RX ID=0x101 DLC=8 Data=02 12 FB C3 FC 4A 03 9D 
+RX POSE x=530 mm y=-1085 mm angle=-95.0 deg status=0x03 seq=157
+RX ID=0x101 DLC=8 Data=02 12 FB C3 FC 4A 03 9D 
+RX POSE x=530 mm y=-1085 mm angle=-95.0 deg status=0x03 seq=157
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 4A 03 9E 
+RX POSE x=531 mm y=-1085 mm angle=-95.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 4A 03 9E 
+RX POSE x=531 mm y=-1085 mm angle=-95.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 4A 03 9E 
+RX POSE x=531 mm y=-1085 mm angle=-95.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 4A 03 9E 
+RX POSE x=531 mm y=-1085 mm angle=-95.0 deg status=0x03 seq=158
+RX ID=0x102 DLC=4 Data=01 11 3A 02 
+AUDIO CMD field=1 snr=17 dB amp=0.23 seq=2 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 4A 03 9F 
+RX POSE x=531 mm y=-1085 mm angle=-95.0 deg status=0x03 seq=159
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 54 03 A0 
+RX POSE x=533 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=160
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 54 03 A0 
+RX POSE x=533 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=160
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A1 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=161
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A1 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=161
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A1 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=161
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A1 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=161
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A1 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=161
+RX ID=0x101 DLC=8 Data=02 16 FB C3 FC 54 03 A3 
+RX POSE x=534 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=163
+[CAN_MONITOR] CAN=fresh frames=333 pose_frames=331 can_age=20ms seq=163 | x=534 y=-1085 ang=-94.0 st=0x03 | dist_to_P14=1521 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 54 03 A4 
+RX POSE x=533 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=164
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A5 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A5 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A5 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A5 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A5 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 A5 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=02 11 FB C1 FC 54 03 A6 
+RX POSE x=529 mm y=-1087 mm angle=-94.0 deg status=0x03 seq=166
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 A8 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=168
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 A8 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=168
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 54 03 A9 
+RX POSE x=531 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 54 03 A9 
+RX POSE x=531 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 AA 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=170
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 AA 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=170
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 AA 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=170
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 AA 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=170
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 AC 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=172
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 AC 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=172
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 4A 03 AD 
+RX POSE x=531 mm y=-1084 mm angle=-95.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 4A 03 AD 
+RX POSE x=531 mm y=-1084 mm angle=-95.0 deg status=0x03 seq=173
+[CAN_MONITOR] CAN=fresh frames=353 pose_frames=351 can_age=10ms seq=173 | x=531 y=-1084 ang=-95.0 st=0x03 | dist_to_P14=1519 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 AE 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=174
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 54 03 AF 
+RX POSE x=531 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 54 03 AF 
+RX POSE x=531 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 B0 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=176
+RX ID=0x102 DLC=4 Data=01 11 3B 03 
+AUDIO CMD field=1 snr=17 dB amp=0.23 seq=3 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 B0 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=176
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 B1 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=177
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 B1 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=177
+RX ID=0x101 DLC=8 Data=02 11 FB C3 FC 54 03 B2 
+RX POSE x=529 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=178
+RX ID=0x101 DLC=8 Data=02 11 FB C3 FC 54 03 B2 
+RX POSE x=529 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=178
+RX ID=0x101 DLC=8 Data=02 11 FB C3 FC 54 03 B2 
+RX POSE x=529 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=178
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 B3 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=179
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 B4 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 B4 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 B5 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=181
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 B5 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=181
+RX ID=0x101 DLC=8 Data=02 11 FB C4 FC 54 03 B6 
+RX POSE x=529 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=182
+RX ID=0x101 DLC=8 Data=02 11 FB C4 FC 54 03 B6 
+RX POSE x=529 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=182
+RX ID=0x101 DLC=8 Data=02 11 FB C4 FC 54 03 B6 
+RX POSE x=529 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=182
+RX ID=0x101 DLC=8 Data=02 11 FB C4 FC 54 03 B6 
+RX POSE x=529 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=182
+RX ID=0x101 DLC=8 Data=02 11 FB C4 FC 54 03 B6 
+RX POSE x=529 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=182
+[CAN_MONITOR] CAN=fresh frames=374 pose_frames=371 can_age=0ms seq=182 | x=529 y=-1084 ang=-94.0 st=0x03 | dist_to_P14=1517 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 54 03 B8 
+RX POSE x=533 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=184
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 5E 03 B9 
+RX POSE x=533 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=185
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 5E 03 B9 
+RX POSE x=533 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=185
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 4A 03 BA 
+RX POSE x=533 mm y=-1085 mm angle=-95.0 deg status=0x03 seq=186
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 4A 03 BA 
+RX POSE x=533 mm y=-1085 mm angle=-95.0 deg status=0x03 seq=186
+RX ID=0x101 DLC=8 Data=02 15 FB C2 FC 54 03 BB 
+RX POSE x=533 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=187
+RX ID=0x101 DLC=8 Data=02 16 FB C3 FC 54 03 BC 
+RX POSE x=534 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=188
+RX ID=0x101 DLC=8 Data=02 16 FB C3 FC 54 03 BC 
+RX POSE x=534 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=188
+RX ID=0x101 DLC=8 Data=02 16 FB C3 FC 54 03 BC 
+RX POSE x=534 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=188
+RX ID=0x101 DLC=8 Data=02 16 FB C3 FC 54 03 BC 
+RX POSE x=534 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=188
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 54 03 BD 
+RX POSE x=533 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=189
+RX ID=0x101 DLC=8 Data=02 11 FB C0 FC 54 03 BE 
+RX POSE x=529 mm y=-1088 mm angle=-94.0 deg status=0x03 seq=190
+RX ID=0x101 DLC=8 Data=02 11 FB C0 FC 54 03 BE 
+RX POSE x=529 mm y=-1088 mm angle=-94.0 deg status=0x03 seq=190
+RX ID=0x101 DLC=8 Data=02 11 FB C0 FC 54 03 BF 
+RX POSE x=529 mm y=-1088 mm angle=-94.0 deg status=0x03 seq=191
+RX ID=0x101 DLC=8 Data=02 11 FB C0 FC 54 03 BF 
+RX POSE x=529 mm y=-1088 mm angle=-94.0 deg status=0x03 seq=191
+RX ID=0x101 DLC=8 Data=02 13 FB BF FC 54 03 C0 
+RX POSE x=531 mm y=-1089 mm angle=-94.0 deg status=0x03 seq=192
+RX ID=0x101 DLC=8 Data=02 15 FB C4 FC 54 03 C1 
+RX POSE x=533 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=193
+RX ID=0x102 DLC=4 Data=01 38 34 04 
+AUDIO CMD field=1 snr=56 dB amp=0.20 seq=4 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 15 FB C4 FC 54 03 C1 
+RX POSE x=533 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=193
+RX ID=0x101 DLC=8 Data=02 15 FB C4 FC 54 03 C1 
+RX POSE x=533 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=193
+[CAN_MONITOR] CAN=fresh frames=394 pose_frames=390 can_age=40ms seq=193 | x=533 y=-1084 ang=-94.0 st=0x03 | dist_to_P14=1520 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C4 FC 54 03 C1 
+RX POSE x=533 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=193
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 C2 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=194
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 C2 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=194
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 C2 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=194
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 C2 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=194
+RX ID=0x101 DLC=8 Data=02 16 FB D0 FC 54 03 C4 
+RX POSE x=534 mm y=-1072 mm angle=-94.0 deg status=0x03 seq=196
+RX ID=0x101 DLC=8 Data=02 16 FB D0 FC 54 03 C4 
+RX POSE x=534 mm y=-1072 mm angle=-94.0 deg status=0x03 seq=196
+RX ID=0x101 DLC=8 Data=02 16 FB D0 FC 54 03 C4 
+RX POSE x=534 mm y=-1072 mm angle=-94.0 deg status=0x03 seq=196
+RX ID=0x101 DLC=8 Data=02 16 FB D0 FC 54 03 C4 
+RX POSE x=534 mm y=-1072 mm angle=-94.0 deg status=0x03 seq=196
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 C5 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=197
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 C5 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=197
+RX ID=0x101 DLC=8 Data=02 13 FB C2 FC 54 03 C5 
+RX POSE x=531 mm y=-1086 mm angle=-94.0 deg status=0x03 seq=197
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 54 03 C6 
+RX POSE x=533 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=198
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 54 03 C6 
+RX POSE x=533 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=198
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 5E 03 C7 
+RX POSE x=531 mm y=-1085 mm angle=-93.0 deg status=0x03 seq=199
+RX ID=0x101 DLC=8 Data=02 16 FB D1 FC 4A 03 C8 
+RX POSE x=534 mm y=-1071 mm angle=-95.0 deg status=0x03 seq=200
+RX ID=0x101 DLC=8 Data=02 16 FB D1 FC 4A 03 C8 
+RX POSE x=534 mm y=-1071 mm angle=-95.0 deg status=0x03 seq=200
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 4A 03 C9 
+RX POSE x=531 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=201
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 4A 03 C9 
+RX POSE x=531 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=201
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 4A 03 C9 
+RX POSE x=531 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=201
+[CAN_MONITOR] CAN=fresh frames=414 pose_frames=410 can_age=40ms seq=201 | x=531 y=-1078 ang=-95.0 st=0x03 | dist_to_P14=1514 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 4A 03 C9 
+RX POSE x=531 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=201
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 CA 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=202
+RX ID=0x101 DLC=8 Data=02 11 FB C0 FC 54 03 CB 
+RX POSE x=529 mm y=-1088 mm angle=-94.0 deg status=0x03 seq=203
+RX ID=0x101 DLC=8 Data=02 11 FB C0 FC 54 03 CB 
+RX POSE x=529 mm y=-1088 mm angle=-94.0 deg status=0x03 seq=203
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 54 03 CC 
+RX POSE x=531 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=204
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 54 03 CC 
+RX POSE x=531 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=204
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 54 03 CC 
+RX POSE x=531 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=204
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 54 03 CC 
+RX POSE x=531 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=204
+RX ID=0x101 DLC=8 Data=02 13 FB C4 FC 54 03 CC 
+RX POSE x=531 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=204
+RX ID=0x101 DLC=8 Data=02 15 FB C3 FC 5E 03 CD 
+RX POSE x=533 mm y=-1085 mm angle=-93.0 deg status=0x03 seq=205
+RX ID=0x101 DLC=8 Data=02 12 FB D0 FC 4A 03 CF 
+RX POSE x=530 mm y=-1072 mm angle=-95.0 deg status=0x03 seq=207
+RX ID=0x102 DLC=4 Data=01 0D 14 05 
+AUDIO CMD field=1 snr=13 dB amp=0.08 seq=5 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 12 FB D0 FC 4A 03 CF 
+RX POSE x=530 mm y=-1072 mm angle=-95.0 deg status=0x03 seq=207
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 D0 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=208
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 D0 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=208
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 D0 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=208
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 D0 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=208
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 D0 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=208
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 D3 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=211
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 D3 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=211
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 4A 03 D4 
+RX POSE x=532 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=212
+[CAN_MONITOR] CAN=fresh frames=435 pose_frames=430 can_age=30ms seq=212 | x=532 y=-1082 ang=-95.0 st=0x03 | dist_to_P14=1518 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 4A 03 D4 
+RX POSE x=532 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=212
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 D5 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=213
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 D5 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=213
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 D5 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=213
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 D5 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=213
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 D7 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=215
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 D7 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=215
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 D8 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=216
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 D8 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=216
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 D8 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=216
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 D9 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=217
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 D9 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=217
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 DA 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=218
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 DB 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=219
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 DB 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=219
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 DB 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=219
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 DB 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=219
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 DD 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=221
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 DD 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=221
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 DE 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=222
+[CAN_MONITOR] CAN=fresh frames=455 pose_frames=450 can_age=20ms seq=222 | x=533 y=-1082 ang=-94.0 st=0x03 | dist_to_P14=1518 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 DF 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=223
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 DF 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=223
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E0 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=224
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E0 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=224
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E0 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=224
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E1 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=225
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E1 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=225
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E1 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=225
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E1 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=225
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E1 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=225
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 5E 03 E4 
+RX POSE x=533 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=228
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 5E 03 E4 
+RX POSE x=533 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=228
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 5E 03 E4 
+RX POSE x=533 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=228
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 5E 03 E4 
+RX POSE x=533 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=228
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 E5 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=229
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 E6 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=230
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 54 03 E6 
+RX POSE x=532 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=230
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 E7 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=231
+RX ID=0x101 DLC=8 Data=02 15 FB C6 FC 54 03 E7 
+RX POSE x=533 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=231
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E8 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=232
+[CAN_MONITOR] CAN=fresh frames=475 pose_frames=470 can_age=10ms seq=232 | x=533 y=-1083 ang=-94.0 st=0x03 | dist_to_P14=1519 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C5 FC 54 03 E8 
+RX POSE x=533 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=232
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 54 03 E9 
+RX POSE x=533 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=233
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 54 03 E9 
+RX POSE x=533 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=233
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 54 03 E9 
+RX POSE x=533 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=233
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 54 03 E9 
+RX POSE x=533 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=233
+RX ID=0x101 DLC=8 Data=02 15 FB C7 FC 54 03 E9 
+RX POSE x=533 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=233
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 5E 03 EC 
+RX POSE x=532 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=236
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 5E 03 EC 
+RX POSE x=532 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=236
+RX ID=0x101 DLC=8 Data=02 16 FB C5 FC 54 03 ED 
+RX POSE x=534 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=237
+RX ID=0x101 DLC=8 Data=02 16 FB C5 FC 54 03 ED 
+RX POSE x=534 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=237
+RX ID=0x101 DLC=8 Data=02 16 FB C5 FC 54 03 ED 
+RX POSE x=534 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=237
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 EE 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=238
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 EE 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=238
+RX ID=0x101 DLC=8 Data=02 16 FB C6 FC 54 03 EF 
+RX POSE x=534 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=239
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 F0 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=240
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 F0 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=240
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 F0 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=240
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 54 03 F0 
+RX POSE x=532 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=240
+RX ID=0x101 DLC=8 Data=02 14 FB C4 FC 54 03 F2 
+RX POSE x=532 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=242
+RX ID=0x101 DLC=8 Data=02 14 FB C4 FC 54 03 F2 
+RX POSE x=532 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=242
+[CAN_MONITOR] CAN=fresh frames=495 pose_frames=490 can_age=0ms seq=242 | x=532 y=-1084 ang=-94.0 st=0x03 | dist_to_P14=1519 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C4 FC 54 03 F2 
+RX POSE x=532 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=242
+RX ID=0x101 DLC=8 Data=02 14 FB C4 FC 54 03 F2 
+RX POSE x=532 mm y=-1084 mm angle=-94.0 deg status=0x03 seq=242
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 F3 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=243
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 F3 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=243
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 F3 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=243
+RX ID=0x101 DLC=8 Data=02 13 FB C3 FC 54 03 F3 
+RX POSE x=531 mm y=-1085 mm angle=-94.0 deg status=0x03 seq=243
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 5E 03 F6 
+RX POSE x=532 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=246
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 5E 03 F6 
+RX POSE x=532 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=246
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 5E 03 F6 
+RX POSE x=532 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=246
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 5E 03 F7 
+RX POSE x=532 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=247
+RX ID=0x101 DLC=8 Data=02 14 FB C5 FC 5E 03 F7 
+RX POSE x=532 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=247
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 5E 03 F8 
+RX POSE x=530 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 5E 03 F8 
+RX POSE x=530 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 5E 03 F8 
+RX POSE x=530 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 5E 03 F8 
+RX POSE x=530 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 5E 03 F8 
+RX POSE x=530 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 5E 03 F8 
+RX POSE x=530 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 5E 03 F8 
+RX POSE x=530 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=248
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 5E 03 F8 
+RX POSE x=530 mm y=-1083 mm angle=-93.0 deg status=0x03 seq=248
+[CAN_MONITOR] CAN=stale frames=514 pose_frames=509 can_age=40ms seq=248 | x=530 y=-1083 ang=-93.0 st=0x03 | dist_to_P14=1517 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 54 03 F9 
+RX POSE x=530 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=249
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 54 03 F9 
+RX POSE x=530 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=249
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 FA 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=250
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 FA 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=250
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 FA 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=250
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 FA 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=250
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 FB 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=251
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 FB 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=251
+RX ID=0x101 DLC=8 Data=02 10 FB CB FC 5E 03 FC 
+RX POSE x=528 mm y=-1077 mm angle=-93.0 deg status=0x03 seq=252
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 FD 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=253
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 FD 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=253
+RX ID=0x101 DLC=8 Data=02 10 FB CB FC 54 03 FE 
+RX POSE x=528 mm y=-1077 mm angle=-94.0 deg status=0x03 seq=254
+RX ID=0x101 DLC=8 Data=02 0F FB C9 FC 54 03 FF 
+RX POSE x=527 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=255
+RX ID=0x101 DLC=8 Data=02 0F FB C9 FC 54 03 FF 
+RX POSE x=527 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=255
+RX ID=0x101 DLC=8 Data=02 0F FB C9 FC 54 03 FF 
+RX POSE x=527 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=255
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 54 03 00 
+RX POSE x=530 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=0
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 01 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=1
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 01 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=1
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 01 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=1
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 5E 03 02 
+RX POSE x=532 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=2
+[CAN_MONITOR] CAN=fresh frames=534 pose_frames=529 can_age=30ms seq=2 | x=532 y=-1078 ang=-93.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 5E 03 02 
+RX POSE x=532 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=2
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 03 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=3
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 03 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=3
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 5E 03 04 
+RX POSE x=531 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=4
+RX ID=0x101 DLC=8 Data=02 13 FB C9 FC 54 03 05 
+RX POSE x=531 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=5
+RX ID=0x101 DLC=8 Data=02 13 FB C9 FC 54 03 05 
+RX POSE x=531 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=5
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 06 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=6
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 06 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=6
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 07 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 07 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 07 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 07 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 07 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 07 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 07 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=7
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 0A 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=10
+RX ID=0x101 DLC=8 Data=02 0F FB C6 FC 4A 03 0B 
+RX POSE x=527 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=02 0F FB C6 FC 4A 03 0B 
+RX POSE x=527 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=11
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 5E 03 0C 
+RX POSE x=530 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=12
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 5E 03 0C 
+RX POSE x=530 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=12
+[CAN_MONITOR] CAN=fresh frames=554 pose_frames=549 can_age=30ms seq=12 | x=530 y=-1081 ang=-93.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 5E 03 0D 
+RX POSE x=532 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=13
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 5E 03 0D 
+RX POSE x=532 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=13
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 5E 03 0D 
+RX POSE x=532 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=13
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 54 03 0E 
+RX POSE x=530 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=14
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 54 03 0E 
+RX POSE x=530 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=14
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 0F 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=15
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 0F 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=15
+RX ID=0x101 DLC=8 Data=02 0F FB C7 FC 68 03 10 
+RX POSE x=527 mm y=-1081 mm angle=-92.0 deg status=0x03 seq=16
+RX ID=0x101 DLC=8 Data=02 0F FB C7 FC 54 03 11 
+RX POSE x=527 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=17
+RX ID=0x101 DLC=8 Data=02 0F FB C7 FC 54 03 11 
+RX POSE x=527 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=17
+RX ID=0x101 DLC=8 Data=02 0E FB C8 FC 54 03 12 
+RX POSE x=526 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 0E FB C8 FC 54 03 12 
+RX POSE x=526 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 0E FB C8 FC 54 03 12 
+RX POSE x=526 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 0E FB C8 FC 54 03 12 
+RX POSE x=526 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 0E FB C8 FC 54 03 12 
+RX POSE x=526 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=18
+RX ID=0x101 DLC=8 Data=02 0D FB C7 FC 54 03 14 
+RX POSE x=525 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=20
+RX ID=0x101 DLC=8 Data=02 0D FB C7 FC 54 03 14 
+RX POSE x=525 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=20
+RX ID=0x101 DLC=8 Data=02 10 FB C7 FC 54 03 15 
+RX POSE x=528 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=21
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 16 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=22
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 16 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=22
+[CAN_MONITOR] CAN=fresh frames=574 pose_frames=569 can_age=10ms seq=22 | x=533 y=-1078 ang=-94.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 10 FB C8 FC 54 03 17 
+RX POSE x=528 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=23
+RX ID=0x101 DLC=8 Data=02 10 FB C8 FC 54 03 17 
+RX POSE x=528 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=23
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 18 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=24
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 19 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=25
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 19 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=25
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 19 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=25
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 5E 03 1A 
+RX POSE x=530 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=26
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 5E 03 1A 
+RX POSE x=530 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=26
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 1B 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=27
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 1B 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=27
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 1B 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=27
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 1C 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=28
+RX ID=0x101 DLC=8 Data=02 17 FB C9 FC 5E 03 1D 
+RX POSE x=535 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=29
+RX ID=0x101 DLC=8 Data=02 17 FB C9 FC 5E 03 1D 
+RX POSE x=535 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=29
+RX ID=0x101 DLC=8 Data=02 12 FB C8 FC 5E 03 1E 
+RX POSE x=530 mm y=-1080 mm angle=-93.0 deg status=0x03 seq=30
+RX ID=0x101 DLC=8 Data=02 12 FB C8 FC 5E 03 1E 
+RX POSE x=530 mm y=-1080 mm angle=-93.0 deg status=0x03 seq=30
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 5E 03 1F 
+RX POSE x=530 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=31
+RX ID=0x101 DLC=8 Data=02 0F FB C6 FC 54 03 20 
+RX POSE x=527 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=32
+RX ID=0x101 DLC=8 Data=02 0F FB C6 FC 54 03 20 
+RX POSE x=527 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=32
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 21 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=33
+[CAN_MONITOR] CAN=fresh frames=594 pose_frames=589 can_age=0ms seq=33 | x=531 y=-1081 ang=-93.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 21 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=33
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 22 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=34
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 22 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=34
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 22 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=34
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 23 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=35
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 54 03 23 
+RX POSE x=531 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=35
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 24 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=36
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 54 03 25 
+RX POSE x=528 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 54 03 25 
+RX POSE x=528 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=37
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 26 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=38
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 26 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=38
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 5E 03 27 
+RX POSE x=532 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=39
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 5E 03 27 
+RX POSE x=532 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=39
+RX ID=0x101 DLC=8 Data=02 14 FB C6 FC 5E 03 27 
+RX POSE x=532 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=39
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 5E 03 28 
+RX POSE x=532 mm y=-1080 mm angle=-93.0 deg status=0x03 seq=40
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 5E 03 28 
+RX POSE x=532 mm y=-1080 mm angle=-93.0 deg status=0x03 seq=40
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 5E 03 29 
+RX POSE x=530 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=41
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 5E 03 29 
+RX POSE x=530 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=41
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 54 03 2A 
+RX POSE x=530 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=42
+[CAN_MONITOR] CAN=fresh frames=613 pose_frames=608 can_age=40ms seq=42 | x=530 y=-1082 ang=-94.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 2B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=43
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 2B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=43
+RX ID=0x101 DLC=8 Data=02 0F FB C6 FC 4A 03 2C 
+RX POSE x=527 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=44
+RX ID=0x101 DLC=8 Data=02 0F FB C6 FC 4A 03 2C 
+RX POSE x=527 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=44
+RX ID=0x101 DLC=8 Data=02 0F FB C7 FC 5E 03 2D 
+RX POSE x=527 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=45
+RX ID=0x101 DLC=8 Data=02 0F FB C7 FC 5E 03 2D 
+RX POSE x=527 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=45
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 5E 03 2E 
+RX POSE x=532 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=46
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 5E 03 2E 
+RX POSE x=532 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=46
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 2F 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=47
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 2F 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=47
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 2F 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=47
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 40 03 30 
+RX POSE x=530 mm y=-1079 mm angle=-96.0 deg status=0x03 seq=48
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 40 03 30 
+RX POSE x=530 mm y=-1079 mm angle=-96.0 deg status=0x03 seq=48
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 40 03 31 
+RX POSE x=530 mm y=-1082 mm angle=-96.0 deg status=0x03 seq=49
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 32 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=50
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 32 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=50
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 5E 03 33 
+RX POSE x=532 mm y=-1080 mm angle=-93.0 deg status=0x03 seq=51
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 5E 03 33 
+RX POSE x=532 mm y=-1080 mm angle=-93.0 deg status=0x03 seq=51
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 5E 03 34 
+RX POSE x=528 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=52
+RX ID=0x101 DLC=8 Data=02 10 FB C6 FC 5E 03 34 
+RX POSE x=528 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=52
+[CAN_MONITOR] CAN=fresh frames=633 pose_frames=628 can_age=30ms seq=52 | x=528 y=-1082 ang=-93.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 4A 03 35 
+RX POSE x=529 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=53
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 36 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=54
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 36 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=54
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 5E 03 37 
+RX POSE x=532 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=55
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 5E 03 37 
+RX POSE x=532 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=55
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 38 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=56
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 38 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=56
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 38 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=56
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 39 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=57
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 39 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=57
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 3A 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=58
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 3A 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=58
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 54 03 3B 
+RX POSE x=530 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=59
+RX ID=0x101 DLC=8 Data=02 12 FB C5 FC 54 03 3B 
+RX POSE x=530 mm y=-1083 mm angle=-94.0 deg status=0x03 seq=59
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 5E 03 3C 
+RX POSE x=530 mm y=-1082 mm angle=-93.0 deg status=0x03 seq=60
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 3D 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=61
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 3D 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=61
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 3E 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=62
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 3E 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=62
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 3E 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=62
+[CAN_MONITOR] CAN=fresh frames=653 pose_frames=648 can_age=20ms seq=62 | x=532 y=-1079 ang=-94.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 68 03 3F 
+RX POSE x=530 mm y=-1078 mm angle=-92.0 deg status=0x03 seq=63
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 68 03 3F 
+RX POSE x=530 mm y=-1078 mm angle=-92.0 deg status=0x03 seq=63
+RX ID=0x101 DLC=8 Data=02 12 FB CC FC 68 03 40 
+RX POSE x=530 mm y=-1076 mm angle=-92.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=02 12 FB CC FC 68 03 40 
+RX POSE x=530 mm y=-1076 mm angle=-92.0 deg status=0x03 seq=64
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 5E 03 41 
+RX POSE x=533 mm y=-1080 mm angle=-93.0 deg status=0x03 seq=65
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 5E 03 41 
+RX POSE x=533 mm y=-1080 mm angle=-93.0 deg status=0x03 seq=65
+RX ID=0x101 DLC=8 Data=02 13 FB C9 FC 54 03 42 
+RX POSE x=531 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=66
+RX ID=0x101 DLC=8 Data=02 13 FB C9 FC 54 03 42 
+RX POSE x=531 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=66
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 43 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=67
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 44 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=68
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 44 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=68
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 44 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=68
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 44 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=68
+RX ID=0x101 DLC=8 Data=02 0D FB C7 FC 5E 03 45 
+RX POSE x=525 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=69
+RX ID=0x101 DLC=8 Data=02 0D FB C7 FC 5E 03 45 
+RX POSE x=525 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=69
+RX ID=0x101 DLC=8 Data=02 0D FB C7 FC 5E 03 45 
+RX POSE x=525 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=69
+RX ID=0x101 DLC=8 Data=02 0D FB C7 FC 5E 03 45 
+RX POSE x=525 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=69
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 48 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=72
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 48 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=72
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 48 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=72
+[CAN_MONITOR] CAN=fresh frames=673 pose_frames=668 can_age=10ms seq=72 | x=533 y=-1079 ang=-93.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 13 FB C8 FC 54 03 49 
+RX POSE x=531 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=73
+RX ID=0x101 DLC=8 Data=02 13 FB C8 FC 54 03 49 
+RX POSE x=531 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=73
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 4A 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=74
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 68 03 4B 
+RX POSE x=530 mm y=-1082 mm angle=-92.0 deg status=0x03 seq=75
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 68 03 4B 
+RX POSE x=530 mm y=-1082 mm angle=-92.0 deg status=0x03 seq=75
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 4C 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=76
+RX ID=0x102 DLC=4 Data=01 FE 07 06 
+AUDIO CMD field=1 snr=-2 dB amp=0.03 seq=6 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 4C 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=76
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 54 03 4C 
+RX POSE x=529 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=76
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 4D 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=77
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 4D 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=77
+RX ID=0x101 DLC=8 Data=02 0C FB C7 FC 68 03 4E 
+RX POSE x=524 mm y=-1081 mm angle=-92.0 deg status=0x03 seq=78
+RX ID=0x101 DLC=8 Data=02 11 FB C5 FC 68 03 4F 
+RX POSE x=529 mm y=-1083 mm angle=-92.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=02 11 FB C5 FC 68 03 4F 
+RX POSE x=529 mm y=-1083 mm angle=-92.0 deg status=0x03 seq=79
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 68 03 50 
+RX POSE x=532 mm y=-1079 mm angle=-92.0 deg status=0x03 seq=80
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 68 03 50 
+RX POSE x=532 mm y=-1079 mm angle=-92.0 deg status=0x03 seq=80
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 68 03 51 
+RX POSE x=531 mm y=-1078 mm angle=-92.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 68 03 51 
+RX POSE x=531 mm y=-1078 mm angle=-92.0 deg status=0x03 seq=81
+RX ID=0x101 DLC=8 Data=02 17 FB C8 FC 86 03 52 
+RX POSE x=535 mm y=-1080 mm angle=-89.0 deg status=0x03 seq=82
+RX ID=0x101 DLC=8 Data=02 17 FB C8 FC 86 03 52 
+RX POSE x=535 mm y=-1080 mm angle=-89.0 deg status=0x03 seq=82
+RX ID=0x101 DLC=8 Data=02 17 FB C8 FC 86 03 52 
+RX POSE x=535 mm y=-1080 mm angle=-89.0 deg status=0x03 seq=82
+[CAN_MONITOR] CAN=fresh frames=694 pose_frames=688 can_age=0ms seq=82 | x=535 y=-1080 ang=-89.0 st=0x03 | dist_to_P14=1518 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 17 FB C8 FC 86 03 52 
+RX POSE x=535 mm y=-1080 mm angle=-89.0 deg status=0x03 seq=82
+RX ID=0x101 DLC=8 Data=02 16 FB C4 FC 7C 03 54 
+RX POSE x=534 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=84
+RX ID=0x101 DLC=8 Data=02 16 FB C4 FC 7C 03 54 
+RX POSE x=534 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=84
+RX ID=0x101 DLC=8 Data=02 16 FB C4 FC 7C 03 54 
+RX POSE x=534 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=84
+RX ID=0x101 DLC=8 Data=02 16 FB C4 FC 7C 03 55 
+RX POSE x=534 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=02 16 FB C4 FC 7C 03 55 
+RX POSE x=534 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=02 16 FB C4 FC 7C 03 55 
+RX POSE x=534 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=02 16 FB C4 FC 7C 03 55 
+RX POSE x=534 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=02 16 FB C4 FC 7C 03 55 
+RX POSE x=534 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=85
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 03 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x03 seq=86
+RX ID=0x102 DLC=4 Data=01 05 13 07 
+AUDIO CMD field=1 snr=5 dB amp=0.07 seq=7 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+[CAN_MONITOR] CAN=stale frames=715 pose_frames=708 can_age=0ms seq=86 | x=536 y=-1084 ang=-90.0 st=0x01 | dist_to_P14=1522 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+[CAN_MONITOR] CAN=stale frames=734 pose_frames=727 can_age=30ms seq=86 | x=536 y=-1084 ang=-90.0 st=0x01 | dist_to_P14=1522 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+[CAN_MONITOR] CAN=stale frames=754 pose_frames=747 can_age=20ms seq=86 | x=536 y=-1084 ang=-90.0 st=0x01 | dist_to_P14=1522 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+[CAN_MONITOR] CAN=stale frames=774 pose_frames=767 can_age=20ms seq=86 | x=536 y=-1084 ang=-90.0 st=0x01 | dist_to_P14=1522 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x102 DLC=4 Data=01 03 1A 09 
+AUDIO CMD field=1 snr=3 dB amp=0.10 seq=9 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 18 FB C4 FC 7C 01 56 
+RX POSE x=536 mm y=-1084 mm angle=-90.0 deg status=0x01 seq=86
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 57 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=87
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 57 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=87
+[CAN_MONITOR] CAN=fresh frames=795 pose_frames=787 can_age=10ms seq=87 | x=532 y=-1079 ang=-94.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 57 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=87
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 58 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=88
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 58 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=88
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 5E 03 59 
+RX POSE x=531 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=89
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 72 03 5A 
+RX POSE x=533 mm y=-1080 mm angle=-91.0 deg status=0x03 seq=90
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 72 03 5A 
+RX POSE x=533 mm y=-1080 mm angle=-91.0 deg status=0x03 seq=90
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 4A 03 5B 
+RX POSE x=533 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=91
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 4A 03 5B 
+RX POSE x=533 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=91
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 5C 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=92
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 5D 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 5D 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 5D 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 5D 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=93
+RX ID=0x101 DLC=8 Data=02 17 FB CD FC 54 03 5E 
+RX POSE x=535 mm y=-1075 mm angle=-94.0 deg status=0x03 seq=94
+RX ID=0x101 DLC=8 Data=02 17 FB CD FC 54 03 5E 
+RX POSE x=535 mm y=-1075 mm angle=-94.0 deg status=0x03 seq=94
+RX ID=0x101 DLC=8 Data=02 16 FB CA FC 54 03 5F 
+RX POSE x=534 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=95
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 60 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=96
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 60 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=96
+RX ID=0x101 DLC=8 Data=02 14 FB CC FC 54 03 61 
+RX POSE x=532 mm y=-1076 mm angle=-94.0 deg status=0x03 seq=97
+RX ID=0x101 DLC=8 Data=02 14 FB CC FC 54 03 61 
+RX POSE x=532 mm y=-1076 mm angle=-94.0 deg status=0x03 seq=97
+[CAN_MONITOR] CAN=fresh frames=815 pose_frames=807 can_age=0ms seq=97 | x=532 y=-1076 ang=-94.0 st=0x03 | dist_to_P14=1513 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 54 03 62 
+RX POSE x=531 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=98
+RX ID=0x102 DLC=4 Data=01 0A 1C 0A 
+AUDIO CMD field=1 snr=10 dB amp=0.11 seq=10 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 54 03 62 
+RX POSE x=531 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=98
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 54 03 62 
+RX POSE x=531 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=98
+RX ID=0x101 DLC=8 Data=02 10 FB C7 FC 54 03 63 
+RX POSE x=528 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=99
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 64 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 64 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 64 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=100
+RX ID=0x101 DLC=8 Data=02 12 FB C8 FC 54 03 65 
+RX POSE x=530 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=101
+RX ID=0x101 DLC=8 Data=02 14 FB CE FC 54 03 66 
+RX POSE x=532 mm y=-1074 mm angle=-94.0 deg status=0x03 seq=102
+RX ID=0x101 DLC=8 Data=02 16 FB CD FC 54 03 67 
+RX POSE x=534 mm y=-1075 mm angle=-94.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=02 16 FB CD FC 54 03 67 
+RX POSE x=534 mm y=-1075 mm angle=-94.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=02 16 FB CD FC 54 03 67 
+RX POSE x=534 mm y=-1075 mm angle=-94.0 deg status=0x03 seq=103
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 68 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 68 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 68 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=104
+RX ID=0x101 DLC=8 Data=02 12 FB CE FC 54 03 69 
+RX POSE x=530 mm y=-1074 mm angle=-94.0 deg status=0x03 seq=105
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 6A 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=106
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 6B 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=107
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 6B 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=107
+[CAN_MONITOR] CAN=fresh frames=835 pose_frames=826 can_age=40ms seq=107 | x=532 y=-1079 ang=-94.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x102 DLC=4 Data=01 0C 23 0B 
+AUDIO CMD field=1 snr=12 dB amp=0.14 seq=11 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+[CAN_MONITOR] CAN=stale frames=856 pose_frames=846 can_age=30ms seq=108 | x=533 y=-1079 ang=-94.0 st=0x01 | dist_to_P14=1516 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+[CAN_MONITOR] CAN=stale frames=876 pose_frames=866 can_age=30ms seq=108 | x=533 y=-1079 ang=-94.0 st=0x01 | dist_to_P14=1516 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 01 6C 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=108
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 72 03 6D 
+RX POSE x=529 mm y=-1082 mm angle=-91.0 deg status=0x03 seq=109
+RX ID=0x102 DLC=4 Data=01 0B 24 0C 
+AUDIO CMD field=1 snr=11 dB amp=0.14 seq=12 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 11 FB C6 FC 72 03 6D 
+RX POSE x=529 mm y=-1082 mm angle=-91.0 deg status=0x03 seq=109
+RX ID=0x101 DLC=8 Data=02 19 FB CA FC 5E 03 6E 
+RX POSE x=537 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=110
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 68 03 6F 
+RX POSE x=533 mm y=-1079 mm angle=-92.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 68 03 6F 
+RX POSE x=533 mm y=-1079 mm angle=-92.0 deg status=0x03 seq=111
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 70 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=112
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 70 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=112
+RX ID=0x101 DLC=8 Data=02 14 FB CC FC 54 03 71 
+RX POSE x=532 mm y=-1076 mm angle=-94.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=02 14 FB CC FC 54 03 71 
+RX POSE x=532 mm y=-1076 mm angle=-94.0 deg status=0x03 seq=113
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 72 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=114
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 4A 03 73 
+RX POSE x=530 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=115
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 4A 03 73 
+RX POSE x=530 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=115
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 4A 03 73 
+RX POSE x=530 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=115
+[CAN_MONITOR] CAN=fresh frames=897 pose_frames=886 can_age=20ms seq=115 | x=530 y=-1079 ang=-95.0 st=0x03 | dist_to_P14=1514 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 4A 03 73 
+RX POSE x=530 mm y=-1079 mm angle=-95.0 deg status=0x03 seq=115
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 74 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 74 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=116
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 75 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=117
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 75 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=117
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 76 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 76 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 76 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 76 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=118
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+[CAN_MONITOR] CAN=stale frames=917 pose_frames=906 can_age=10ms seq=120 | x=532 y=-1079 ang=-94.0 st=0x01 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x102 DLC=4 Data=01 09 26 0D 
+AUDIO CMD field=1 snr=9 dB amp=0.15 seq=13 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+[CAN_MONITOR] CAN=stale frames=938 pose_frames=926 can_age=0ms seq=120 | x=532 y=-1079 ang=-94.0 st=0x01 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 01 78 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x01 seq=120
+RX ID=0x101 DLC=8 Data=02 10 FB CB FC 7C 03 79 
+RX POSE x=528 mm y=-1077 mm angle=-90.0 deg status=0x03 seq=121
+RX ID=0x101 DLC=8 Data=02 10 FB D1 FC 7C 03 7A 
+RX POSE x=528 mm y=-1071 mm angle=-90.0 deg status=0x03 seq=122
+RX ID=0x101 DLC=8 Data=02 10 FB D1 FC 7C 03 7A 
+RX POSE x=528 mm y=-1071 mm angle=-90.0 deg status=0x03 seq=122
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 5E 03 7B 
+RX POSE x=531 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=123
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 5E 03 7B 
+RX POSE x=531 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=123
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 5E 03 7C 
+RX POSE x=533 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=124
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 7D 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 7D 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=125
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 7E 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=126
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 5E 03 7F 
+RX POSE x=531 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 5E 03 7F 
+RX POSE x=531 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 5E 03 7F 
+RX POSE x=531 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=127
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 5E 03 7F 
+RX POSE x=531 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=127
+RX ID=0x102 DLC=4 Data=01 10 25 0E 
+AUDIO CMD field=1 snr=16 dB amp=0.15 seq=14 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 80 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=128
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 81 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=129
+RX ID=0x101 DLC=8 Data=02 12 FB C8 FC 54 03 82 
+RX POSE x=530 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=130
+RX ID=0x101 DLC=8 Data=02 12 FB C8 FC 54 03 82 
+RX POSE x=530 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=130
+RX ID=0x101 DLC=8 Data=02 17 FB CD FC 5E 03 83 
+RX POSE x=535 mm y=-1075 mm angle=-93.0 deg status=0x03 seq=131
+[CAN_MONITOR] CAN=fresh frames=958 pose_frames=945 can_age=0ms seq=131 | x=535 y=-1075 ang=-93.0 st=0x03 | dist_to_P14=1514 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 17 FB CD FC 5E 03 83 
+RX POSE x=535 mm y=-1075 mm angle=-93.0 deg status=0x03 seq=131
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 84 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=132
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 84 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=132
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 84 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=132
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 84 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=132
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 84 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=132
+RX ID=0x101 DLC=8 Data=02 12 FB CA FC 54 03 86 
+RX POSE x=530 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=134
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 5E 03 87 
+RX POSE x=533 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 5E 03 87 
+RX POSE x=533 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 5E 03 87 
+RX POSE x=533 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=135
+RX ID=0x101 DLC=8 Data=02 15 FB CB FC 5E 03 88 
+RX POSE x=533 mm y=-1077 mm angle=-93.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=02 15 FB CB FC 5E 03 88 
+RX POSE x=533 mm y=-1077 mm angle=-93.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=02 15 FB CB FC 5E 03 88 
+RX POSE x=533 mm y=-1077 mm angle=-93.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=02 15 FB CB FC 5E 03 88 
+RX POSE x=533 mm y=-1077 mm angle=-93.0 deg status=0x03 seq=136
+RX ID=0x101 DLC=8 Data=02 13 FB CB FC 5E 03 8A 
+RX POSE x=531 mm y=-1077 mm angle=-93.0 deg status=0x03 seq=138
+RX ID=0x101 DLC=8 Data=02 13 FB CB FC 5E 03 8A 
+RX POSE x=531 mm y=-1077 mm angle=-93.0 deg status=0x03 seq=138
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 8B 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=139
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 8B 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=139
+RX ID=0x101 DLC=8 Data=02 17 FB C9 FC 54 03 8C 
+RX POSE x=535 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=140
+[CAN_MONITOR] CAN=fresh frames=977 pose_frames=964 can_age=40ms seq=140 | x=535 y=-1079 ang=-94.0 st=0x03 | dist_to_P14=1517 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 13 FB CB FC 54 03 8D 
+RX POSE x=531 mm y=-1077 mm angle=-94.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=02 13 FB CB FC 54 03 8D 
+RX POSE x=531 mm y=-1077 mm angle=-94.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=02 13 FB CB FC 54 03 8D 
+RX POSE x=531 mm y=-1077 mm angle=-94.0 deg status=0x03 seq=141
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 5E 03 8E 
+RX POSE x=533 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=142
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 8F 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=143
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 90 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 90 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 90 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=144
+RX ID=0x102 DLC=4 Data=01 0E 25 0F 
+AUDIO CMD field=1 snr=14 dB amp=0.15 seq=15 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 90 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 90 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 90 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=144
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 54 03 93 
+RX POSE x=530 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=147
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 54 03 93 
+RX POSE x=530 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=147
+RX ID=0x101 DLC=8 Data=02 12 FB C9 FC 54 03 93 
+RX POSE x=530 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=147
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 4A 03 94 
+RX POSE x=532 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=148
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 4A 03 94 
+RX POSE x=532 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=148
+RX ID=0x101 DLC=8 Data=02 13 FB C8 FC 4A 03 95 
+RX POSE x=531 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=149
+RX ID=0x101 DLC=8 Data=02 13 FB C8 FC 4A 03 95 
+RX POSE x=531 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=149
+RX ID=0x101 DLC=8 Data=02 13 FB C8 FC 4A 03 95 
+RX POSE x=531 mm y=-1080 mm angle=-95.0 deg status=0x03 seq=149
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 97 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=151
+[CAN_MONITOR] CAN=fresh frames=998 pose_frames=984 can_age=30ms seq=151 | x=530 y=-1081 ang=-95.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 97 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=151
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 4A 03 97 
+RX POSE x=530 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=151
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 98 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 98 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 98 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 98 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 98 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 98 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 98 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 98 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 4A 03 98 
+RX POSE x=533 mm y=-1078 mm angle=-95.0 deg status=0x03 seq=152
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 9B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=155
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 9B 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=155
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 9C 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=156
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 9C 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=156
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 9C 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=156
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 9D 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=157
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 9D 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=157
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 54 03 9E 
+RX POSE x=530 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=158
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 54 03 9E 
+RX POSE x=530 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=158
+[CAN_MONITOR] CAN=fresh frames=1018 pose_frames=1004 can_age=20ms seq=158 | x=530 y=-1082 ang=-94.0 st=0x03 | dist_to_P14=1516 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB C9 FC 54 03 9F 
+RX POSE x=532 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=159
+RX ID=0x102 DLC=4 Data=01 0A 25 10 
+AUDIO CMD field=1 snr=10 dB amp=0.15 seq=16 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 A0 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=160
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 5E 03 A1 
+RX POSE x=533 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=161
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 72 03 A2 
+RX POSE x=533 mm y=-1080 mm angle=-91.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 72 03 A2 
+RX POSE x=533 mm y=-1080 mm angle=-91.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 72 03 A2 
+RX POSE x=533 mm y=-1080 mm angle=-91.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=02 15 FB C8 FC 72 03 A2 
+RX POSE x=533 mm y=-1080 mm angle=-91.0 deg status=0x03 seq=162
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 A3 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=163
+RX ID=0x101 DLC=8 Data=02 14 FB C8 FC 54 03 A3 
+RX POSE x=532 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=163
+RX ID=0x101 DLC=8 Data=02 12 FB C6 FC 4A 03 A4 
+RX POSE x=530 mm y=-1082 mm angle=-95.0 deg status=0x03 seq=164
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 A5 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 5E 03 A5 
+RX POSE x=533 mm y=-1079 mm angle=-93.0 deg status=0x03 seq=165
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 A6 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=166
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 5E 03 A6 
+RX POSE x=531 mm y=-1081 mm angle=-93.0 deg status=0x03 seq=166
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 5E 03 A7 
+RX POSE x=531 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=167
+RX ID=0x101 DLC=8 Data=02 13 FB CA FC 5E 03 A7 
+RX POSE x=531 mm y=-1078 mm angle=-93.0 deg status=0x03 seq=167
+RX ID=0x101 DLC=8 Data=02 16 FB D0 FC 54 03 A8 
+RX POSE x=534 mm y=-1072 mm angle=-94.0 deg status=0x03 seq=168
+RX ID=0x101 DLC=8 Data=02 16 FB D0 FC 54 03 A8 
+RX POSE x=534 mm y=-1072 mm angle=-94.0 deg status=0x03 seq=168
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 A9 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=169
+[CAN_MONITOR] CAN=fresh frames=1038 pose_frames=1023 can_age=10ms seq=169 | x=533 y=-1078 ang=-94.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 A9 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 A9 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 A9 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=169
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 AB 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=171
+RX ID=0x101 DLC=8 Data=02 15 FB CA FC 54 03 AB 
+RX POSE x=533 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=171
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 4A 03 AC 
+RX POSE x=531 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=172
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 4A 03 AC 
+RX POSE x=531 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=172
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 4A 03 AD 
+RX POSE x=531 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=02 13 FB C7 FC 4A 03 AD 
+RX POSE x=531 mm y=-1081 mm angle=-95.0 deg status=0x03 seq=173
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 AE 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=174
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 AF 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 AF 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=02 13 FB C6 FC 54 03 AF 
+RX POSE x=531 mm y=-1082 mm angle=-94.0 deg status=0x03 seq=175
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B0 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=176
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B0 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=176
+RX ID=0x102 DLC=4 Data=01 24 25 11 
+AUDIO CMD field=1 snr=36 dB amp=0.15 seq=17 -> go to WHITE (stored; acts in SOUND state)
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 B1 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=177
+RX ID=0x101 DLC=8 Data=02 12 FB C7 FC 54 03 B1 
+RX POSE x=530 mm y=-1081 mm angle=-94.0 deg status=0x03 seq=177
+RX ID=0x101 DLC=8 Data=02 12 FB C8 FC 54 03 B2 
+RX POSE x=530 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=178
+RX ID=0x101 DLC=8 Data=02 12 FB C8 FC 54 03 B2 
+RX POSE x=530 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=178
+RX ID=0x101 DLC=8 Data=02 12 FB C8 FC 54 03 B3 
+RX POSE x=530 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=179
+[CAN_MONITOR] CAN=fresh frames=1059 pose_frames=1043 can_age=0ms seq=179 | x=530 y=-1080 ang=-94.0 st=0x03 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 12 FB C8 FC 54 03 B3 
+RX POSE x=530 mm y=-1080 mm angle=-94.0 deg status=0x03 seq=179
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 03 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x03 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+[CAN_MONITOR] CAN=stale frames=1078 pose_frames=1062 can_age=40ms seq=180 | x=532 y=-1078 ang=-94.0 st=0x01 | dist_to_P14=1515 | idx=0/442 | lap audio=WHITE gray=0 odom=(0,0) | last_stop=none yet
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 14 FB CA FC 54 01 B4 
+RX POSE x=532 mm y=-1078 mm angle=-94.0 deg status=0x01 seq=180
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 B5 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=181
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 B5 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=181
+RX ID=0x101 DLC=8 Data=02 15 FB C9 FC 54 03 B5 
+RX POSE x=533 mm y=-1079 mm angle=-94.0 deg status=0x03 seq=181

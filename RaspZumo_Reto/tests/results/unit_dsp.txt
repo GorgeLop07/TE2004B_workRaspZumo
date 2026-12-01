@@ -1,0 +1,12 @@
+UT-05 Goertzel amplitude (FIR chain, 0.20 amplitude 1000 Hz tone, 0.2 DC offset)
+  [PASS] calibrated: thresholds 0.0100 @1000 Hz, 0.0100 @1300 Hz
+  [PASS] amplitude: measured 0.2008 for true 0.20 (error 0.4 %, limit 10 %)
+UT-06 tone detector decision
+  [PASS] 1000 Hz tone: detected field 1 (expected 1), events=1
+  [PASS] 1300 Hz tone: detected field 2 (expected 2), events=1
+  [PASS] 1000 Hz in noise (sigma 0.05): detected field 1 (expected 1), events=1
+  [PASS] 1300 Hz in noise (sigma 0.05): detected field 2 (expected 2), events=1
+  [PASS] noise only: detected field 0 (expected 0), events=0
+  [PASS] both tones together: detected field 0 (expected 0), events=0
+
+ALL TESTS PASSED (0 failing checks)
