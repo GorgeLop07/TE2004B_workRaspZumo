@@ -12,6 +12,7 @@
 #include "runlog.h"
 #include "drive.h"
 #include "odometry.h"
+#include "pose_est.h"
 #include "gradient.h"
 #include "soundnav.h"
 #include "spinscan.h"
@@ -37,6 +38,11 @@ typedef struct {
     absolute_time_t last_can_rx, last_sequence_progress;
     uint32_t rx_frames, rx_pose_frames;
 
+    /* pose used by the lap: encoders every loop + camera corrections (pose_est.h) */
+    pose_est_t est;
+    uint32_t last_cam_ms;               /* arrival of the last camera sample used */
+    int last_age_ms;                    /* its age (from the Pico, or the default) */
+
     /* tone command received over CAN 0x102: -1 = go to white, +1 = go to black, 0 = none yet */
     int audio_dir;
     bool have_audio_seq;
@@ -56,10 +62,13 @@ typedef struct {
     int wp_path_idx[ROUTE_ORDER_COUNT];
     int path_idx, next_wp;
     bool pivoting;
-    int lap_cruise;
+    int lap_cruise, lap_slow_r;         /* adjustable before a lap: + / - and [ / ] */
     float lap_k;
+    float turn_gain;                    /* ROUTE_TURN_GAIN, adjustable with < / > */
     runlog_t runlog;
     absolute_time_t last_report;
+    uint32_t last_log_ms, lap_start_ms;
+    int32_t log_enc_l, log_enc_r;       /* encoder ticks since the previous log row */
 
     /* sound mode */
     sound_phase_t sound_phase;
@@ -101,6 +110,7 @@ static inline float dist_to(const lp_data_t *p, float x, float y)
 const char *state_name(route_state_t s);
 
 /* lap.c */
+extern const pose_est_params_t lap_est_params;
 bool lap_init(robot_t *r);                 /* builds the path; false if it does not fit */
 void lap_request_start(robot_t *r);        /* checks the start conditions and starts the lap */
 void lap_step(robot_t *r);                 /* RUNNING / PAUSED_DATA_LOSS */

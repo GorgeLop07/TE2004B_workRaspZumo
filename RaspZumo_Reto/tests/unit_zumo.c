@@ -2,7 +2,8 @@
  * UT-01 odometry: encoder ticks -> distance and heading
  * UT-02 path: straight runs, U-turn radius, corner radius, end points
  * UT-03 drive: closed-loop trim equalises two wheels with different gains
- * UT-04 gradient: plane fit recovers a known reflectance gradient */
+ * UT-04 gradient: plane fit recovers a known reflectance gradient
+ * UT-07 pose estimate: encoders between camera samples, latency compensation */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,6 +12,7 @@
 #include "path.h"
 #include "gradient.h"
 #include "drive.h"
+#include "pose_est.h"
 #include "route_config.h"
 
 int stub_left, stub_right;
@@ -129,9 +131,48 @@ static void ut04(void)
     CHECK("too few samples", !grad_fit(&w, 1.0f, &fx, &fy, &spread), "3 samples -> rejected");
 }
 
+/* Robot driving +X at 400 mm/s; the camera reports the pose 250 ms late with a 30 mm lateral offset.
+ * The estimate must follow the encoders between samples and converge to the true pose (not to the
+ * late camera position) when the camera sample is applied at the time it was taken. */
+static void ut07(void)
+{
+    puts("UT-07 pose estimate (encoders every 10 ms + late camera samples)");
+    const pose_est_params_t p = { .mm_per_tick = 0.125f, .track_drive_mm = 100.0f, .track_pivot_mm = 146.0f,
+                                  .gain_xy = 0.5f, .gain_th = 0.3f, .jump_mm = 150.0f };
+    static pose_est_t e;
+    pose_est_reset(&e, 0, 0.0f, 30.0f, 0.0f);     /* starts 30 mm off in y */
+    const int ticks = 32;                         /* 32 x 0.125 = 4 mm per 10 ms = 400 mm/s */
+    float x, y, th, err_late = 0, err_naive = 0;
+    for (int k = 1; k <= 300; ++k) {
+        uint32_t t = k * 10;
+        pose_est_odometry(&e, &p, t, ticks, ticks);
+        if (k % 20 == 0 && t >= 250) {            /* a camera sample every 200 ms, taken 250 ms ago */
+            uint32_t tm = t - 250;
+            pose_est_camera(&e, &p, tm, tm * 0.4f, 0.0f, 0.0f);
+        }
+    }
+    pose_est_get(&e, &x, &y, &th);
+    err_late = hypotf(x - 3000 * 0.4f, y);
+    err_naive = 250 * 0.4f;                       /* using the camera pose as current: 100 mm behind */
+    CHECK("latency compensated", err_late < 3.0f, "error %.1f mm after 3 s (camera taken as current would be %.0f mm off)", err_late, err_naive);
+    CHECK("offset removed", fabsf(y) < 1.0f, "y=%.2f mm (started 30 mm off)", y);
+
+    /* a quarter turn left on the encoders alone (left wheel stopped, right wheel moving) */
+    pose_est_reset(&e, 0, 0, 0, 0);
+    float right_ticks = (float)M_PI / 2 * p.track_drive_mm / p.mm_per_tick;
+    for (int k = 1; k <= 50; ++k) pose_est_odometry(&e, &p, k * 10, 0, (int)lroundf(right_ticks / 50));
+    pose_est_get(&e, &x, &y, &th);
+    CHECK("arc on encoders", fabsf(th * 180 / (float)M_PI - 90.0f) < 2.0f, "heading %.1f deg after a left arc (expected 90)", th * 180 / (float)M_PI);
+
+    /* a big disagreement (robot lifted and moved) restarts the estimate at the camera pose */
+    pose_est_camera(&e, &p, 500, 1000.0f, 1000.0f, 0.0f);
+    pose_est_get(&e, &x, &y, &th);
+    CHECK("jump", hypotf(x - 1000, y - 1000) < 1.0f, "estimate (%.0f, %.0f) after a 1.4 m jump (expected 1000, 1000)", x, y);
+}
+
 int main(void)
 {
-    ut01(); ut02(); ut03(); ut04();
+    ut01(); ut02(); ut03(); ut04(); ut07();
     printf("\n%s (%d failing checks)\n", fails ? "SOME TESTS FAILED" : "ALL TESTS PASSED", fails);
     return fails != 0;
 }

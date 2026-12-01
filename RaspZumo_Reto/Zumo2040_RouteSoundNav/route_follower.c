@@ -23,6 +23,9 @@ static void poll_encoders(robot_t *r)
         int32_t dl = l - r->enc_last_l, dr = rr - r->enc_last_r;
         drive_add_ticks(&r->drive, dl, dr);
         odom_update(&r->odom, dl, dr, ODOM_MM_PER_TICK, r->track_drive_mm, r->track_pivot_mm);
+        pose_est_odometry(&r->est, &lap_est_params, to_ms_since_boot(r->now), dl, dr);
+        r->log_enc_l += dl;
+        r->log_enc_r += dr;
     }
     r->encoder_baseline = true;
     r->enc_last_l = l;
@@ -54,6 +57,14 @@ static void poll_can(robot_t *r)
                 r->have_sequence = true;
                 r->last_sequence_progress = r->last_can_rx;
                 r->new_pose_sample = true;
+                if ((r->pose.status & (LP_STATUS_VALID | LP_STATUS_FRESH)) == (LP_STATUS_VALID | LP_STATUS_FRESH)) {
+                    /* correct the estimate at the instant the camera saw the robot */
+                    int age = lp_age_ms(r->pose.status);
+                    r->last_age_ms = (age >= 0 ? age : ROUTE_CAMERA_LATENCY_MS) + ROUTE_CAN_RX_DELAY_MS;
+                    r->last_cam_ms = to_ms_since_boot(r->last_can_rx);
+                    pose_est_camera(&r->est, &lap_est_params, r->last_cam_ms - (uint32_t)r->last_age_ms,
+                                    r->pose.x_mm, r->pose.y_mm, r->pose.angle_ddeg * DDEG_TO_RAD);
+                }
             }
             if (verbose)
                 printf("RX POSE x=%d mm y=%d mm angle=%.1f deg status=0x%02X seq=%u\n", r->pose.x_mm, r->pose.y_mm,
@@ -115,7 +126,11 @@ int main(void)
     printf("Path: %d points, %.0f mm long.\n", r->path.count, r->path.length);
     sound_init(r);
     sampler_start();                       /* core 1: gray sensors */
-    button button_b = BUTTON_INIT(button_b_is_pressed);   /* no button C: GPIO0 is the MCP2515 MISO line */
+    /* Start button = A. Button B is the flash chip-select (BOOTSEL): reading it disconnects the flash
+     * for ~2 us, and core 1 (sampler.c) runs from flash, so reading B every loop crashed core 1 at
+     * random, sometimes while it held the sampler lock, which then froze core 0 too. No button C:
+     * GPIO0 is the MCP2515 MISO line. */
+    button button_a = BUTTON_INIT(button_a_is_pressed);
     printf("Console ready: press H for help.\n");
 
     while (true) {
@@ -123,7 +138,7 @@ int main(void)
         r->now = get_absolute_time();
         poll_encoders(r);
         poll_can(r);
-        bool button = button_check(&button_b) == 1;
+        bool button = button_check(&button_a) == 1;
         console_poll(r, &button);
 
         if (r->start_request && (r->state == CAN_MONITOR || r->state == DONE || r->state == SOUND))

@@ -5,7 +5,8 @@ import numpy as np
 
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 cfg = open(os.path.join(root, "route_config.h")).read()
-def C(name): return float(re.search(r"#define %s\s+([-0-9.]+)" % name, cfg).group(1))
+def C(name):  # route_config.h value; NAME=value in the environment overrides it (parameter sweeps)
+    return float(os.environ.get(name, re.search(r"#define %s\s+([-0-9.]+)" % name, cfg).group(1)))
 wps = [(m[0], int(m[1]), int(m[2])) for m in re.findall(r'\{\s*"(P\d+)",\s*(-?\d+),\s*(-?\d+)\s*\}', cfg)]
 order = [int(x) for x in re.search(r"route_order\[ROUTE_ORDER_COUNT\] = \{([^}]*)\}", cfg).group(1).split(",")]
 

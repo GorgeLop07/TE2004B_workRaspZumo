@@ -3,15 +3,21 @@
 #include <stdlib.h>
 #include "motors.h"
 
+const pose_est_params_t lap_est_params = {
+    .mm_per_tick = ROUTE_EST_MM_PER_TICK, .track_drive_mm = ROUTE_EST_TRACK_MM,
+    .track_pivot_mm = ODOM_PIVOT_TRACK_MM, .gain_xy = ROUTE_EST_GAIN_XY, .gain_th = ROUTE_EST_GAIN_TH,
+    .jump_mm = ROUTE_EST_JUMP_MM,
+};
+
 /* Path speed profile for a chosen lap cruise speed. Min speed, braking/acceleration per mm and the
  * straight-line pure-pursuit lookahead all scale with cruise/ROUTE_SPEED_REF. */
-static path_params_t lap_params(int cruise)
+static path_params_t lap_params(int cruise, int slow_r)
 {
     float k = (float)cruise / ROUTE_SPEED_REF;
     path_params_t p = {
         .spacing_mm = ROUTE_PATH_SPACING_MM, .corner_radius_mm = ROUTE_CORNER_RADIUS_MM,
         .cruise_speed = (float)cruise, .min_speed = ROUTE_MIN_SPEED * k,
-        .slow_radius_mm = ROUTE_SLOW_RADIUS_MM, .decel_per_mm = ROUTE_DECEL_PER_MM * k,
+        .slow_radius_mm = (float)slow_r, .decel_per_mm = ROUTE_DECEL_PER_MM * k,
         .accel_per_mm = ROUTE_ACCEL_PER_MM * k, .end_speed = ROUTE_END_SPEED,
     };
     return p;
@@ -19,7 +25,7 @@ static path_params_t lap_params(int cruise)
 
 static bool build_lap(robot_t *r)
 {
-    path_params_t pp = lap_params(r->lap_cruise);
+    path_params_t pp = lap_params(r->lap_cruise, r->lap_slow_r);
     if (!path_build(&r->path, (const float (*)[2])r->route_xy, ROUTE_ORDER_COUNT, true,
                     route_segment_type, &pp))
         return false;
@@ -39,6 +45,8 @@ bool lap_init(robot_t *r)
         r->route_xy[i][1] = route_waypoints[route_order[i]].y_mm;
     }
     r->lap_cruise = ROUTE_CRUISE_SPEED;
+    r->lap_slow_r = ROUTE_SLOW_RADIUS_MM;
+    r->turn_gain = ROUTE_TURN_GAIN;
     r->lap_k = 1.0f;
     r->ap = &r->path;
     r->phase = PHASE_LAP;
@@ -63,39 +71,47 @@ void lap_request_start(robot_t *r)
     r->next_wp = 1;
     r->pivoting = false;
     runlog_reset(&r->runlog);
+    r->log_enc_l = r->log_enc_r = 0;
+    r->last_log_ms = 0;
+    r->lap_start_ms = to_ms_since_boot(r->now);
     drive_reset(&r->drive, r->now);
+    if (!r->est.valid)   /* normally already running (and averaging the camera) while parked */
+        pose_est_reset(&r->est, to_ms_since_boot(r->now), r->pose.x_mm, r->pose.y_mm, r->pose.angle_ddeg * DDEG_TO_RAD);
     r->state = RUNNING;
-    printf("Route start accepted at P14 (lap cruise %d PWM). Heading=%.1f deg. Waiting for the next camera sample...\n",
-           r->lap_cruise, r->pose.angle_ddeg / 10.0f);
+    printf("Route start accepted at P14 (lap cruise %d PWM, curves slow below R=%d mm, turn gain %.2f, path %.0f mm). Heading=%.1f deg.\n",
+           r->lap_cruise, r->lap_slow_r, (double)r->turn_gain, r->path.length, r->pose.angle_ddeg / 10.0f);
 }
 
-/* One control step, run for every new camera sample: progress along the path, stop
+/* One control step, run every loop (10 ms) on the estimated pose: progress along the path, stop
  * conditions and pure pursuit -> wheel commands. */
-static void follow_sample(robot_t *r)
+static void follow_step(robot_t *r)
 {
     const path_t *ap = r->ap;
     const lp_data_t *pose = &r->pose;
-    int32_t win_l, win_r;
-    drive_feedback(&r->drive, get_absolute_time(), &win_l, &win_r);
+    uint32_t now_ms = to_ms_since_boot(r->now);
+    if (absolute_time_diff_us(r->drive.last_fb, r->now) >= ROUTE_WHEEL_PERIOD_MS * 1000)
+        drive_feedback(&r->drive, r->now, 0, 0);
+    float px, py, pth;
+    pose_est_get(&r->est, &px, &py, &pth);
 
-    r->path_idx = path_closest(ap, pose->x_mm, pose->y_mm, r->path_idx, ROUTE_SEARCH_WINDOW_PTS);
+    r->path_idx = path_closest(ap, px, py, r->path_idx, ROUTE_SEARCH_WINDOW_PTS);
     int idx = r->path_idx;
     int next_i = idx < ap->count - 1 ? idx + 1 : idx;
     int prev_i = idx < ap->count - 1 ? idx : idx - 1;
     float tx = ap->pts[next_i].x - ap->pts[prev_i].x, ty = ap->pts[next_i].y - ap->pts[prev_i].y;
     float tlen = hypotf(tx, ty);
     float signed_xte = tlen > 1e-3f ?   /* + = robot to the left of the path direction */
-        (tx * (pose->y_mm - ap->pts[idx].y) - ty * (pose->x_mm - ap->pts[idx].x)) / tlen : 0.0f;
-    float cross_track = hypotf(pose->x_mm - ap->pts[idx].x, pose->y_mm - ap->pts[idx].y);
+        (tx * (py - ap->pts[idx].y) - ty * (px - ap->pts[idx].x)) / tlen : 0.0f;
+    float cross_track = hypotf(px - ap->pts[idx].x, py - ap->pts[idx].y);
 
     while (r->phase == PHASE_LAP && r->next_wp < ROUTE_ORDER_COUNT && idx >= r->wp_path_idx[r->next_wp]) {
-        printf("Passed %s (seq=%u, off path %.0f mm).\n", route_waypoints[route_order[r->next_wp]].name,
-               pose->seq, cross_track);
+        printf("Passed %s at %.2f s (off path %.0f mm).\n", route_waypoints[route_order[r->next_wp]].name,
+               (now_ms - r->lap_start_ms) / 1000.0f, cross_track);
         ++r->next_wp;
     }
 
     bool at_end = idx >= ap->count - 1 && cross_track < ROUTE_LOST_DISTANCE_MM;
-    float to_center = dist_to(pose, GRAY_CENTER_X_MM, GRAY_CENTER_Y_MM);
+    float to_center = hypotf(px - GRAY_CENTER_X_MM, py - GRAY_CENTER_Y_MM);
     if (r->phase == PHASE_CENTER && (to_center < CENTER_CAPTURE_MM || at_end)) {
         drive_stop(&r->drive);
         r->begin_sound = true;
@@ -106,7 +122,7 @@ static void follow_sample(robot_t *r)
     if (at_end) {
         drive_stop(&r->drive);
         r->last_stop_reason = "lap complete";
-        printf("One lap complete at P14. Heading to the gray field centre.\n");
+        printf("One lap complete at P14 in %.2f s. Heading to the gray field centre.\n", (now_ms - r->lap_start_ms) / 1000.0f);
         r->transfer_request = true;
         return;
     }
@@ -130,8 +146,8 @@ static void follow_sample(robot_t *r)
      * the turn radius); only the straight-line lookahead grows with the lap speed. */
     float lookahead = ROUTE_LOOKAHEAD_MIN_MM + ratio * kk * (ROUTE_LOOKAHEAD_MAX_MM - ROUTE_LOOKAHEAD_MIN_MM);
     int look = path_lookahead_index(ap, idx, lookahead);
-    float dx = ap->pts[look].x - pose->x_mm, dy = ap->pts[look].y - pose->y_mm;
-    int32_t alpha = wrap_ddeg((int32_t)lroundf(atan2f(dy, dx) * (1800.0f / PI_F)) - pose->angle_ddeg);
+    float dx = ap->pts[look].x - px, dy = ap->pts[look].y - py;
+    int32_t alpha = (int32_t)lroundf(wrap_rad(atan2f(dy, dx) - pth) * (1800.0f / PI_F));
 
     if (abs(alpha) > ROUTE_PIVOT_ENTER_DDEG) r->pivoting = true;
     else if (abs(alpha) <= ROUTE_PIVOT_EXIT_DDEG) r->pivoting = false;
@@ -147,7 +163,7 @@ static void follow_sample(robot_t *r)
         curvature = 2.0f * sinf(alpha * DDEG_TO_RAD) / (dist > min_look ? dist : min_look);
         if (curvature > ROUTE_MAX_CURVATURE) curvature = ROUTE_MAX_CURVATURE;
         if (curvature < -ROUTE_MAX_CURVATURE) curvature = -ROUTE_MAX_CURVATURE;
-        float half = ROUTE_TRACK_WIDTH_MM * 0.5f;
+        float half = ROUTE_TRACK_WIDTH_MM * 0.5f * r->turn_gain;   /* gain: the tracks slip and turn less than commanded */
         float wl = v * (1.0f - curvature * half), wr = v * (1.0f + curvature * half); /* + = left turn */
         /* If the outer wheel would exceed the limit, scale BOTH wheels so the curvature is kept. */
         float peak = fmaxf(fabsf(wl), fabsf(wr)), limit = ROUTE_MAX_SPEED - ROUTE_ENCODER_MAX_TRIM;
@@ -155,25 +171,33 @@ static void follow_sample(robot_t *r)
         drive_command(&r->drive, (int32_t)lroundf(wl), (int32_t)lroundf(wr));
     }
 
-    if (r->phase == PHASE_LAP) {
+    /* Log a row every ROUTE_LOG_PERIOD_MS and on every camera sample (cam = 1: x, y, angle are new). */
+    bool cam_row = r->new_pose_sample && r->last_cam_ms == to_ms_since_boot(r->last_can_rx);
+    if (r->phase == PHASE_LAP && (cam_row || now_ms - r->last_log_ms >= ROUTE_LOG_PERIOD_MS)) {
+        r->last_log_ms = now_ms;
         runlog_sample_t s = {
-            .t_ms = to_ms_since_boot(r->now), .x_mm = pose->x_mm, .y_mm = pose->y_mm,
+            .t_ms = now_ms, .x_mm = pose->x_mm, .y_mm = pose->y_mm,
             .angle_ddeg = pose->angle_ddeg, .seq = pose->seq, .pivoting = r->pivoting,
             .path_idx = (uint16_t)idx, .xte_mm = signed_xte, .alpha_ddeg = (int16_t)alpha,
             .curvature = curvature, .speed = (int16_t)lroundf(v),
             .cmd_left = (int16_t)r->drive.cmd_l, .cmd_right = (int16_t)r->drive.cmd_r,
-            .enc_left = (int16_t)win_l, .enc_right = (int16_t)win_r,
+            .enc_left = (int16_t)r->log_enc_l, .enc_right = (int16_t)r->log_enc_r,
             .trim_left = (int16_t)r->drive.trim_l, .trim_right = (int16_t)r->drive.trim_r,
+            .est_x_mm = (int16_t)lroundf(px), .est_y_mm = (int16_t)lroundf(py),
+            .est_angle_ddeg = (int16_t)lroundf(pth * (1800.0f / PI_F)), .cam = cam_row,
+            .age_ms = (uint16_t)(cam_row ? r->last_age_ms : 0),
+            .cam_err_mm = (int16_t)lroundf(cam_row ? r->est.last_err_mm : 0.0f),
         };
         runlog_add(&r->runlog, &s);
+        r->log_enc_l = r->log_enc_r = 0;
     }
     if (absolute_time_diff_us(r->last_report, r->now) >= 200000) {
         r->last_report = r->now;
-        printf("%s %s next=%s seq=%u x=%d y=%d s=%.0f/%.0f xte=%.0f alpha=%.1f k=%.4f v=%.0f enc=%ld,%ld trim=%ld,%ld cmd=%ld,%ld\n",
+        printf("%s %s next=%s seq=%u age=%dms est=(%.0f,%.0f) cam=(%d,%d) s=%.0f/%.0f xte=%.0f alpha=%.1f k=%.4f v=%.0f trim=%ld,%ld cmd=%ld,%ld\n",
                state_name(r->state), r->pivoting ? "PIVOT" : "ARC",
                r->next_wp < ROUTE_ORDER_COUNT ? route_waypoints[route_order[r->next_wp]].name : "-",
-               pose->seq, pose->x_mm, pose->y_mm, ap->pts[idx].s, ap->length, cross_track, alpha / 10.0f,
-               curvature, v, (long)win_l, (long)win_r, (long)r->drive.trim_l, (long)r->drive.trim_r,
+               pose->seq, r->last_age_ms, px, py, pose->x_mm, pose->y_mm, ap->pts[idx].s, ap->length, cross_track,
+               alpha / 10.0f, curvature, v, (long)r->drive.trim_l, (long)r->drive.trim_r,
                (long)r->drive.cmd_l, (long)r->drive.cmd_r);
     }
 }
@@ -181,9 +205,14 @@ static void follow_sample(robot_t *r)
 void lap_step(robot_t *r)
 {
     if (r->state != RUNNING && r->state != PAUSED_DATA_LOSS) return;
-    if (!r->pose_fresh) {                  /* R8: stop when the position is lost */
+    /* R8: stop when the position is lost. The encoders carry the pose between camera samples, so only a
+     * camera silence longer than ROUTE_DEAD_RECKON_MS (or no estimate at all) stops the robot. */
+    /* signed: last_cam_ms is stamped after r->now in the same loop, so it can be 1 ms ahead */
+    int32_t since_cam = (int32_t)(to_ms_since_boot(r->now) - r->last_cam_ms);
+    bool pose_ok = r->est.valid && r->encoders_ready && since_cam < ROUTE_DEAD_RECKON_MS;
+    if (!pose_ok) {
         if (r->state != PAUSED_DATA_LOSS) {
-            printf("Pose/sequence stale; stopping motors.\n");
+            printf("No camera sample for %ld ms; stopping motors.\n", (long)since_cam);
             r->paused_from = r->state;
         }
         r->state = PAUSED_DATA_LOSS;
@@ -192,9 +221,9 @@ void lap_step(robot_t *r)
     }
     if (r->state == PAUSED_DATA_LOSS) {
         r->state = r->paused_from;
-        printf("Fresh pose sequence restored; resuming %s.\n", state_name(r->state));
+        printf("Camera samples restored; resuming %s.\n", state_name(r->state));
     }
-    if (r->new_pose_sample) follow_sample(r);
+    follow_step(r);
 }
 
 void transfer_step(robot_t *r)

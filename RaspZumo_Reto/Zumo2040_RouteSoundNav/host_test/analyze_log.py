@@ -24,10 +24,17 @@ if cur: blocks.append(cur)  # dump cut off before #LOG_END
 lines = blocks[-1] if blocks else [l.strip() for l in raw if l.startswith("L,")]
 if len(blocks) > 1: print(f"note: {len(blocks)} dumps in the file, using the last one")
 HEADER = "t_ms,x_mm,y_mm,angle_ddeg,seq,pivot,path_idx,xte_mm,alpha_ddeg,curvature,speed,cmd_l,cmd_r,enc_l,enc_r,trim_l,trim_r"
+hdr = [l[2:].strip() for l in raw if l.startswith("L,t_ms")]
+HEADER = hdr[-1] if hdr else HEADER   # newer firmware adds est_x,est_y,est_ang,cam,age_ms,cam_err
 rows = [l[2:] for l in lines if not l.startswith("L,t_ms")]
 df = pd.read_csv(io.StringIO(HEADER + "\n" + "\n".join(rows)), on_bad_lines="skip")
 df = df.apply(pd.to_numeric, errors="coerce").dropna().reset_index(drop=True)
 df = df[df.t_ms.diff().fillna(1) > 0].reset_index(drop=True)
+NEW = "cam" in df.columns   # rows every 50 ms + one per camera sample; control ran every 10 ms on the estimate
+if NEW:
+    # cross-track of the CAMERA pose (the ground truth) against the path, on camera rows only
+    cam = df[df.cam == 1].reset_index(drop=True)
+    cam_xte = np.array([np.min(np.hypot(P[:, 0] - a, P[:, 1] - b)) for a, b in zip(cam.x_mm, cam.y_mm)])
 t = (df.t_ms - df.t_ms.iloc[0]) / 1000.0
 dt = df.t_ms.diff().iloc[1:] / 1000.0
 xte_signed = df.xte_mm.copy(); df["xte_mm"] = df.xte_mm.abs()  # older logs were unsigned
@@ -35,11 +42,19 @@ s_path = P[df.path_idx.clip(0, len(P) - 1), 2]
 
 print(meta[0] if meta else "(no META)")
 print(f"samples {len(df)}, duration {t.iloc[-1]:.1f} s")
-print(f"pose period: median {dt.median()*1000:.0f} ms, p95 {dt.quantile(.95)*1000:.0f} ms, max {dt.max()*1000:.0f} ms")
-gaps = int(((df.seq.diff() % 256) > 1).sum()); print(f"camera sequence gaps (lost samples): {gaps}")
-print(f"cross-track: mean {df.xte_mm.mean():.1f} mm, rms {np.sqrt((df.xte_mm**2).mean()):.1f} mm, max {df.xte_mm.max():.1f} mm at s={s_path[df.xte_mm.idxmax()]:.0f} mm")
+if NEW:
+    cdt = cam.t_ms.diff().iloc[1:]
+    print(f"camera samples: {len(cam)}, period median {cdt.median():.0f} ms, p95 {cdt.quantile(.95):.0f} ms, max {cdt.max():.0f} ms")
+    print(f"pose age (camera + Wi-Fi + CAN): median {cam.age_ms.median():.0f} ms, p5 {cam.age_ms.quantile(.05):.0f}, p95 {cam.age_ms.quantile(.95):.0f} ms")
+    print(f"estimate vs camera at the camera instant: median {cam.cam_err.median():.0f} mm, p95 {cam.cam_err.quantile(.95):.0f} mm, max {cam.cam_err.max():.0f} mm")
+    print(f"cross-track of the camera pose: mean {cam_xte.mean():.1f} mm, rms {np.sqrt((cam_xte**2).mean()):.1f} mm, p95 {np.percentile(cam_xte, 95):.1f} mm, max {cam_xte.max():.1f} mm")
+    print(f"cross-track of the estimate (what the controller saw): mean {df.xte_mm.mean():.1f} mm, max {df.xte_mm.max():.1f} mm")
+else:
+    print(f"pose period: median {dt.median()*1000:.0f} ms, p95 {dt.quantile(.95)*1000:.0f} ms, max {dt.max()*1000:.0f} ms")
+    gaps = int(((df.seq.diff() % 256) > 1).sum()); print(f"camera sequence gaps (lost samples): {gaps}")
+    print(f"cross-track: mean {df.xte_mm.mean():.1f} mm, rms {np.sqrt((df.xte_mm**2).mean()):.1f} mm, max {df.xte_mm.max():.1f} mm at s={s_path[df.xte_mm.idxmax()]:.0f} mm")
 print(f"cross-track bias (signed mean, + = left of path): {xte_signed.mean():.1f} mm")
-print(f"pivoting samples: {int(df['pivot'].sum())}")
+print(f"pivoting samples: {int(df['pivot'].sum())} (time pivoting ~{(dt.values * df['pivot'].values[1:]).sum():.1f} s)")
 
 # wheel response: ticks per sample vs commanded PWM (after the first sample)
 d = df.iloc[1:].copy(); dts = dt.values
@@ -63,7 +78,11 @@ print(f"ground speed from encoders: mean {np.nanmean(speed_mm_s):.0f} mm/s, p95 
 slip = (np.abs(d.cmd_l.values) + np.abs(d.cmd_r.values)) / 2.0
 print(f"mean command {slip.mean():.0f} PWM; samples with a wheel command >= 90% of the cap: {int(((np.abs(d.cmd_l) >= 4950) | (np.abs(d.cmd_r) >= 4950)).sum())}")
 fig, ax = plt.subplots(2, 2, figsize=(14, 10))
-sc = ax[0, 0].scatter(df.x_mm, df.y_mm, c=df.xte_mm, s=8, cmap="plasma"); plt.colorbar(sc, ax=ax[0, 0], label="cross-track (mm)")
+if NEW:
+    sc = ax[0, 0].scatter(cam.x_mm, cam.y_mm, c=cam_xte, s=10, cmap="plasma"); plt.colorbar(sc, ax=ax[0, 0], label="camera cross-track (mm)")
+    ax[0, 0].plot(df.est_x, df.est_y, "-", color="tab:green", lw=.7, label="estimate (control)")
+else:
+    sc = ax[0, 0].scatter(df.x_mm, df.y_mm, c=df.xte_mm, s=8, cmap="plasma"); plt.colorbar(sc, ax=ax[0, 0], label="cross-track (mm)")
 ax[0, 0].plot(P[:, 0], P[:, 1], "k-", lw=.7, label="planned path")
 for n, px, py in wps: ax[0, 0].plot(px, py, "ko"); ax[0, 0].annotate(n, (px, py), xytext=(4, 4), textcoords="offset points")
 ax[0, 0].set_aspect("equal"); ax[0, 0].legend(); ax[0, 0].set_title("Executed trajectory")

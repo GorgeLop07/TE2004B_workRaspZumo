@@ -16,6 +16,8 @@ typedef struct {
     int32_t trim_l, trim_r;
     float   integ_l, integ_r;
     int32_t win_l, win_r;      /* encoder ticks since the last feedback  */
+    float   req_sum_l, req_sum_r; /* requests since the last feedback (the lap commands every 10 ms) */
+    int     req_n;
     bool    active;            /* a previous feedback interval exists    */
     absolute_time_t last_fb;
 } drive_t;

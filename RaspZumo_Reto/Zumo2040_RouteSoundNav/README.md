@@ -31,7 +31,7 @@ Disconnect the MCP2515 INT wire from GP12 (the encoder uses it; CAN is polled).
 
 ## Procedure
 1. Open the USB serial terminal; it prints the CAN frames while parked. `H` lists the keys.
-2. Put the robot on P14 facing P1 and press `B` (or button B). Start is refused unless the pose is fresh, the encoders
+2. Put the robot on P14 facing P1 and press `B` (or button A; not button B: it is the flash chip-select and reading it crashed core 1). Start is refused unless the pose is fresh, the encoders
    work and the robot is within `ROUTE_START_RADIUS_MM` of P14.
 3. The lap ends at the last path point; the robot then drives to `GRAY_CENTER_*`, turns 360 deg in place to calibrate the
    sensors (`spinscan.c`) and waits for a tone: field 1 (1000 Hz) -> white, field 2 (1300 Hz) -> black.

@@ -22,5 +22,10 @@ UT-03 closed-loop wheel speed (simulated motors with the measured gains: left 0.
 UT-04 reflectance gradient (plane fit)
   [PASS] fit: gradient angle -26.5 deg (true -26.6), magnitude 0.00447 (true 0.00447)
   [PASS] too few samples: 3 samples -> rejected
+UT-07 pose estimate (encoders every 10 ms + late camera samples)
+  [PASS] latency compensated: error 0.0 mm after 3 s (camera taken as current would be 100 mm off)
+  [PASS] offset removed: y=0.00 mm (started 30 mm off)
+  [PASS] arc on encoders: heading 89.5 deg after a left arc (expected 90)
+  [PASS] jump: estimate (1000, 1000) after a 1.4 m jump (expected 1000, 1000)
 
 ALL TESTS PASSED (0 failing checks)

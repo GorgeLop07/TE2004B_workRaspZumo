@@ -20,7 +20,8 @@ const char *state_name(route_state_t s)
 
 static void print_help(void)
 {
-    printf("Keys: B start lap (or the 1000 Hz tone while idle) | G go to gray centre now | W / K simulate white / black tone | + / - lap speed |\n"
+    printf("Keys: B start lap (or button A, or the 1000 Hz tone while idle) | G go to gray centre now | W / K simulate white / black tone | + / - lap speed |\n"
+           "      [ / ] faster / slower curves (slow-down radius) | < / > turn gain |\n"
            "      R read the gray sensors | Z calibration turn again | X stop | D dump lap log | C test CAN TX | H help\n");
 }
 
@@ -59,6 +60,20 @@ void console_poll(robot_t *r, bool *button_start)
         if (r->lap_cruise > ROUTE_LAP_CRUISE_LIMIT) r->lap_cruise = ROUTE_LAP_CRUISE_LIMIT;
         printf("Lap cruise speed = %d PWM. Applies to the next lap (B).\n", r->lap_cruise);
         break;
+    case '[': case ']':   /* curves are slowed below this radius (v ~ sqrt(R / radius)): smaller = faster curves */
+        if (lap_busy) break;
+        r->lap_slow_r += (k == '[') ? -25 : 25;
+        if (r->lap_slow_r < 100) r->lap_slow_r = 100;
+        if (r->lap_slow_r > 600) r->lap_slow_r = 600;
+        printf("Curve slow-down radius = %d mm. Applies to the next lap (B).\n", r->lap_slow_r);
+        break;
+    case '<': case '>':   /* wheel speed difference multiplier (tracks slip in curves) */
+        if (lap_busy) break;
+        r->turn_gain += (k == '<') ? -0.05f : 0.05f;
+        if (r->turn_gain < 0.8f) r->turn_gain = 0.8f;
+        if (r->turn_gain > 2.0f) r->turn_gain = 2.0f;
+        printf("Turn gain = %.2f. Applies to the next lap (B).\n", (double)r->turn_gain);
+        break;
     case 'r': {
         gray_sample_t g;
         if (sampler_latest(&g))
@@ -76,10 +91,13 @@ void console_poll(robot_t *r, bool *button_start)
         break;
     case 'd':
         if (!lap_busy) {
-            char meta[160];
-            snprintf(meta, sizeof meta, "path_pts=%d path_len=%.0f cruise=%d min=%d slow_r=%d track=%.0f corner_r=%.0f enc_ticks_per_pwm_100ms=%.3f",
-                     r->path.count, r->path.length, r->lap_cruise, (int)(ROUTE_MIN_SPEED * r->lap_k), ROUTE_SLOW_RADIUS_MM,
-                     (double)ROUTE_TRACK_WIDTH_MM, (double)ROUTE_CORNER_RADIUS_MM, (double)ROUTE_ENCODER_TICKS_PER_PWM_100MS);
+            char meta[320];
+            snprintf(meta, sizeof meta, "path_pts=%d path_len=%.0f cruise=%d min=%d slow_r=%d track=%.0f corner_r=%.0f enc_ticks_per_pwm_100ms=%.3f "
+                     "est_mm_per_tick=%.4f est_track=%.0f est_gain_xy=%.2f est_gain_th=%.2f lookahead=%d-%d turn_gain=%.2f",
+                     r->path.count, r->path.length, r->lap_cruise, (int)(ROUTE_MIN_SPEED * r->lap_k), r->lap_slow_r,
+                     (double)ROUTE_TRACK_WIDTH_MM, (double)ROUTE_CORNER_RADIUS_MM, (double)ROUTE_ENCODER_TICKS_PER_PWM_100MS,
+                     (double)ROUTE_EST_MM_PER_TICK, (double)ROUTE_EST_TRACK_MM, (double)ROUTE_EST_GAIN_XY,
+                     (double)ROUTE_EST_GAIN_TH, ROUTE_LOOKAHEAD_MIN_MM, ROUTE_LOOKAHEAD_MAX_MM, (double)r->turn_gain);
             runlog_dump(&r->runlog, meta);
         }
         break;

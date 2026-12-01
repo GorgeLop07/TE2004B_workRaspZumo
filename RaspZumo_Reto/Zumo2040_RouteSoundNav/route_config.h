@@ -34,6 +34,8 @@
 #define ROUTE_LOOKAHEAD_MIN_MM        80  /* pure-pursuit lookahead range     */
 #define ROUTE_LOOKAHEAD_MAX_MM        200
 #define ROUTE_TRACK_WIDTH_MM          98.0f /* distance between wheel centres  */
+#define ROUTE_TURN_GAIN               1.25f /* wheel speed difference x this: in curves the tracks gave only ~0.80 of the
+                                               commanded difference and ~0.77 of the curvature (laps of 2026-12-01). < / > adjust */
 #define ROUTE_SEARCH_WINDOW_PTS       40   /* forward search for closest point */
 #define ROUTE_LOST_DISTANCE_MM        350  /* farther than this from the path: stop */
 #define ROUTE_MAX_CURVATURE        0.030f /* 1/mm cap on commanded curvature (R >= 33 mm) */
@@ -47,6 +49,21 @@
 #define ROUTE_ENCODER_KI              0.10f
 #define ROUTE_ENCODER_MAX_TRIM        500
 #define ROUTE_ENCODER_MAX_INTEGRAL    2500
+#define ROUTE_WHEEL_PERIOD_MS          50  /* wheel-speed PI period during the lap */
+
+/* Pose estimate between camera samples (pose_est.h): the lap is steered every loop from the encoders,
+ * corrected by each camera sample at the time the camera took it. Values fitted from the cruise-5000
+ * lap log of 2026-12-01 (host_test/lap_baseline_5000.txt): camera 240-260 ms behind, 0.1275 mm/tick,
+ * effective track 102 mm while driving. */
+#define ROUTE_EST_MM_PER_TICK       0.1275f
+#define ROUTE_EST_TRACK_MM          102.0f
+#define ROUTE_EST_GAIN_XY             0.5f /* fraction of the camera error applied per sample */
+#define ROUTE_EST_GAIN_TH             0.3f /* camera heading has 1 deg resolution: lower gain */
+#define ROUTE_EST_JUMP_MM           150.0f /* larger error: restart the estimate at the camera pose */
+#define ROUTE_CAMERA_LATENCY_MS       250  /* pose age when the Pico does not send it (older Pico firmware) */
+#define ROUTE_CAN_RX_DELAY_MS           5  /* a frame waits in the MCP2515 up to one 10 ms loop */
+#define ROUTE_DEAD_RECKON_MS          700  /* the lap continues on the encoders this long without a camera sample */
+#define ROUTE_LOG_PERIOD_MS            50  /* run log: one row every 50 ms plus one per camera sample */
 
 
 /* ---- After the lap: go to the centre of the gray field, then "sound mode" ----
