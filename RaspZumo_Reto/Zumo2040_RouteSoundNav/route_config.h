@@ -39,9 +39,10 @@
 #define ROUTE_TRACK_WIDTH_MM          98.0f /* distance between wheel centres  */
 #define ROUTE_TURN_GAIN_LEFT          1.10f /* wheel speed difference x this, left turns (CCW): measured 1.10-1.13 of the
                                                commanded curvature (the stronger right motor is the outer one) */
-#define ROUTE_TURN_GAIN_RIGHT         1.12f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
-                                               Lap E (surveyed path, 0.97/1.18 gave 0.88/1.03). 1.20 in laps I-K cut the
-                                               right curves 7 mm inside on average (left curves 2 mm outside). < / > adjust both */
+#define ROUTE_TURN_GAIN_RIGHT         1.20f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
+                                               Lap E (surveyed path, 0.97/1.18 gave 0.88/1.03). Lap L tried 1.12: right curves
+                                               centred but straights 16 mm off on average, worse overall than 1.20 (lap K).
+                                               < / > adjust both */
 #define ROUTE_SEARCH_WINDOW_PTS       40   /* forward search for closest point */
 #define ROUTE_LOST_DISTANCE_MM        350  /* farther than this from the path: stop */
 #define ROUTE_MAX_CURVATURE        0.030f /* 1/mm cap on commanded curvature (R >= 33 mm) */
