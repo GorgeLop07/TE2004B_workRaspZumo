@@ -25,10 +25,10 @@
 #define ROUTE_PATH_SPACING_MM        15.0f /* distance between path samples   */
 #define ROUTE_CORNER_RADIUS_MM       80.0f /* radius of the two rounded corners of the bottom rectangle (measure on the track) */
 #define ROUTE_SPEED_REF              2500  /* reference speed the curve settings below were tuned for; they scale with cruise / this */
-#define ROUTE_CRUISE_SPEED           5000  /* default lap cruise on straights (+ / - keys adjust it before B) */
+#define ROUTE_CRUISE_SPEED           5500  /* default lap cruise on straights (+ / - keys adjust it before A). Laps J/K */
 #define ROUTE_LAP_CRUISE_LIMIT      5500  /* highest lap cruise reachable with + (the outer wheel in curves needs headroom) */
 #define ROUTE_MIN_SPEED               1300  /* tightest curves (must still move)*/
-#define ROUTE_SLOW_RADIUS_MM          400  /* reduce speed below this radius   */
+#define ROUTE_SLOW_RADIUS_MM          275  /* reduce speed below this radius (was 400; lap K: 18.6 -> 18.1 s). [ / ] adjust */
 #define ROUTE_DECEL_PER_MM           12.0f /* PWM lost per mm before a curve (x cruise/2500). Was 6: 35 % of lap F was spent
                                               in gentle ramps (~440 mm/s2); sim 21.5 -> 20.1 s. { / } scale both */
 #define ROUTE_ACCEL_PER_MM           10.0f /* PWM gained per mm after a curve (was 5) */
@@ -39,8 +39,9 @@
 #define ROUTE_TRACK_WIDTH_MM          98.0f /* distance between wheel centres  */
 #define ROUTE_TURN_GAIN_LEFT          1.10f /* wheel speed difference x this, left turns (CCW): measured 1.10-1.13 of the
                                                commanded curvature (the stronger right motor is the outer one) */
-#define ROUTE_TURN_GAIN_RIGHT         1.20f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
-                                               Lap E (surveyed path, 0.97/1.18 gave 0.88/1.03). < / > adjust both */
+#define ROUTE_TURN_GAIN_RIGHT         1.12f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
+                                               Lap E (surveyed path, 0.97/1.18 gave 0.88/1.03). 1.20 in laps I-K cut the
+                                               right curves 7 mm inside on average (left curves 2 mm outside). < / > adjust both */
 #define ROUTE_SEARCH_WINDOW_PTS       40   /* forward search for closest point */
 #define ROUTE_LOST_DISTANCE_MM        350  /* farther than this from the path: stop */
 #define ROUTE_MAX_CURVATURE        0.030f /* 1/mm cap on commanded curvature (R >= 33 mm) */
