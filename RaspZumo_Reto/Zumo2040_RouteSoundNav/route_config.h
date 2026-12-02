@@ -35,10 +35,10 @@
 #define ROUTE_LOOKAHEAD_MAX_MM        140  /* straight lookahead at cruise 5000 = 80 + 2 x (140 - 80) = 200 mm. Was 200 (320 mm):
                                               straights drifted 30-40 mm. ( / ) adjust */
 #define ROUTE_TRACK_WIDTH_MM          98.0f /* distance between wheel centres  */
-#define ROUTE_TURN_GAIN_LEFT          0.97f /* wheel speed difference x this, left turns (CCW): measured 1.10-1.13 of the
+#define ROUTE_TURN_GAIN_LEFT          1.10f /* wheel speed difference x this, left turns (CCW): measured 1.10-1.13 of the
                                                commanded curvature (the stronger right motor is the outer one) */
-#define ROUTE_TURN_GAIN_RIGHT         1.18f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
-                                               Laps C/D of 2026-12-02 (0.90/1.22 gave 0.92/1.05). < / > adjust both */
+#define ROUTE_TURN_GAIN_RIGHT         1.15f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
+                                               Lap E (surveyed path, 0.97/1.18 gave 0.88/1.03). < / > adjust both */
 #define ROUTE_SEARCH_WINDOW_PTS       40   /* forward search for closest point */
 #define ROUTE_LOST_DISTANCE_MM        350  /* farther than this from the path: stop */
 #define ROUTE_MAX_CURVATURE        0.030f /* 1/mm cap on commanded curvature (R >= 33 mm) */
