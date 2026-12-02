@@ -39,7 +39,7 @@
 #define ROUTE_TRACK_WIDTH_MM          98.0f /* distance between wheel centres  */
 #define ROUTE_TURN_GAIN_LEFT          1.10f /* wheel speed difference x this, left turns (CCW): measured 1.10-1.13 of the
                                                commanded curvature (the stronger right motor is the outer one) */
-#define ROUTE_TURN_GAIN_RIGHT         1.10f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
+#define ROUTE_TURN_GAIN_RIGHT         1.20f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
                                                Lap E (surveyed path, 0.97/1.18 gave 0.88/1.03). < / > adjust both */
 #define ROUTE_SEARCH_WINDOW_PTS       40   /* forward search for closest point */
 #define ROUTE_LOST_DISTANCE_MM        350  /* farther than this from the path: stop */
@@ -64,12 +64,14 @@
  * lap log of 2026-12-01 (host_test/lap_baseline_5000.txt): camera 240-260 ms behind, 0.1275 mm/tick,
  * effective track 102 mm while driving. */
 #define ROUTE_EST_MM_PER_TICK       0.1275f
-#define ROUTE_EST_TRACK_MM          102.0f
-#define ROUTE_EST_GAIN_XY             0.5f /* fraction of the camera error applied per sample */
-#define ROUTE_EST_GAIN_TH             0.3f /* camera heading has 1 deg resolution: lower gain */
+#define ROUTE_EST_TRACK_MM          115.0f /* was 102; 115, gain_xy 0.9, gain_th 0.5 and +50 ms age: replay of laps H and I
+                                              (host_test) halves the camera innovation, median 8.2 -> 3.7 mm */
+#define ROUTE_EST_GAIN_XY             0.9f /* fraction of the camera error applied per sample (was 0.5) */
+#define ROUTE_EST_GAIN_TH             0.5f /* camera heading has 1 deg resolution: lower gain (was 0.3) */
 #define ROUTE_EST_JUMP_MM           150.0f /* larger error: restart the estimate at the camera pose */
 #define ROUTE_CAMERA_LATENCY_MS       250  /* pose age when the Pico does not send it (older Pico firmware) */
 #define ROUTE_CAN_RX_DELAY_MS           5  /* a frame waits in the MCP2515 up to one 10 ms loop */
+#define ROUTE_CAMERA_AGE_BIAS_MS       50  /* the age sent by the Pico is short by ~40-60 ms (best fit of the lap replay) */
 #define ROUTE_DEAD_RECKON_MS          700  /* the lap continues on the encoders this long without a camera sample */
 #define ROUTE_LOG_PERIOD_MS            50  /* run log: one row every 50 ms plus one per camera sample */
 

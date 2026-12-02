@@ -112,13 +112,13 @@ void console_poll(robot_t *r, bool *button_start)
         break;
     case 'd':
         if (!lap_busy) {
-            char meta[320];
+            char meta[384];
             snprintf(meta, sizeof meta, "path_pts=%d path_len=%.0f cruise=%d min=%d slow_r=%d track=%.0f corner_r=%.0f enc_ticks_per_pwm_100ms=%.3f "
-                     "est_mm_per_tick=%.4f est_track=%.0f est_gain_xy=%.2f est_gain_th=%.2f lookahead=%d-%d turn_gain_l=%.2f turn_gain_r=%.2f ramp_k=%.2f",
+                     "est_mm_per_tick=%.4f est_track=%.0f est_gain_xy=%.2f est_gain_th=%.2f age_bias=%d lookahead=%d-%d turn_gain_l=%.2f turn_gain_r=%.2f ramp_k=%.2f",
                      r->path.count, r->path.length, r->lap_cruise, (int)(ROUTE_MIN_SPEED * r->lap_k), r->lap_slow_r,
                      (double)ROUTE_TRACK_WIDTH_MM, (double)ROUTE_CORNER_RADIUS_MM, (double)ROUTE_ENCODER_TICKS_PER_PWM_100MS,
                      (double)ROUTE_EST_MM_PER_TICK, (double)ROUTE_EST_TRACK_MM, (double)ROUTE_EST_GAIN_XY,
-                     (double)ROUTE_EST_GAIN_TH, ROUTE_LOOKAHEAD_MIN_MM, r->look_max, (double)r->turn_gain_left, (double)r->turn_gain_right, (double)r->ramp_k);
+                     (double)ROUTE_EST_GAIN_TH, ROUTE_CAMERA_AGE_BIAS_MS, ROUTE_LOOKAHEAD_MIN_MM, r->look_max, (double)r->turn_gain_left, (double)r->turn_gain_right, (double)r->ramp_k);
             runlog_dump(&r->runlog, meta);
         }
         break;

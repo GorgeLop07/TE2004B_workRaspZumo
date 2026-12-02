@@ -77,7 +77,7 @@ static void poll_can(robot_t *r)
             if ((r->pose.status & (LP_STATUS_VALID | LP_STATUS_FRESH)) == (LP_STATUS_VALID | LP_STATUS_FRESH)) {
                 /* correct the estimate at the instant the camera saw the robot */
                 int age = lp_age_ms(r->pose.status);
-                r->last_age_ms = (age >= 0 ? age : ROUTE_CAMERA_LATENCY_MS) + ROUTE_CAN_RX_DELAY_MS;
+                r->last_age_ms = (age >= 0 ? age : ROUTE_CAMERA_LATENCY_MS) + ROUTE_CAN_RX_DELAY_MS + ROUTE_CAMERA_AGE_BIAS_MS;
                 r->last_cam_ms = to_ms_since_boot(r->last_can_rx);
                 pose_est_camera(&r->est, &lap_est_params, r->last_cam_ms - (uint32_t)r->last_age_ms,
                                 r->pose.x_mm, r->pose.y_mm, r->pose.angle_ddeg * DDEG_TO_RAD);
