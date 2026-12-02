@@ -1,9 +1,10 @@
 #ifndef SAMPLER_H
 #define SAMPLER_H
 /*
- * Core 1 of the Zumo: reads the five reflectance sensors (RC discharge time, a busy-wait
- * of up to 5 ms with interrupts off) in a loop and publishes the latest reading. Core 0 never
- * waits for a sensor: it just copies the newest sample under a short critical section.
+ * GrayTask (FreeRTOS, pinned to core 1): reads the five reflectance sensors (RC discharge time, a
+ * busy-wait of up to 5 ms with interrupts off) every 20 ms and publishes the latest reading. The
+ * control task on core 0 never waits for a sensor: it copies the newest sample under a mutex that
+ * only covers the copy (the slow read happens outside it).
  */
 #include <stdbool.h>
 #include <stdint.h>
@@ -21,7 +22,8 @@ typedef struct {
     uint32_t last_read_us, max_read_us;
 } sampler_stats_t;
 
-void sampler_start(void);                     /* launches core 1 */
+void sampler_init(void);                      /* creates the mutex (before the scheduler starts) */
+void gray_task(void *params);                 /* the FreeRTOS task */
 bool sampler_latest(gray_sample_t *out);      /* false until the first reading */
 void sampler_stats(sampler_stats_t *out);
 #endif

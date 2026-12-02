@@ -5,7 +5,8 @@ import numpy as np
 
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 cfg = open(os.path.join(root, "route_config.h")).read()
-def C(name): return float(re.search(r"#define %s\s+([-0-9.]+)" % name, cfg).group(1))
+def C(name):  # route_config.h value; NAME=value in the environment overrides it (parameter sweeps)
+    return float(os.environ.get(name, re.search(r"#define %s\s+([-0-9.]+)" % name, cfg).group(1)))
 wps = [(m[0], int(m[1]), int(m[2])) for m in re.findall(r'\{\s*"(P\d+)",\s*(-?\d+),\s*(-?\d+)\s*\}', cfg)]
 order = [int(x) for x in re.search(r"route_order\[ROUTE_ORDER_COUNT\] = \{([^}]*)\}", cfg).group(1).split(",")]
 
@@ -34,8 +35,17 @@ lib.path_closest.restype = ctypes.c_int; lib.path_lookahead_index.restype = ctyp
 segmap = {"S_RUN": 0, "S_UT": 1, "S_COR": 2}
 segs = [segmap[m] for m in re.findall(r"\b(S_RUN|S_UT|S_COR),", cfg.split("route_segment_type")[1])]
 seg = (ctypes.c_uint8 * len(segs))(*segs)
-ok = lib.path_build(ctypes.byref(path), xy, len(order), True, seg, ctypes.byref(prm))
-assert ok, "path_build failed (too many points)"
+# Surveyed route (survey_route.h) when there is one, as in the firmware; NO_SURVEY=1 forces the geometric path.
+sv = open(os.path.join(root, "survey_route.h")).read() if os.path.exists(os.path.join(root, "survey_route.h")) else ""
+n_sv = int(re.search(r"#define SURVEY_ROUTE_COUNT\s+(\d+)", sv).group(1)) if sv else 0
+if n_sv > 0 and not os.environ.get("NO_SURVEY"):
+    pts_sv = [(int(a), int(b)) for a, b in re.findall(r"\{\s*(-?\d+),\s*(-?\d+)\s*\}", sv.split("= {", 1)[1])][:n_sv]
+    arr = (ctypes.c_int16 * 2 * n_sv)()
+    for i, (a, b) in enumerate(pts_sv): arr[i][0], arr[i][1] = a, b
+    ok = lib.path_build_dense(ctypes.byref(path), arr, n_sv, ctypes.byref(prm))
+else:
+    ok = lib.path_build(ctypes.byref(path), xy, len(order), True, seg, ctypes.byref(prm))
+assert ok, "path build failed (too many points)"
 P = np.array([[p.x, p.y, p.s, p.curvature, p.speed] for p in path.pts[:path.count]])
 if __name__ == "__main__": print(f"path: {path.count} points, {path.length:.0f} mm, min radius {1/np.max(np.abs(P[:,3])):.0f} mm")
 

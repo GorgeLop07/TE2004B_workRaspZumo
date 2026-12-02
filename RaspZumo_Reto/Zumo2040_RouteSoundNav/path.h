@@ -48,6 +48,10 @@ typedef struct {
 bool path_build(path_t *path, const float (*xy)[2], int n, bool closed,
                 const uint8_t *seg, const path_params_t *params);
 
+/* Builds the path from dense surveyed points (already smooth and ~spacing_mm apart, at most
+ * PATH_MAX_POINTS): arclength, curvature from the points, same speed profile. */
+bool path_build_dense(path_t *path, const int16_t (*xy)[2], int n, const path_params_t *params);
+
 /* Index of the closest path point searching forward from `from`
  * (at most `window` points), so progress never jumps backwards or to a
  * distant part of the loop that passes near the robot. */

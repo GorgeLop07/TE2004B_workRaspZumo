@@ -31,7 +31,7 @@ Disconnect the MCP2515 INT wire from GP12 (the encoder uses it; CAN is polled).
 
 ## Procedure
 1. Open the USB serial terminal; it prints the CAN frames while parked. `H` lists the keys.
-2. Put the robot on P14 facing P1 and press `B` (or button B). Start is refused unless the pose is fresh, the encoders
+2. Put the robot on P14 facing P1 and press `B` (or button A; not button B: it is the flash chip-select and reading it crashed core 1). Start is refused unless the pose is fresh, the encoders
    work and the robot is within `ROUTE_START_RADIUS_MM` of P14.
 3. The lap ends at the last path point; the robot then drives to `GRAY_CENTER_*`, turns 360 deg in place to calibrate the
    sensors (`spinscan.c`) and waits for a tone: field 1 (1000 Hz) -> white, field 2 (1300 Hz) -> black.
@@ -41,15 +41,15 @@ Keys: `B` lap, `G` go to the gray centre now, `W`/`K` simulate a white/black ton
 `R` read the gray sensors, `Z` repeat the calibration turn, `X` stop, `D` dump the lap log (CSV), `C` send a CAN test frame, `H` help.
 
 ## Path
-`route_segment_type` (route_config.h) says how each pair of consecutive waypoints is used: pairs on a straight line are
-exact straight runs at cruise speed; P1-P2, P3-P4, P5-P6, P7-P8, P9-P10 are semicircular U-turns (radius = half the distance
-between the two runs); P11-P12 and P13-P14 are corner arcs of `ROUTE_CORNER_RADIUS_MM`. Curve speed follows v ~ sqrt(R).
-The camera pose selects the closest path point, a pure-pursuit point gives the curvature, and the wheels get
-`v (1 -/+ k track/2)`. Preview on the PC: `python3 host_test/sim_path.py out.png`.
+The lap visits the 14 waypoints P14 -> P1 -> ... -> P14. Between them the path follows the shape of the track line
+(`survey_route.h`, a point every 15 mm, measured with the positioning camera); `path.c` computes curvature and a speed
+profile (v ~ sqrt(R) below `ROUTE_SLOW_RADIUS_MM`, braking/acceleration limits per mm). Every 10 ms the pose estimate
+(`pose_est.c`: encoders plus camera samples corrected for their age) selects the closest path point, a pure-pursuit
+point gives the curvature, and the wheels get `v (1 -/+ k track/2)`. Details: `../FUNCIONAMIENTO.md`.
 
 ## Tuning with the run log
 During the lap one sample per camera pose is stored in RAM (`runlog.h`). After the lap press `D`, save the output and run
-`python3 host_test/analyze_log.py capture.txt analysis.png` (cross-track error, pose period, ticks per PWM, mm per tick).
+`python3 host_test/analyze_log.py capture.txt analysis.png` (logs of the track tests: `../experimentos/`) (cross-track error, pose period, ticks per PWM, mm per tick).
 Raise the lap speed with `+` one step at a time and stop when the cross-track error grows quickly.
 
 ## CAN wiring

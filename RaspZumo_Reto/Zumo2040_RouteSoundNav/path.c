@@ -60,6 +60,7 @@ static bool emit_arc(path_t *path, v2 c, v2 s0, float sweep, float spacing)
 }
 
 static v2 rot90(v2 a) { return v2_make(-a.y, a.x); }
+static void speed_profile(path_t *path, const path_params_t *k);
 static float cross2(v2 a, v2 b) { return a.x * b.y - a.y * b.x; }
 static float dot2(v2 a, v2 b) { return a.x * b.x + a.y * b.y; }
 
@@ -143,9 +144,47 @@ bool path_build(path_t *path, const float (*xy)[2], int n, bool closed,
     }
     if (path->count < 2) return false;
     path->length = path->pts[path->count - 1].s;
+    speed_profile(path, k);
+    return true;
+}
 
-    /* Speed profile: slower in curves, then limit the slope so the robot
-     * brakes before a curve (backward pass) and speeds up gradually (forward). */
+/* Surveyed route: points measured with the camera along the real line and resampled (~15 mm) on the
+ * PC (host_test/survey_to_route.py). The curvature comes from the points themselves: the circle
+ * through the point and its neighbours CURV_SPAN samples back and ahead (~45 mm each way, which also
+ * averages the survey noise). */
+#define CURV_SPAN 3
+bool path_build_dense(path_t *path, const int16_t (*xy)[2], int n, const path_params_t *k)
+{
+    path->count = 0;
+    path->length = 0;
+    if (n < 2 * CURV_SPAN + 1 || n > PATH_MAX_POINTS) return false;
+    for (int i = 0; i < n; ++i) {
+        path_point_t *q = &path->pts[i];
+        q->x = xy[i][0];
+        q->y = xy[i][1];
+        q->s = i ? path->pts[i - 1].s + hypotf(q->x - path->pts[i - 1].x, q->y - path->pts[i - 1].y) : 0.0f;
+    }
+    path->count = n;
+    for (int i = 0; i < n; ++i) {
+        int a = i - CURV_SPAN < 0 ? 0 : i - CURV_SPAN, b = i + CURV_SPAN > n - 1 ? n - 1 : i + CURV_SPAN;
+        if (a == i) b = a + 2 * CURV_SPAN;                    /* ends: use a one-sided window */
+        if (b == i) a = b - 2 * CURV_SPAN;
+        int m = (a + b) / 2;
+        v2 p0 = v2_make(path->pts[a].x, path->pts[a].y), p1 = v2_make(path->pts[m].x, path->pts[m].y);
+        v2 p2 = v2_make(path->pts[b].x, path->pts[b].y);
+        float d01 = v2_len(v2_sub(p1, p0)), d12 = v2_len(v2_sub(p2, p1)), d02 = v2_len(v2_sub(p2, p0));
+        float den = d01 * d12 * d02;                          /* Menger curvature: 2 sin(angle) / chord */
+        path->pts[i].curvature = den > 1e-3f ? 2.0f * cross2(v2_sub(p1, p0), v2_sub(p2, p1)) / den : 0.0f;
+    }
+    path->length = path->pts[n - 1].s;
+    speed_profile(path, k);
+    return true;
+}
+
+/* Speed profile: slower in curves, then limit the slope so the robot
+ * brakes before a curve (backward pass) and speeds up gradually (forward). */
+static void speed_profile(path_t *path, const path_params_t *k)
+{
     for (int i = 0; i < path->count; ++i) {
         float kappa = fabsf(path->pts[i].curvature);
         float v = k->cruise_speed;
@@ -169,7 +208,6 @@ bool path_build(path_t *path, const float (*xy)[2], int n, bool closed,
         float limit = path->pts[i - 1].speed + k->accel_per_mm * ds;
         if (path->pts[i].speed > limit) path->pts[i].speed = limit;
     }
-    return true;
 }
 
 int path_closest(const path_t *path, float x, float y, int from, int window)

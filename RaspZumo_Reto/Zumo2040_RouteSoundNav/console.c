@@ -1,11 +1,14 @@
-/* USB serial console: one key per command, plus the periodic status line. */
+/* USB serial console (runs inside the control task): one key per command, plus the status snapshot
+ * for the monitor task, which prints it. */
 #include "robot.h"
 #include <stdio.h>
 #include "motors.h"
 #include "mcp2515.h"
 #include "audio_can.h"
 #include "sampler.h"
-#include "perf.h"
+#include "can_task.h"
+#include "monitor.h"
+#include "survey.h"
 
 const char *state_name(route_state_t s)
 {
@@ -20,16 +23,18 @@ const char *state_name(route_state_t s)
 
 static void print_help(void)
 {
-    printf("Keys: B start lap (or the 1000 Hz tone while idle) | G go to gray centre now | W / K simulate white / black tone | + / - lap speed |\n"
-           "      R read the gray sensors | Z calibration turn again | X stop | D dump lap log | C test CAN TX | H help\n");
+    printf("Keys: B start lap (or button A, or the 1000 Hz tone while idle) | G go to gray centre now | W / K simulate white / black tone | + / - lap speed |\n"
+           "      [ / ] faster / slower curves (slow-down radius) | < / > turn gain | ( / ) straight lookahead | { / } ramps |\n"
+           "      R read the gray sensors | Z calibration turn again | X stop | D dump lap log | C test CAN TX |\n"
+           "      T task table (core, priority, CPU %%, stack) | V survey mode (A saves a point) | U undo point | S dump points | H help\n");
 }
 
+/* The CAN task owns the SPI bus: the frame goes to it through a queue. */
 static void can_test_tx(void)
 {
     static uint8_t seq;
     can_frame_t f = { .id = 0x7F0, .dlc = 4, .data = { 0x5A, 0x55, seq++, 0xA5 } };
-    if (mcp2515_send_message(&f)) printf("TX ID=0x%03X Data=5A 55 %02X A5\n", (unsigned)f.id, f.data[2]);
-    else printf("TX failed ID=0x%03X (no CAN ACK or MCP2515 TX error)\n", (unsigned)f.id);
+    if (xQueueSend(can_tx_queue, &f, 0) != pdTRUE) printf("CAN TX queue full\n");
 }
 
 void console_poll(robot_t *r, bool *button_start)
@@ -59,6 +64,37 @@ void console_poll(robot_t *r, bool *button_start)
         if (r->lap_cruise > ROUTE_LAP_CRUISE_LIMIT) r->lap_cruise = ROUTE_LAP_CRUISE_LIMIT;
         printf("Lap cruise speed = %d PWM. Applies to the next lap (B).\n", r->lap_cruise);
         break;
+    case '[': case ']':   /* curves are slowed below this radius (v ~ sqrt(R / radius)): smaller = faster curves */
+        if (lap_busy) break;
+        r->lap_slow_r += (k == '[') ? -25 : 25;
+        if (r->lap_slow_r < 100) r->lap_slow_r = 100;
+        if (r->lap_slow_r > 600) r->lap_slow_r = 600;
+        printf("Curve slow-down radius = %d mm. Applies to the next lap (B).\n", r->lap_slow_r);
+        break;
+    case '<': case '>': { /* wheel speed difference multipliers (both turn directions) */
+        if (lap_busy) break;
+        float d = (k == '<') ? -0.05f : 0.05f;
+        r->turn_gain_left = fminf(2.0f, fmaxf(0.6f, r->turn_gain_left + d));
+        r->turn_gain_right = fminf(2.0f, fmaxf(0.6f, r->turn_gain_right + d));
+        printf("Turn gain left %.2f right %.2f. Applies to the next lap (B).\n", (double)r->turn_gain_left, (double)r->turn_gain_right);
+        break;
+    }
+    case '{': case '}':   /* acceleration and braking along the path (both, x ROUTE_ACCEL/DECEL_PER_MM) */
+        if (lap_busy) break;
+        r->ramp_k += (k == '{') ? -0.25f : 0.25f;
+        if (r->ramp_k < 0.25f) r->ramp_k = 0.25f;
+        if (r->ramp_k > 4.0f) r->ramp_k = 4.0f;
+        printf("Ramps x%.2f: accel %.1f, brake %.1f PWM/mm at cruise 2500. Applies to the next lap (B).\n", (double)r->ramp_k,
+               (double)(ROUTE_ACCEL_PER_MM * r->ramp_k), (double)(ROUTE_DECEL_PER_MM * r->ramp_k));
+        break;
+    case '(': case ')':   /* straight-line lookahead: shorter = tighter on the line, too short = weaving */
+        if (lap_busy) break;
+        r->look_max += (k == '(') ? -10 : 10;
+        if (r->look_max < ROUTE_LOOKAHEAD_MIN_MM) r->look_max = ROUTE_LOOKAHEAD_MIN_MM;
+        if (r->look_max > 300) r->look_max = 300;
+        printf("Lookahead max = %d (straights at cruise 5000: %d mm). Applies to the next lap (B).\n", r->look_max,
+               ROUTE_LOOKAHEAD_MIN_MM + 2 * (r->look_max - ROUTE_LOOKAHEAD_MIN_MM));
+        break;
     case 'r': {
         gray_sample_t g;
         if (sampler_latest(&g))
@@ -76,34 +112,38 @@ void console_poll(robot_t *r, bool *button_start)
         break;
     case 'd':
         if (!lap_busy) {
-            char meta[160];
-            snprintf(meta, sizeof meta, "path_pts=%d path_len=%.0f cruise=%d min=%d slow_r=%d track=%.0f corner_r=%.0f enc_ticks_per_pwm_100ms=%.3f",
-                     r->path.count, r->path.length, r->lap_cruise, (int)(ROUTE_MIN_SPEED * r->lap_k), ROUTE_SLOW_RADIUS_MM,
-                     (double)ROUTE_TRACK_WIDTH_MM, (double)ROUTE_CORNER_RADIUS_MM, (double)ROUTE_ENCODER_TICKS_PER_PWM_100MS);
+            char meta[384];
+            snprintf(meta, sizeof meta, "path_pts=%d path_len=%.0f cruise=%d min=%d slow_r=%d track=%.0f corner_r=%.0f enc_ticks_per_pwm_100ms=%.3f "
+                     "est_mm_per_tick=%.4f est_track=%.0f est_gain_xy=%.2f est_gain_th=%.2f age_bias=%d lookahead=%d-%d turn_gain_l=%.2f turn_gain_r=%.2f ramp_k=%.2f",
+                     r->path.count, r->path.length, r->lap_cruise, (int)(ROUTE_MIN_SPEED * r->lap_k), r->lap_slow_r,
+                     (double)ROUTE_TRACK_WIDTH_MM, (double)ROUTE_CORNER_RADIUS_MM, (double)ROUTE_ENCODER_TICKS_PER_PWM_100MS,
+                     (double)ROUTE_EST_MM_PER_TICK, (double)ROUTE_EST_TRACK_MM, (double)ROUTE_EST_GAIN_XY,
+                     (double)ROUTE_EST_GAIN_TH, ROUTE_CAMERA_AGE_BIAS_MS, ROUTE_LOOKAHEAD_MIN_MM, r->look_max, (double)r->turn_gain_left, (double)r->turn_gain_right, (double)r->ramp_k);
             runlog_dump(&r->runlog, meta);
         }
         break;
     case 'c': if (r->state == CAN_MONITOR) can_test_tx(); break;
+    case 't': monitor_request_table(); break;
+    case 'v': survey_toggle(r); break;
+    case 'u': survey_undo(); break;
+    case 's': if (!lap_busy) survey_dump(); break;
     default: break;
     }
 }
 
-/* One line per second. */
-void console_status(robot_t *r)
+/* Snapshot for the monitor task (mailbox), every 100 ms: the monitor prints it once per second. */
+void console_publish_status(robot_t *r)
 {
     static absolute_time_t last;
-    if (absolute_time_diff_us(last, r->now) < 1000000) return;
+    if (absolute_time_diff_us(last, r->now) < 100000) return;
     last = r->now;
-    sampler_stats_t ss;
-    sampler_stats(&ss);
-    long can_age = r->have_pose ? (long)(absolute_time_diff_us(r->last_can_rx, r->now) / 1000) : -1;
-    printf("[%s] CAN=%s frames=%lu pose_frames=%lu age=%ldms | x=%d y=%d ang=%.1f | idx=%d/%d %s audio=%s gray=%.0f | core0 loop max=%luus | core1 gray reads=%lu last=%luus max=%luus | stop=%s\n",
-           state_name(r->state), r->pose_fresh ? "fresh" : "stale", (unsigned long)r->rx_frames,
-           (unsigned long)r->rx_pose_frames, can_age, r->pose.x_mm, r->pose.y_mm, r->pose.angle_ddeg / 10.0f,
-           r->path_idx, r->ap->count, r->phase == PHASE_LAP ? "lap" : "to-centre",
-           r->audio_dir < 0 ? "WHITE" : r->audio_dir > 0 ? "BLACK" : "none", r->last_gray_mean,
-           (unsigned long)perf_loop_max_us(), (unsigned long)ss.samples, (unsigned long)ss.last_read_us,
-           (unsigned long)ss.max_read_us, r->last_stop_reason);
-    if (r->rx_frames == 0)
-        printf("  No CAN frames at all: check MCP2515 wiring, CANH/CANL, 500 kbps, and that the Pico 2 W is on.\n");
+    control_status_t s = {
+        .state = state_name(r->state), .phase = r->phase == PHASE_LAP ? "lap" : "to-centre",
+        .audio = r->audio_dir < 0 ? "WHITE" : r->audio_dir > 0 ? "BLACK" : "none",
+        .stop_reason = r->last_stop_reason, .pose_fresh = r->pose_fresh,
+        .x_mm = r->pose.x_mm, .y_mm = r->pose.y_mm, .angle_ddeg = r->pose.angle_ddeg,
+        .can_age_ms = r->have_pose ? (int32_t)(absolute_time_diff_us(r->last_can_rx, r->now) / 1000) : -1,
+        .path_idx = r->path_idx, .path_count = r->ap->count, .gray_mean = r->last_gray_mean,
+    };
+    monitor_publish_status(&s);
 }

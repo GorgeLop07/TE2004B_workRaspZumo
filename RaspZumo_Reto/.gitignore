@@ -1,0 +1,4 @@
+# Build outputs and Python caches
+__pycache__/
+tests/unit_dsp
+tests/unit_zumo

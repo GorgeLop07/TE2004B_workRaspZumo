@@ -17,24 +17,54 @@ static const char *WIFI_PASSWORD = "12345678";
 static const uint16_t TELEMETRY_PORT = 5000;
 
 #define TEAM_MARKER_ID   1     // id of the team's aruco marker
-#define CAN_PERIOD_MS    50
+#define CAN_PERIOD_MS    100   // heartbeat when no new pose arrives (a new pose is sent at once)
 #define LP_TIMEOUT_MS    500
 #define LP_LINE_MAX      512
+#define NET_MIN_CREEP_MS_PER_S 1.0   // lets the minimum Wi-Fi delay follow clock drift
 
 static lp_data_t lp_latest;
 static bool lp_received = false;
+static bool lp_pending = false;        // a new pose is waiting to be sent
 static absolute_time_t lp_last_update;
+static double lp_age_at_rx_ms = -1.0;  // frame age + Wi-Fi delay when the packet arrived (-1 = unknown)
 
-static bool json_get_number(const char *obj, const char *key, float *out) {
+static bool json_get_double(const char *obj, const char *key, double *out) {
     const char *p = strstr(obj, key);
     if (p == NULL) return false;
     p = strchr(p + strlen(key), ':');
     if (p == NULL) return false;
     char *end;
-    float value = strtof(p + 1, &end);
+    double value = strtod(p + 1, &end);
     if (end == p + 1) return false;
     *out = value;
     return true;
+}
+
+static bool json_get_number(const char *obj, const char *key, float *out) {
+    double v;
+    if (!json_get_double(obj, key, &v)) return false;
+    *out = (float)v;
+    return true;
+}
+
+/* Age of the pose when its packet arrived. The camera reports frame_age_ms (capture to send). The Wi-Fi
+ * delay is not constant: the access point holds broadcast packets until its next beacon (~200 ms). The
+ * clocks are not synchronised, but (arrival - camera timestamp) = clock offset + Wi-Fi delay, and its
+ * minimum over recent packets is the offset with ~zero delay, so the difference to that minimum is
+ * this packet's Wi-Fi delay. Double precision: the timestamp is ~1.8e9 s with ms resolution. */
+static double estimate_age_ms(const char *line, absolute_time_t rx) {
+    static bool have_min = false;
+    static double net_min_ms, last_rx_ms;
+    double ts_s, frame_age_ms;
+    if (!json_get_double(line, "\"timestamp\"", &ts_s) || !json_get_double(line, "\"frame_age_ms\"", &frame_age_ms))
+        return -1.0;
+    double rx_ms = to_us_since_boot(rx) / 1000.0;
+    double d = rx_ms - ts_s * 1000.0;
+    if (have_min) net_min_ms += NET_MIN_CREEP_MS_PER_S * (rx_ms - last_rx_ms) / 1000.0;
+    if (!have_min || d < net_min_ms) net_min_ms = d;
+    have_min = true;
+    last_rx_ms = rx_ms;
+    return frame_age_ms + (d - net_min_ms);
 }
 
 /* Looks for the team's marker inside the "markers" array of a telemetry line. */
@@ -85,13 +115,17 @@ static void on_udp_packet(void *arg, struct udp_pcb *pcb, struct pbuf *p,
         line[n] = '\0';
 
         float x, y, angle;
+        absolute_time_t rx = get_absolute_time();
+        double age_ms = estimate_age_ms(line, rx);   /* every line, so the minimum delay keeps tracking */
         if (parse_team_marker(line, &x, &y, &angle)) {
             lp_latest.x_mm = to_int16(x * 1000.0f);
             lp_latest.y_mm = to_int16(y * 1000.0f);
             lp_latest.angle_ddeg = to_int16(angle * 10.0f);
             lp_latest.seq++;
             lp_received = true;
-            lp_last_update = get_absolute_time();
+            lp_pending = true;
+            lp_last_update = rx;
+            lp_age_at_rx_ms = age_ms;
         }
         pbuf_free(p);
     }
@@ -110,8 +144,12 @@ static void send_lp_frame(void) {
     lp.status = 0;
     if (lp_received) {
         lp.status |= LP_STATUS_VALID;
-        if (absolute_time_diff_us(lp_last_update, get_absolute_time()) < LP_TIMEOUT_MS * 1000) {
+        int64_t since_rx_us = absolute_time_diff_us(lp_last_update, get_absolute_time());
+        if (since_rx_us < LP_TIMEOUT_MS * 1000) {
             lp.status |= LP_STATUS_FRESH;
+        }
+        if (lp_age_at_rx_ms >= 0.0) {   /* age now = age at arrival + time spent on the Pico */
+            lp.status = lp_status_with_age(lp.status, (uint32_t)(lp_age_at_rx_ms + since_rx_us / 1000.0));
         }
     }
 
@@ -120,8 +158,8 @@ static void send_lp_frame(void) {
     if (mcp2515_send_message(&frame)) {
         printf("TX  ID=0x%03X  DLC=%d  Data=", (unsigned)frame.id, frame.dlc);
         for (int i = 0; i < frame.dlc; i++) printf("%02X ", frame.data[i]);
-        printf("| x=%d mm y=%d mm angle=%.1f deg status=0x%02X seq=%u\n",
-               lp.x_mm, lp.y_mm, lp.angle_ddeg / 10.0f, lp.status, lp.seq);
+        printf("| x=%d mm y=%d mm angle=%.1f deg status=0x%02X age=%d ms seq=%u\n",
+               lp.x_mm, lp.y_mm, lp.angle_ddeg / 10.0f, lp.status, lp_age_ms(lp.status), lp.seq);
     } else {
         printf("TX failed\n");
     }
@@ -177,7 +215,10 @@ int main(void) {
         while (audio_core_pop_event(&ev)) send_tone_frame(&ev);   /* core 0 owns the CAN controller */
         if (getchar_timeout_us(0) == 'c') audio_core_recalibrate();
 
-        if (time_reached(next_send)) {
+        /* A new camera pose goes out at once (it used to wait up to 50 ms for the timer); without
+         * new poses a heartbeat keeps the Zumo informed of the status. */
+        if (lp_pending || time_reached(next_send)) {
+            lp_pending = false;
             next_send = make_timeout_time_ms(CAN_PERIOD_MS);
             send_lp_frame();
         }

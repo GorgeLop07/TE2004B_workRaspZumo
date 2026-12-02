@@ -1,5 +1,8 @@
 # Arquitectura del proyecto (fase final)
 
+> En la parte del Zumo, `FUNCIONAMIENTO.md` es el documento vigente: ahora corre sobre FreeRTOS SMP, se guía con un
+> estimador de pose y tiene la configuración final de la vuelta. Esta descripción es de la versión anterior.
+
 Robot **Zumo 2040** que recorre una ruta de 14 waypoints guiado por una cámara externa, llega al centro de un campo
 gris y se mueve hacia el lado blanco o negro según un **tono** que escucha una segunda placa, la **Pico 2 W**.
 Las dos placas se hablan por **CAN** (MCP2515, 500 kbps).
@@ -135,7 +138,7 @@ CAN_MONITOR ──B / tono 1000 Hz──► RUNNING (vuelta) ──fin de ruta�
      └────────────── X (paro manual) / falla ──────► DONE ◄─────────────────────────────── (llegó o paro)
 ```
 
-- **Arranque** (`B`, botón B del Zumo, o el tono de 1000 Hz estando en espera): exige encoders ok, pose fresca y estar a menos
+- **Arranque** (`B` por USB, botón **A** del Zumo, o el tono de 1000 Hz estando en espera): exige encoders ok, pose fresca y estar a menos
   de 120 mm de P14; si no, lo rechaza e imprime el motivo.
 - **Pérdida de pose**: se detienen los motores y la vuelta se reanuda cuando vuelve.
 - **Vuelta terminada** → se va sola al centro del campo gris (`GRAY_CENTER_*`).

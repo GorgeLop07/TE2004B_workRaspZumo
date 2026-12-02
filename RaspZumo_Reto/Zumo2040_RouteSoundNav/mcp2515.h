@@ -20,6 +20,8 @@
 #define MCP2515_CMD_RTS_TXB0    0x81
 #define MCP2515_CMD_READ_STATUS 0xA0
 #define MCP2515_CMD_BIT_MODIFY  0x05
+#define MCP2515_CMD_READ_RXB0   0x90   /* READ RX BUFFER: whole RXB0 frame from SIDH, clears RX0IF at CS high */
+#define MCP2515_CMD_READ_RXB1   0x94   /* same for RXB1 */
 
 #define MCP2515_CANSTAT   0x0E
 #define MCP2515_CANCTRL   0x0F
@@ -28,6 +30,9 @@
 #define MCP2515_CNF3      0x28
 #define MCP2515_CANINTE   0x2B
 #define MCP2515_CANINTF   0x2C
+#define MCP2515_TEC       0x1C   /* transmit error counter */
+#define MCP2515_REC       0x1D   /* receive error counter  */
+#define MCP2515_EFLG      0x2D   /* error flags: bit5 TXBO (bus-off), bit4 TXEP, bit3 RXEP, bit7/6 RX1OVR/RX0OVR */
 
 #define MCP2515_TXB0CTRL  0x30
 #define MCP2515_TXB0SIDH  0x31
@@ -40,8 +45,10 @@
 #define MCP2515_RXB0SIDL  0x62
 #define MCP2515_RXB0DLC   0x65
 #define MCP2515_RXB0D0    0x66
+#define MCP2515_RXB1CTRL  0x70
 
 #define MCP2515_CANINTF_RX0IF 0x01
+#define MCP2515_CANINTF_RX1IF 0x02
 #define MCP2515_CANINTF_TX0IF 0x04
 
 #define MCP2515_MODE_NORMAL     0x00
@@ -67,6 +74,9 @@ bool    mcp2515_set_mode(uint8_t mode);
 bool    mcp2515_set_bitrate_500kbps_8mhz(void);
 bool    mcp2515_send_message(const can_frame_t *frame);
 bool    mcp2515_message_available(void);
-bool    mcp2515_read_message(can_frame_t *frame);
+bool    mcp2515_read_message(can_frame_t *frame);   /* one SPI transaction per frame, RXB0 then RXB1 */
+
+typedef struct { uint8_t tec, rec, eflg; } mcp2515_errors_t;
+void    mcp2515_read_errors(mcp2515_errors_t *e);
 
 #endif // MCP2515_H

@@ -17,23 +17,32 @@
 #define ROUTE_SEQUENCE_TIMEOUT_MS    300
 #define ROUTE_CAN_TIMEOUT_MS         300
 #define ROUTE_LOOP_PERIOD_MS         10
-#define ROUTE_MAX_SPEED              5500 /* PWM cap; the motor library allows 6000 */
+#define ROUTE_MAX_SPEED              6000 /* PWM cap (motor library maximum). Was 5500: the outer wheel in the tight
+                                             U-turns asked for ~5650 and both wheels were scaled down */
 
 /* Path = exact straight runs + semicircular U-turns + corner arcs (see path.h) + pure pursuit.
  * Speeds are motor PWM units, like the previous cruise/near speeds. */
 #define ROUTE_PATH_SPACING_MM        15.0f /* distance between path samples   */
 #define ROUTE_CORNER_RADIUS_MM       80.0f /* radius of the two rounded corners of the bottom rectangle (measure on the track) */
 #define ROUTE_SPEED_REF              2500  /* reference speed the curve settings below were tuned for; they scale with cruise / this */
-#define ROUTE_CRUISE_SPEED           5000  /* default lap cruise on straights (+ / - keys adjust it before B) */
-#define ROUTE_LAP_CRUISE_LIMIT      5000  /* highest lap cruise reachable with + (the outer wheel in curves needs headroom) */
+#define ROUTE_CRUISE_SPEED           5500  /* default lap cruise on straights (+ / - keys adjust it before A). Laps J/K */
+#define ROUTE_LAP_CRUISE_LIMIT      5500  /* highest lap cruise reachable with + (the outer wheel in curves needs headroom) */
 #define ROUTE_MIN_SPEED               1300  /* tightest curves (must still move)*/
-#define ROUTE_SLOW_RADIUS_MM          400  /* reduce speed below this radius   */
-#define ROUTE_DECEL_PER_MM            6.0f /* PWM lost per mm before a curve   */
-#define ROUTE_ACCEL_PER_MM            5.0f
+#define ROUTE_SLOW_RADIUS_MM          275  /* reduce speed below this radius (was 400; lap K: 18.6 -> 18.1 s). [ / ] adjust */
+#define ROUTE_DECEL_PER_MM           12.0f /* PWM lost per mm before a curve (x cruise/2500). Was 6: 35 % of lap F was spent
+                                              in gentle ramps (~440 mm/s2); sim 21.5 -> 20.1 s. { / } scale both */
+#define ROUTE_ACCEL_PER_MM           10.0f /* PWM gained per mm after a curve (was 5) */
 #define ROUTE_END_SPEED               1000
 #define ROUTE_LOOKAHEAD_MIN_MM        80  /* pure-pursuit lookahead range     */
-#define ROUTE_LOOKAHEAD_MAX_MM        200
+#define ROUTE_LOOKAHEAD_MAX_MM        140  /* straight lookahead at cruise 5000 = 80 + 2 x (140 - 80) = 200 mm. Was 200 (320 mm):
+                                              straights drifted 30-40 mm. ( / ) adjust */
 #define ROUTE_TRACK_WIDTH_MM          98.0f /* distance between wheel centres  */
+#define ROUTE_TURN_GAIN_LEFT          1.10f /* wheel speed difference x this, left turns (CCW): measured 1.10-1.13 of the
+                                               commanded curvature (the stronger right motor is the outer one) */
+#define ROUTE_TURN_GAIN_RIGHT         1.20f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
+                                               Lap E (surveyed path, 0.97/1.18 gave 0.88/1.03). Lap L tried 1.12: right curves
+                                               centred but straights 16 mm off on average, worse overall than 1.20 (lap K).
+                                               < / > adjust both */
 #define ROUTE_SEARCH_WINDOW_PTS       40   /* forward search for closest point */
 #define ROUTE_LOST_DISTANCE_MM        350  /* farther than this from the path: stop */
 #define ROUTE_MAX_CURVATURE        0.030f /* 1/mm cap on commanded curvature (R >= 33 mm) */
@@ -42,11 +51,31 @@
 #define ROUTE_PIVOT_EXIT_DDEG         300
 
 /* Expected encoder counts per PWM unit over a 100 ms control interval. */
-#define ROUTE_ENCODER_TICKS_PER_PWM_100MS 0.057f /* measured, 2nd lap log: left 0.055, right 0.059 (battery dependent) */
+#define ROUTE_ENCODER_TICKS_PER_PWM_100MS 0.068f /* measured on straights, laps F/G: left 0.066, right 0.069 (battery
+                                                   dependent). Was 0.057: the PI held ~-240 PWM of trim all the time */
+#define ROUTE_LEFT_MOTOR_COMP         1.045f /* left PWM x this so both motors give the same speed for the same
+                                              request (left/right 0.95); the PI only trims what is left */
 #define ROUTE_ENCODER_KP              1.5f
 #define ROUTE_ENCODER_KI              0.10f
 #define ROUTE_ENCODER_MAX_TRIM        500
 #define ROUTE_ENCODER_MAX_INTEGRAL    2500
+#define ROUTE_WHEEL_PERIOD_MS          50  /* wheel-speed PI period during the lap */
+
+/* Pose estimate between camera samples (pose_est.h): the lap is steered every loop from the encoders,
+ * corrected by each camera sample at the time the camera took it. Values fitted from the cruise-5000
+ * lap log of 2026-12-01 (host_test/lap_baseline_5000.txt): camera 240-260 ms behind, 0.1275 mm/tick,
+ * effective track 102 mm while driving. */
+#define ROUTE_EST_MM_PER_TICK       0.1275f
+#define ROUTE_EST_TRACK_MM          115.0f /* was 102; 115, gain_xy 0.9, gain_th 0.5 and +50 ms age: replay of laps H and I
+                                              (host_test) halves the camera innovation, median 8.2 -> 3.7 mm */
+#define ROUTE_EST_GAIN_XY             0.9f /* fraction of the camera error applied per sample (was 0.5) */
+#define ROUTE_EST_GAIN_TH             0.5f /* camera heading has 1 deg resolution: lower gain (was 0.3) */
+#define ROUTE_EST_JUMP_MM           150.0f /* larger error: restart the estimate at the camera pose */
+#define ROUTE_CAMERA_LATENCY_MS       250  /* pose age when the Pico does not send it (older Pico firmware) */
+#define ROUTE_CAN_RX_DELAY_MS           5  /* a frame waits in the MCP2515 up to one 10 ms loop */
+#define ROUTE_CAMERA_AGE_BIAS_MS       50  /* the age sent by the Pico is short by ~40-60 ms (best fit of the lap replay) */
+#define ROUTE_DEAD_RECKON_MS          700  /* the lap continues on the encoders this long without a camera sample */
+#define ROUTE_LOG_PERIOD_MS            50  /* run log: one row every 50 ms plus one per camera sample */
 
 
 /* ---- After the lap: go to the centre of the gray field, then "sound mode" ----
