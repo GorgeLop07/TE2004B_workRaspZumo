@@ -55,7 +55,7 @@ def run(mode, seed, cruise=None):
     minspd, ref = CF("ROUTE_MIN_SPEED"), CF("ROUTE_SPEED_REF")
     piv_in, piv_out, pivspd = CF("ROUTE_PIVOT_ENTER_DDEG") / 1800 * math.pi, CF("ROUTE_PIVOT_EXIT_DDEG") / 1800 * math.pi, CF("ROUTE_PIVOT_SPEED")
     kmax, W, maxspd, maxtrim = CF("ROUTE_MAX_CURVATURE"), CF("ROUTE_TRACK_WIDTH_MM"), CF("ROUTE_MAX_SPEED"), CF("ROUTE_ENCODER_MAX_TRIM")
-    tg = CF("ROUTE_TURN_GAIN") if mode == "new" else 1.0
+    tgl, tgr = (CF("ROUTE_TURN_GAIN_LEFT"), CF("ROUTE_TURN_GAIN_RIGHT")) if mode == "new" else (1.0, 1.0)
     tpp, KP, KI, MAXI = CF("ROUTE_ENCODER_TICKS_PER_PWM_100MS"), CF("ROUTE_ENCODER_KP"), CF("ROUTE_ENCODER_KI"), CF("ROUTE_ENCODER_MAX_INTEGRAL")
     prm = PEParams(CF("ROUTE_EST_MM_PER_TICK"), CF("ROUTE_EST_TRACK_MM"), C("ODOM_PIVOT_TRACK_MM"),
                    CF("ROUTE_EST_GAIN_XY"), CF("ROUTE_EST_GAIN_TH"), CF("ROUTE_EST_JUMP_MM"))
@@ -145,6 +145,7 @@ def run(mode, seed, cruise=None):
                 else:
                     k = 2 * math.sin(a) / max(math.hypot(dx, dy), lookmin)
                     k = max(-kmax, min(kmax, k))
+                    tg = tgl if k > 0 else tgr
                     req = [v * (1 - k * W * tg / 2), v * (1 + k * W * tg / 2)]
                     peak = max(abs(req[0]), abs(req[1])); lim = maxspd - maxtrim
                     if peak > lim: req = [r_ * lim / peak for r_ in req]

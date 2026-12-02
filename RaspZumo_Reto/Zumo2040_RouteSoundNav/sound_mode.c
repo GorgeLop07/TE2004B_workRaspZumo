@@ -4,6 +4,7 @@
  * camera only corrects it when it is visible. The five sensors are read by core 1 (sampler.c). */
 #include "robot.h"
 #include <stdio.h>
+#include "monitor.h"
 #include "sampler.h"
 
 void sound_init(robot_t *r)
@@ -33,7 +34,7 @@ void sound_begin(robot_t *r)
     r->cam_have_last = r->pose_fresh;
     r->cam_last = r->pose.angle_ddeg * DDEG_TO_RAD;
     r->state = SOUND;
-    printf("SOUND mode (encoders + gray sensors, camera optional): calibration turn, 360 deg in place...\n");
+    log_printf("SOUND mode (encoders + gray sensors, camera optional): calibration turn, 360 deg in place...\n");
 }
 
 /* The camera, when visible, measures the real rotation during the turn and afterwards nudges the
@@ -86,26 +87,26 @@ static void spin_step(robot_t *r, uint32_t now_ms)
     }
     float offs[GRAY_SENSOR_COUNT], sgx = 0, sgy = 0, snr = 0;
     if (!spinscan_solve(&r->scan, GRAY_SENSOR_FORWARD_MM, GRAY_SENSOR_SPACING_MM, scale, offs, &sgx, &sgy, &snr)) {
-        printf("Calibration turn FAILED (rotated %.0f deg, %d samples). Press Z to repeat.\n", rot * 180.0f / PI_F, r->scan.n);
+        log_printf("Calibration turn FAILED (rotated %.0f deg, %d samples). Press Z to repeat.\n", rot * 180.0f / PI_F, r->scan.n);
         for (int j = 0; j < GRAY_SENSOR_COUNT; ++j) r->gray_off[j] = 0.0f;
     } else {
         for (int j = 0; j < GRAY_SENSOR_COUNT; ++j) r->gray_off[j] = offs[j];
-        printf("Calibration turn: %.0f deg by encoders%s; sensor offsets S1..S5 = %.0f %.0f %.0f %.0f %.0f us\n",
+        log_printf("Calibration turn: %.0f deg by encoders%s; sensor offsets S1..S5 = %.0f %.0f %.0f %.0f %.0f us\n",
                rot * 180.0f / PI_F, cam_ok ? "" : " (camera not available)", offs[0], offs[1], offs[2], offs[3], offs[4]);
         if (snr >= SOUND_SPIN_MIN_SNR) {
             r->sound_state.last_gx = sgx;
             r->sound_state.last_gy = sgy;
             r->sound_state.have_grad = true;
-            printf("  gradient |g|=%.2f us/mm, darker toward %.0f deg (0=+X, CCW), snr=%.1f. Waiting for a tone.\n",
+            log_printf("  gradient |g|=%.2f us/mm, darker toward %.0f deg (0=+X, CCW), snr=%.1f. Waiting for a tone.\n",
                    hypotf(sgx, sgy), atan2f(sgy, sgx) * 180.0f / PI_F, snr);
         } else {
-            printf("  gradient too weak in this turn (snr=%.1f): it will be found while moving. Waiting for a tone.\n", snr);
+            log_printf("  gradient too weak in this turn (snr=%.1f): it will be found while moving. Waiting for a tone.\n", snr);
         }
     }
     if (cam_ok) {
         r->track_pivot_mm /= scale;   /* the camera saw `scale` x the rotation the encoders reported */
         o->theta_rad = r->spin_theta0 + (o->theta_rad - r->spin_theta0) * scale;
-        printf("  odometry heading corrected with the camera: scale %.3f, effective pivot track %.1f mm\n", scale, r->track_pivot_mm);
+        log_printf("  odometry heading corrected with the camera: scale %.3f, effective pivot track %.1f mm\n", scale, r->track_pivot_mm);
     }
     grad_reset(&r->gray_window, SOUND_FIT_WINDOW);
     r->next_ctl_ms = now_ms + 500;   /* let the robot settle before moving */
@@ -156,7 +157,7 @@ static void listen_step(robot_t *r, uint32_t now_ms)
     }
     if (now_ms - r->last_print_ms >= 300) {
         r->last_print_ms = now_ms;
-        printf("SOUND %s%s odom=(%.0f,%.0f,%.0f deg) cam=%s gray=%.0f raw %u %u %u %u %u%s grad=%.4f spread=%.0f want=%.0f err=%.0f %s%s%s cmd=%ld,%ld\n",
+        log_printf("SOUND %s%s odom=(%.0f,%.0f,%.0f deg) cam=%s gray=%.0f raw %u %u %u %u %u%s grad=%.4f spread=%.0f want=%.0f err=%.0f %s%s%s cmd=%ld,%ld\n",
                r->audio_dir < 0 ? "WHITE" : r->audio_dir > 0 ? "BLACK" : "waiting-for-tone", arrived ? " ARRIVED" : "",
                o->x_mm, o->y_mm, fmodf(o->theta_rad * 180.0f / PI_F, 360.0f), r->pose_fresh ? "visible" : "covered",
                mean, (unsigned)g.us[0], (unsigned)g.us[1], (unsigned)g.us[2], (unsigned)g.us[3], (unsigned)g.us[4],

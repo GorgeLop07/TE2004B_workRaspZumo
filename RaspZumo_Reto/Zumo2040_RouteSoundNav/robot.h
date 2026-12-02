@@ -64,7 +64,8 @@ typedef struct {
     bool pivoting;
     int lap_cruise, lap_slow_r;         /* adjustable before a lap: + / - and [ / ] */
     float lap_k;
-    float turn_gain;                    /* ROUTE_TURN_GAIN, adjustable with < / > */
+    float turn_gain_left, turn_gain_right; /* ROUTE_TURN_GAIN_LEFT/RIGHT, adjustable with < / > */
+    int look_max;                       /* ROUTE_LOOKAHEAD_MAX_MM, adjustable with ( / ) */
     runlog_t runlog;
     absolute_time_t last_report;
     uint32_t last_log_ms, lap_start_ms;
@@ -123,6 +124,6 @@ void sound_step(robot_t *r);
 
 /* console.c */
 void console_poll(robot_t *r, bool *button_start);
-void console_status(robot_t *r);
+void console_publish_status(robot_t *r);   /* snapshot for the monitor task */
 
 #endif

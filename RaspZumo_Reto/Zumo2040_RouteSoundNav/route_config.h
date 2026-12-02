@@ -32,10 +32,13 @@
 #define ROUTE_ACCEL_PER_MM            5.0f
 #define ROUTE_END_SPEED               1000
 #define ROUTE_LOOKAHEAD_MIN_MM        80  /* pure-pursuit lookahead range     */
-#define ROUTE_LOOKAHEAD_MAX_MM        200
+#define ROUTE_LOOKAHEAD_MAX_MM        140  /* straight lookahead at cruise 5000 = 80 + 2 x (140 - 80) = 200 mm. Was 200 (320 mm):
+                                              straights drifted 30-40 mm. ( / ) adjust */
 #define ROUTE_TRACK_WIDTH_MM          98.0f /* distance between wheel centres  */
-#define ROUTE_TURN_GAIN               1.25f /* wheel speed difference x this: in curves the tracks gave only ~0.80 of the
-                                               commanded difference and ~0.77 of the curvature (laps of 2026-12-01). < / > adjust */
+#define ROUTE_TURN_GAIN_LEFT          0.90f /* wheel speed difference x this, left turns (CCW): measured 1.10-1.13 of the
+                                               commanded curvature (the stronger right motor is the outer one) */
+#define ROUTE_TURN_GAIN_RIGHT         1.22f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
+                                               Laps of 2026-12-01/02. < / > adjust both */
 #define ROUTE_SEARCH_WINDOW_PTS       40   /* forward search for closest point */
 #define ROUTE_LOST_DISTANCE_MM        350  /* farther than this from the path: stop */
 #define ROUTE_MAX_CURVATURE        0.030f /* 1/mm cap on commanded curvature (R >= 33 mm) */

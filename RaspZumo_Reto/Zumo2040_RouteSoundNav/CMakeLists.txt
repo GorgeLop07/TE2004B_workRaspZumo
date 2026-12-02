@@ -33,6 +33,14 @@ project(ZumoRouteFollower C CXX ASM)
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
+# FreeRTOS SMP kernel (same kernel as the TE2004B lab template, vendored in ../common)
+set(FREERTOS_KERNEL_PATH ${CMAKE_CURRENT_LIST_DIR}/../common/FreeRTOS-Kernel)
+set(FREERTOS_PORT GCC_RP2040 CACHE STRING "")
+set(FREERTOS_HEAP 4 CACHE STRING "")
+include(${FREERTOS_KERNEL_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
+add_library(freertos_config INTERFACE)
+target_include_directories(freertos_config INTERFACE ${CMAKE_CURRENT_LIST_DIR}/config)
+
 # Initialize the official Pololu repository as a submodule at
 # ./zumo-2040-robot, or point this cache variable at an existing checkout.
 set(ZUMO_ROBOT_LIBRARY_DIR
@@ -47,7 +55,7 @@ add_subdirectory("${ZUMO_ROBOT_LIBRARY_DIR}" pololu_zumo_2040_robot)
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(ZumoRouteFollower route_follower.c lap.c sound_mode.c console.c drive.c sampler.c perf.c
+add_executable(ZumoRouteFollower route_follower.c can_task.c monitor.c lap.c sound_mode.c console.c drive.c sampler.c perf.c
         path.c graylevel.c gradient.c soundnav.c odometry.c pose_est.c spinscan.c mcp2515.c encoders.c)
 pico_generate_pio_header(ZumoRouteFollower
         ${CMAKE_CURRENT_LIST_DIR}/quadrature_encoder.pio)
@@ -67,11 +75,14 @@ target_link_libraries(ZumoRouteFollower
         hardware_pio
         hardware_spi
         pico_multicore
-        pololu_zumo_2040_robot)
+        pololu_zumo_2040_robot
+        FreeRTOS-Kernel
+        FreeRTOS-Kernel-Heap4)
 
 # Add the standard include files to the build
 target_include_directories(ZumoRouteFollower PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
+        ${CMAKE_CURRENT_LIST_DIR}/config
         ${CMAKE_CURRENT_LIST_DIR}/../common/can_protocol
 )
 
