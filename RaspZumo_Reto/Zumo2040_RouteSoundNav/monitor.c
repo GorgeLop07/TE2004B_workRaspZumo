@@ -10,6 +10,7 @@
 #include "can_task.h"
 #include "sampler.h"
 #include "perf.h"
+#include "flightlog.h"
 
 #define LOG_LINE      320
 #define LOG_DEPTH     12
@@ -94,7 +95,7 @@ void monitor_task(void *params)
     while (true) {
         TickType_t now = xTaskGetTickCount();
         TickType_t wait = (int32_t)(next - now) > 0 ? next - now : 0;
-        if (xQueueReceive(log_queue, line, wait) == pdTRUE) { fputs(line, stdout); continue; }
+        if (xQueueReceive(log_queue, line, wait) == pdTRUE) { fputs(line, stdout); flight_text_add(line); continue; }
 
         next += pdMS_TO_TICKS(1000);                          /* one status line per second */
         float c0, c1, idle;
@@ -117,6 +118,7 @@ void monitor_task(void *params)
                    (unsigned long)log_dropped, s.stop_reason);
         if (d.frames == 0)
             printf("  No CAN frames at all: check MCP2515 wiring, CANH/CANL, 500 kbps, and that the Pico 2 W is on.\n");
+        if (flight_dump_requested()) flight_dump();
         if (xSemaphoreTake(table_request, 0) == pdTRUE || (boot_table > 0 && --boot_table == 0))
             print_table();
     }

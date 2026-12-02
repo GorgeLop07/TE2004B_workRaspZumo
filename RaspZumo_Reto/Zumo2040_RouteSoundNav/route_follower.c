@@ -34,6 +34,7 @@
 #include "survey.h"
 #include "gyro.h"
 #include "locate_task.h"
+#include "flightlog.h"
 
 #define PRIO_CAN      (tskIDLE_PRIORITY + 5)
 #define PRIO_CONTROL  (tskIDLE_PRIORITY + 4)
@@ -80,6 +81,38 @@ static void poll_gyro(robot_t *r)
     if (!still) r->still_since_ms = now_ms;
     else if (now_ms - r->still_since_ms > GYRO_STILL_MS) r->gyro_bias_dps += 0.02f * (z - r->gyro_bias_dps);
     r->gyro_dth = (z - r->gyro_bias_dps) * dt * (PI_F / 180.0f);
+}
+
+/* Flight recorder: one track record every FLIGHT_TRACK_MS while the robot is doing something. */
+static void flight_tick(robot_t *r)
+{
+    static uint32_t last_ms;
+    uint32_t now_ms = to_ms_since_boot(r->now);
+    if (r->state != RUNNING && r->state != PAUSED_DATA_LOSS && r->state != SOUND) return;
+    if (now_ms - last_ms < FLIGHT_TRACK_MS) return;
+    last_ms = now_ms;
+    float x, y, th;
+    robot_pose(r, &x, &y, &th);
+    int32_t age = (int32_t)(now_ms - r->last_cam_ms) + r->last_age_ms;
+    gray_sample_t g;
+    float gray = 0.0f;
+    if (sampler_latest(&g)) {
+        for (int j = 0; j < GRAY_SENSOR_COUNT; ++j) gray += (float)g.us[j];
+        gray /= GRAY_SENSOR_COUNT;
+    }
+    flight_rec_t rec = {
+        .t_ms = now_ms, .x = (int16_t)lroundf(x), .y = (int16_t)lroundf(y),
+        .th_ddeg = (int16_t)lroundf(wrap_rad(th) * (1800.0f / PI_F)),
+        .cam_x = r->pose.x_mm, .cam_y = r->pose.y_mm, .cam_th_ddeg = r->pose.angle_ddeg,
+        .cam_age_ms = (r->last_cam_ms == 0 || age < 0 || age > 65534) ? 65535 : (uint16_t)age,
+        .spread_mm = r->blind && r->loc.valid ? (uint16_t)fminf(r->loc.spread_mm, 65535.0f) : 0,
+        .gray_us = (uint16_t)lroundf(gray), .state = (uint8_t)r->state,
+        .flags = (r->blind ? FLIGHT_F_BLIND : 0) | (r->blind_gray ? FLIGHT_F_GRAYMAP : 0) |
+                 (r->state != SOUND && r->phase == PHASE_CENTER ? FLIGHT_F_CENTRE : 0) |
+                 (r->state == SOUND && r->nav.active ? FLIGHT_F_NAV : 0) |
+                 (r->nav_field == 1 ? FLIGHT_F_WHITE : 0),
+    };
+    flight_track_add(&rec);
 }
 
 /* Blind mode: hand this pass's motion to the Locate task (core 1) and take its newest estimate. */
@@ -193,6 +226,7 @@ static void control_task(void *params)
         sound_step(r);
         graymap_step(r);
         blind_report(r);
+        flight_tick(r);
         if (r->state == DONE) drive_stop(&r->drive);
         console_publish_status(r);
         beep_update(to_ms_since_boot(r->now));
@@ -270,6 +304,7 @@ int main(void)
     locate_init();
     can_task_init();
     monitor_init();
+    flight_init();
     create_task(can_task,     "Can",     768,  PRIO_CAN,     CORE0);
     create_task(control_task, "Control", 2048, PRIO_CONTROL, CORE0);
     create_task(gray_task,    "Gray",    512,  PRIO_GRAY,    CORE1);

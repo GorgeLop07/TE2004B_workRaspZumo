@@ -326,6 +326,7 @@ void blind_set(robot_t *r, bool on, bool use_gray, bool from_estimate)
         log_printf("BLIND mode OFF: back to camera + encoders.\n");
     }
     r->blind = c.active;
+    r->blind_gray = c.active && use_gray;
     xQueueOverwrite(loc_cmd_mailbox, &c);
 }
 

@@ -9,6 +9,7 @@
 #include "can_task.h"
 #include "monitor.h"
 #include "survey.h"
+#include "flightlog.h"
 
 const char *state_name(route_state_t s)
 {
@@ -30,6 +31,7 @@ static void print_help(void)
            "      0 / 1 / 2 record the gray centre / white / black target at the robot's camera pose (robot still on the spot) |\n"
            "      [ / ] faster / slower curves (slow-down radius) | < / > turn gain | ( / ) straight lookahead | { / } ramps |\n"
            "      R read the gray sensors | Z calibration turn again | X stop | D dump lap log | C test CAN TX |\n"
+           "      F dump the flight recorder (whole run: events + track every 250 ms, no cable needed) |\n"
            "      T task table (core, priority, CPU %%, stack) | V survey mode (A saves a point) | U undo point | S dump points | H help\n");
 }
 
@@ -120,6 +122,7 @@ void console_poll(robot_t *r, bool *button_start)
     case 'z': if (r->state == SOUND) { r->begin_sound = r->spin_request = true; printf("New calibration turn requested.\n"); } break;
     case 'g':
         if (r->state == CAN_MONITOR || r->state == DONE || r->state == SOUND) {
+            flight_reset();          /* a run that starts with the trip to the centre */
             r->transfer_request = true;
             printf("Go to gray centre requested.\n");
         }
@@ -138,6 +141,7 @@ void console_poll(robot_t *r, bool *button_start)
         break;
     case 'c': if (r->state == CAN_MONITOR) can_test_tx(); break;
     case 't': monitor_request_table(); break;
+    case 'f': if (!lap_busy) flight_request_dump(); break;
     case 'v': survey_toggle(r); break;
     case 'u': survey_undo(); break;
     case 's': if (!lap_busy) survey_dump(); break;

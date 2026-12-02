@@ -106,6 +106,7 @@ typedef struct {
 
     /* camera-less localization (key L): encoders + gyro + gray map, particle filter on core 1 */
     bool blind;                         /* goto steers on the filter, the camera is only logged */
+    bool blind_gray;                    /* ... and the filter uses the gray map */
     loc_pose_t loc;                     /* newest estimate from the Locate task */
     bool gyro_ok;
     float gyro_bias_dps, gyro_dth;      /* bias, heading change in this control pass (rad) */

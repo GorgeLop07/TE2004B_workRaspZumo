@@ -233,6 +233,7 @@ Teclas útiles:
 | `G` | Ir al centro gris |
 | `W` / `K` | Simular tono blanco / negro |
 | `0` / `1` / `2` | Grabar el centro / punto blanco / punto negro en la pose actual |
+| `F` | Descargar el registrador interno: toda la corrida (eventos + trayectoria cada 250 ms), sin cable durante la prueba. Analizar con `host_test/analyze_flight.py captura.txt salida.png` |
 | `T` | Tabla de tareas |
 | `H` | Ayuda |
 

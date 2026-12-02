@@ -5,6 +5,7 @@
 #include "motors.h"
 #include "beep.h"
 #include "survey_route.h"
+#include "flightlog.h"
 
 const pose_est_params_t lap_est_params = {
     .mm_per_tick = ROUTE_EST_MM_PER_TICK, .track_drive_mm = ROUTE_EST_TRACK_MM,
@@ -81,6 +82,7 @@ void lap_request_start(robot_t *r)
     if (!build_lap(r)) { beep(BEEP_REFUSED); log_printf("Path rebuild failed.\n"); return; }
     beep(BEEP_START);
     blind_set(r, false, false, false);   /* the lap and the trip to the centre use the camera */
+    flight_reset();                      /* the recorder keeps this run */
     r->phase = PHASE_LAP;
     r->ap = &r->path;
     r->path_idx = 0;
