@@ -72,6 +72,7 @@ void sound_begin(robot_t *r)
     if (GRAY_NAV_GOTO && !r->spin_request) {
         r->state = SOUND;
         r->sound_phase = SND_LISTEN;
+        if (GRAY_AUTO_BLIND) blind_set(r, true, GRAY_AUTO_BLIND == 2, true);   /* lap -> centre -> blind by itself */
         log_printf("SOUND mode: waiting for a tone. 1000 Hz -> WHITE (%.0f,%.0f), 1300 Hz -> BLACK (%.0f,%.0f). Keys W / K simulate them.\n",
                    r->gray_target[1][0], r->gray_target[1][1], r->gray_target[2][0], r->gray_target[2][1]);
         return;
@@ -298,13 +299,19 @@ static void target_step(robot_t *r, uint32_t now_ms)
 }
 
 /* ---- Camera-less localization (key L) ---- */
-void blind_toggle(robot_t *r, bool use_gray)
+void blind_set(robot_t *r, bool on, bool use_gray, bool from_estimate)
 {
-    loc_cmd_t c = { .active = !r->blind, .use_gray = use_gray };
+    if (on == r->blind) return;
+    loc_cmd_t c = { .active = on, .use_gray = use_gray };
+    const char *from = "the camera pose";
     if (c.active) {
-        if (r->pose_fresh) {      /* the camera is used ONCE, to know where the robot starts */
+        if (from_estimate && r->est.valid) {   /* after the trip to the centre: camera + encoder estimate */
+            pose_est_get(&r->est, &c.x, &c.y, &c.th);
+            from = "the pose estimate";
+        } else if (r->pose_fresh) {  /* the camera is used ONCE, to know where the robot starts */
             c.x = r->pose.x_mm; c.y = r->pose.y_mm; c.th = r->pose.angle_ddeg * DDEG_TO_RAD;
         } else {                  /* no camera at all: the robot must be on the known start spot */
+            from = "the start spot";
             c.x = LOC_START_X_MM; c.y = LOC_START_Y_MM; c.th = LOC_START_DEG * (PI_F / 180.0f);
         }
         c.sigma_xy = LOC_START_SIGMA_MM;
@@ -313,13 +320,18 @@ void blind_toggle(robot_t *r, bool use_gray)
         r->gyro_total_rad = r->odo_total_rad = 0.0f;
         log_printf("BLIND mode ON: pose from encoders + %s%s only, starting at %s (%.0f,%.0f,%.0f deg). "
                    "The camera is only logged for comparison. L again to turn it off.\n",
-                   r->gyro_ok ? "gyro" : "encoder heading", use_gray ? " + gray map" : " (gray map OFF)", r->pose_fresh ? "the camera pose" : "the start spot",
+                   r->gyro_ok ? "gyro" : "encoder heading", use_gray ? " + gray map" : " (gray map OFF)", from,
                    c.x, c.y, c.th * (180.0f / PI_F));
     } else {
         log_printf("BLIND mode OFF: back to camera + encoders.\n");
     }
     r->blind = c.active;
     xQueueOverwrite(loc_cmd_mailbox, &c);
+}
+
+void blind_toggle(robot_t *r, bool use_gray)
+{
+    blind_set(r, !r->blind, use_gray, false);
 }
 
 /* Blind mode: every 500 ms, the filter estimate against the camera (ground truth, not used). */

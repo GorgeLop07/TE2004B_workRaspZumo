@@ -134,6 +134,11 @@ Así funciona la secuencia completa con todo junto:
    lugar si el punto le queda a más de 60°, luego avanza en arco hacia él y frena al acercarse. Usa el mismo
    estimador de pose que la vuelta. Como ya no sigue una ruta, no existe el paro `too far from path` en este tramo.
 2. **Llega al centro** (a menos de 50 mm) y entra a `sound_begin` (`sound_mode.c`).
+   Ahí **se pasa solo al modo ciego con mapa** (`GRAY_AUTO_BLIND 2`): el filtro de partículas de la tarea `Locate`
+   arranca desde la pose estimada en el centro y, desde ese momento, el robot se ubica con encoders + giroscopio +
+   mapa de gris. La cámara queda solo registrada para medir el error (líneas `LOC`). Con `GRAY_AUTO_BLIND 1` usa
+   encoders + giroscopio sin el mapa; con `0` se queda con la cámara. La vuelta y el traslado al centro siempre usan
+   la cámara: al arrancar la vuelta o el traslado se apaga el modo ciego.
 
 ### Modo por puntos (`GRAY_NAV_GOTO 1`, el que está activo)
 

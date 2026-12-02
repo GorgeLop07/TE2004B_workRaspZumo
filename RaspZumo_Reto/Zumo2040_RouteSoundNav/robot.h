@@ -173,6 +173,7 @@ void graymap_step(robot_t *r);             /* MAPPING: drive the zigzag and stor
 void graymap_dump(void);                   /* key J: samples as CSV */
 void graymap_resume(robot_t *r);           /* key N: go on from where the survey stopped */
 void blind_toggle(robot_t *r, bool use_gray); /* keys L / O: camera-less localization on / off */
+void blind_set(robot_t *r, bool on, bool use_gray, bool from_estimate); /* from_estimate: start from the pose estimate */
 void blind_report(robot_t *r);             /* blind mode: estimate vs camera every 500 ms */
 
 /* console.c */

@@ -80,6 +80,7 @@ void lap_request_start(robot_t *r)
     r->lap_k = (float)r->lap_cruise / ROUTE_SPEED_REF;
     if (!build_lap(r)) { beep(BEEP_REFUSED); log_printf("Path rebuild failed.\n"); return; }
     beep(BEEP_START);
+    blind_set(r, false, false, false);   /* the lap and the trip to the centre use the camera */
     r->phase = PHASE_LAP;
     r->ap = &r->path;
     r->path_idx = 0;
@@ -305,6 +306,7 @@ void transfer_step(robot_t *r)
         if (r->state == RUNNING) r->state = DONE;
         return;
     }
+    blind_set(r, false, false, false);   /* the trip to the centre uses the camera; blind starts there */
     float x, y, th;
     pose_est_get(&r->est, &x, &y, &th);
     float cx = r->gray_target[0][0], cy = r->gray_target[0][1];

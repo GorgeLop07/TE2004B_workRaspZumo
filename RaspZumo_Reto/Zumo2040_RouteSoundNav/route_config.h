@@ -107,6 +107,9 @@
  * at ~42 us up to ~700 mm from the white corner and only then rises. Targets 50 mm inside those corners.
  * Keys 1 / 2 re-record them; GRAY_*_REF_US is the mean reading there (0 = not measured). */
 #define GRAY_NAV_GOTO                  1   /* 1: tones drive to these points. 0: gradient following (soundnav.c) */
+#define GRAY_AUTO_BLIND                2   /* on reaching the gray centre after the lap, switch to camera-less mode by
+                                              itself, starting from the pose estimate: 0 off (keys only), 1 encoders +
+                                              gyro (like key L), 2 + gray map in the filter (like key O) */
 #define GRAY_WHITE_X_MM              490
 #define GRAY_WHITE_Y_MM            -1060
 #define GRAY_WHITE_REF_US             42
