@@ -1,0 +1,39 @@
+REPORTE DE DISENO  Fs=8000 Hz
+Tonos: 1000.0 1300.0 Hz  (separacion minima 300.0 Hz)
+
+== FIR multibanda (Hamming) ==
+ M=256  taps=257  banda de paso = tono +/- 50 Hz
+ Ancho de transicion Hamming  df ~ 3.3 Fs/M = 103.1 Hz
+ Retardo de grupo tau = M/(2 Fs) = 16.00 ms (128 muestras)
+ Banda 0: ganancia sin normalizar en el centro = 0.9912 (se divide entre ella)
+ Banda 1: ganancia sin normalizar en el centro = 0.9916 (se divide entre ella)
+ Brecha entre bordes de banda g = sep - 2B = 300 - 100 = 200 Hz
+ (a) necesaria  df <= g    =>  M >= 3.3*Fs/g   = 132   (las transiciones no se traslapan)
+ (b) deseada    df <= g/2  =>  M >= 6.6*Fs/g   = 264   (queda una banda de rechazo real de >= g/2)
+ Elegido M = 256: df = 103.1 Hz ; rechazo pleno desde 101.6 Hz de cada tono
+
+== Banco IIR (Butterworth N=2 -> pasabanda, bilineal con prewarping) ==
+
+-- Tono 1000.0 Hz, BW(-3dB)=100 Hz --
+ Prewarp: Omega1=6262.279  Omega2=6998.544 rad/s ; B=736.264 ; Omega_0,k = sqrt(Omega1 Omega2) = 6620.184 rad/s
+ Centro digital real 2 atan(Omega0 Ts/2) = 999.017 Hz (tono 1000.0 Hz)
+ Polo prototipo LP  p = -0.707107 +0.707107j
+ Polo prototipo LP  p = -0.707107 -0.707107j
+ Polo z = +0.707652 -0.668334j  |z|=0.973366
+ Polo z = +0.668389 +0.705530j  |z|=0.971862
+ Biquad 0: b=[0.03821409 0.00000000 -0.03821409]  a=[1 -1.41530480 0.94744168]
+ Biquad 1: b=[0.03821409 0.00000000 -0.03821409]  a=[1 -1.33677862 0.94451654]
+ Radio maximo de polos = 0.973366  (ESTABLE)
+
+-- Tono 1300.0 Hz, BW(-3dB)=100 Hz --
+ Prewarp: Omega1=8552.178  Omega2=9377.762 rad/s ; B=825.584 ; Omega_0,k = sqrt(Omega1 Omega2) = 8955.462 rad/s
+ Centro digital real 2 atan(Omega0 Ts/2) = 1299.398 Hz (tono 1300.0 Hz)
+ Polo prototipo LP  p = -0.707107 +0.707107j
+ Polo prototipo LP  p = -0.707107 -0.707107j
+ Polo z = +0.531678 -0.814980j  |z|=0.973075
+ Polo z = +0.485113 +0.842465j  |z|=0.972154
+ Biquad 0: b=[0.03821409 0.00000000 -0.03821409]  a=[1 -1.06335601 0.94687424]
+ Biquad 1: b=[0.03821409 0.00000000 -0.03821409]  a=[1 -0.97022601 0.94508257]
+ Radio maximo de polos = 0.973075  (ESTABLE)
+
+Estabilidad global: TODOS los polos dentro del circulo unitario

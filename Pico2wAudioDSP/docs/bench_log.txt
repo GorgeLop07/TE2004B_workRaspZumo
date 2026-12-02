@@ -1,70 +1,93 @@
 NoiseX-92 factory1.wav  19980 Hz -> 8000 Hz, 235.2 s
 NoiseX-92 volvo.wav     19980 Hz -> 8000 Hz, 235.2 s
 
-=== Perfilado espectral (tono 700 Hz, SNR de entrada 0 dB, AWGN + factory1 + volvo) ===
-SNR de banda ancha a la entrada del filtro: +0.23 dB
-FIR  SNR de salida +15.05 dB  -> ganancia de SNR +14.82 dB ; ganancia del tono +0.01 dB
-IIR  SNR de salida +13.28 dB  -> ganancia de SNR +13.05 dB ; ganancia del tono -0.17 dB
+=== Perfilado espectral (tono 1000 Hz, SNR de entrada 0 dB, AWGN + factory1 + volvo) ===
+SNR de banda ancha a la entrada del filtro: +0.22 dB
+FIR  SNR de salida +16.30 dB  -> ganancia de SNR +16.08 dB ; ganancia del tono +0.01 dB
+IIR  SNR de salida +14.53 dB  -> ganancia de SNR +14.31 dB ; ganancia del tono -0.20 dB
 Atenuacion del ruido (PSD media del ruido solo, entrada -> salida):
-  100-600 Hz (bajas, motores)    FIR   55.9 dB   IIR   26.9 dB
-  800-900 Hz (entre tonos)       FIR   56.5 dB   IIR   12.8 dB
-  1150-3900 Hz (altas)           FIR   63.2 dB   IIR   32.6 dB
+  100-600 Hz (bajas, motores)    FIR   68.7 dB   IIR   48.5 dB
+  1100-1200 Hz (entre tonos)     FIR   56.6 dB   IIR   12.9 dB
+  1150-3900 Hz (altas)           FIR   60.7 dB   IIR   33.0 dB
 Componentes espectrales dominantes fuera de banda (mezcla, relativo al pico del tono, a mas de 100 Hz de ambos tonos de comando):
-  sin filtro pico fuera de banda a   19.5 Hz :  -12.6 dB respecto al tono
-  FIR        pico fuera de banda a   27.3 Hz :  -71.5 dB respecto al tono
-  IIR        pico fuera de banda a  800.8 Hz :  -37.4 dB respecto al tono
+  sin filtro pico fuera de banda a   19.5 Hz :  -12.8 dB respecto al tono
+  FIR        pico fuera de banda a  898.4 Hz :  -76.0 dB respecto al tono
+  IIR        pico fuera de banda a 1101.6 Hz :  -40.5 dB respecto al tono
 Distorsion armonica (tono solo, 2do y 3er armonico respecto al fundamental):
-  sin filtro 2f:  -102.7 dBc   3f:   -79.2 dBc
-  FIR        2f:  -140.2 dBc   3f:  -140.6 dBc
-  IIR        2f:  -134.1 dBc   3f:  -126.4 dBc
+  sin filtro 2f:   -61.3 dBc   3f:   -65.9 dBc
+  FIR        2f:  -121.7 dBc   3f:  -133.2 dBc
+  IIR        2f:  -102.2 dBc   3f:  -127.0 dBc
+
+=== Barrido de SNR: salida de cada cadena (tono de campo 1, 30 s de ruido; acierto por bloque en ambos campos) ===
+
+Escenario AWGN
+  SNR_in | sin filtro: SNRout / hit%    | FIR: SNRout / gan.tono / hit% | IIR: SNRout / gan.tono / hit%
+     -5  |  -5.01 dB /  99.8%          |  +9.19 dB / +0.01 dB / 100.0% |  +7.46 dB / -0.20 dB /  99.7%
+     +0  |  +0.03 dB / 100.0%          | +14.07 dB / +0.01 dB / 100.0% | +12.37 dB / -0.20 dB / 100.0%
+     +5  |  +4.99 dB / 100.0%          | +19.12 dB / +0.01 dB / 100.0% | +17.38 dB / -0.20 dB / 100.0%
+    +10  | +10.01 dB / 100.0%          | +24.11 dB / +0.01 dB / 100.0% | +22.39 dB / -0.20 dB / 100.0%
+
+Escenario AWGN+NoiseX
+  SNR_in | sin filtro: SNRout / hit%    | FIR: SNRout / gan.tono / hit% | IIR: SNRout / gan.tono / hit%
+     -5  |  -4.84 dB / 100.0%          | +11.72 dB / +0.01 dB / 100.0% | +10.02 dB / -0.20 dB / 100.0%
+     +0  |  +0.01 dB / 100.0%          | +16.43 dB / +0.01 dB / 100.0% | +14.72 dB / -0.20 dB / 100.0%
+     +5  |  +5.64 dB / 100.0%          | +21.68 dB / +0.01 dB / 100.0% | +19.93 dB / -0.20 dB / 100.0%
+    +10  | +10.89 dB / 100.0%          | +27.21 dB / +0.01 dB / 100.0% | +25.49 dB / -0.20 dB / 100.0%
+
+Escenario NoiseX
+  SNR_in | sin filtro: SNRout / hit%    | FIR: SNRout / gan.tono / hit% | IIR: SNRout / gan.tono / hit%
+     -5  |  -3.72 dB / 100.0%          | +14.96 dB / +0.01 dB / 100.0% | +13.24 dB / -0.20 dB / 100.0%
+     +0  |  +0.28 dB / 100.0%          | +18.13 dB / +0.01 dB / 100.0% | +16.44 dB / -0.20 dB / 100.0%
+     +5  |  +6.27 dB / 100.0%          | +25.54 dB / +0.01 dB / 100.0% | +23.79 dB / -0.20 dB / 100.0%
+    +10  | +11.28 dB / 100.0%          | +30.38 dB / +0.01 dB / 100.0% | +28.72 dB / -0.20 dB / 100.0%
 
 === Curva de estres: tasa de acierto (200 pruebas por punto, tono de 1 s, ruido ambiente RMS=0.10) ===
 
-Escenario AWGN   umbrales calibrados (A700/A1000):  sin_filtro=0.0487/0.0462  FIR=0.0426/0.0478  IIR=0.0469/0.0464
+Escenario AWGN   umbrales calibrados (A1000/A1300 Hz):  sin_filtro=0.0462/0.0527  FIR=0.0470/0.0536  IIR=0.0457/0.0518
   SNR[dB] | sin_filtro ok% wrong%| FIR        ok% wrong%| IIR        ok% wrong%|
      +10  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
       +5  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
       +0  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
       -5  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
-      -8  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
-     -10  |             31.0   0.0 |             42.5   0.0 |             25.5   0.0 |
-     -12  |              1.0   0.0 |              0.5   0.0 |              0.0   0.0 |
+      -8  |             96.0   0.0 |             95.5   0.0 |             93.0   0.0 |
+     -10  |             22.0   0.0 |             18.0   0.0 |             19.5   0.0 |
+     -12  |              0.5   0.0 |              0.5   0.0 |              0.5   0.0 |
      -15  |              0.0   0.0 |              0.0   0.0 |              0.0   0.0 |
-  Falsas alarmas (solo ruido, 132 s):  sin_filtro=0 (0.0/h)  FIR=0 (0.0/h)  IIR=0 (0.0/h)
+  Falsas alarmas (solo ruido, 106 s):  sin_filtro=0 (0.0/h)  FIR=0 (0.0/h)  IIR=0 (0.0/h)
   Dos tonos de igual amplitud (debe rechazar): comandos aceptados de 200:  sin_filtro=0  FIR=0  IIR=0
 
-Escenario AWGN+NoiseX   umbrales calibrados (A700/A1000):  sin_filtro=0.0493/0.0402  FIR=0.0418/0.0422  IIR=0.0478/0.0397
+Escenario AWGN+NoiseX   umbrales calibrados (A1000/A1300 Hz):  sin_filtro=0.0483/0.0377  FIR=0.0372/0.0395  IIR=0.0429/0.0361
   SNR[dB] | sin_filtro ok% wrong%| FIR        ok% wrong%| IIR        ok% wrong%|
      +10  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
       +5  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
       +0  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
       -5  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
-      -8  |             99.5   0.0 |            100.0   0.0 |             99.5   0.0 |
-     -10  |             48.5   0.0 |             72.0   0.0 |             41.5   0.0 |
-     -12  |              1.0   0.0 |              2.0   0.0 |              1.5   0.0 |
+      -8  |            100.0   0.0 |             99.0   0.0 |            100.0   0.0 |
+     -10  |             47.5   0.0 |             81.5   0.0 |             62.0   0.0 |
+     -12  |              1.0   0.0 |              5.5   0.0 |              1.5   0.0 |
      -15  |              0.0   0.0 |              0.0   0.0 |              0.0   0.0 |
-  Falsas alarmas (solo ruido, 132 s):  sin_filtro=0 (0.0/h)  FIR=0 (0.0/h)  IIR=0 (0.0/h)
+  Falsas alarmas (solo ruido, 106 s):  sin_filtro=0 (0.0/h)  FIR=0 (0.0/h)  IIR=0 (0.0/h)
   Dos tonos de igual amplitud (debe rechazar): comandos aceptados de 200:  sin_filtro=0  FIR=0  IIR=0
 
-Escenario NoiseX   umbrales calibrados (A700/A1000):  sin_filtro=0.0264/0.0213  FIR=0.0229/0.0172  IIR=0.0249/0.0215
+Escenario NoiseX   umbrales calibrados (A1000/A1300 Hz):  sin_filtro=0.0183/0.0200  FIR=0.0194/0.0254  IIR=0.0185/0.0190
   SNR[dB] | sin_filtro ok% wrong%| FIR        ok% wrong%| IIR        ok% wrong%|
      +10  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
       +5  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
       +0  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
       -5  |            100.0   0.0 |            100.0   0.0 |            100.0   0.0 |
-      -8  |            100.0   0.0 |            100.0   0.0 |             99.5   0.0 |
-     -10  |             88.5   0.0 |             91.0   0.0 |             85.5   0.0 |
-     -12  |             37.0   0.0 |             35.0   0.0 |             32.0   0.0 |
-     -15  |              0.0   0.0 |              0.0   0.0 |              0.0   0.0 |
-  Falsas alarmas (solo ruido, 132 s):  sin_filtro=0 (0.0/h)  FIR=0 (0.0/h)  IIR=0 (0.0/h)
+      -8  |             99.5   0.0 |            100.0   0.0 |             99.0   0.0 |
+     -10  |             88.5   0.0 |             85.0   0.0 |             80.5   0.0 |
+     -12  |             36.0   0.0 |             39.5   0.0 |             31.5   0.0 |
+     -15  |              1.0   0.0 |              0.0   0.0 |              0.5   0.0 |
+  Falsas alarmas (solo ruido, 106 s):  sin_filtro=0 (0.0/h)  FIR=0 (0.0/h)  IIR=0 (0.0/h)
   Dos tonos de igual amplitud (debe rechazar): comandos aceptados de 200:  sin_filtro=0  FIR=0  IIR=0
 
 === Benchmark en la PC (x86, -O2). La Pico 2 W se mide con el comando 'b' del firmware ===
 Bloque                       ns/muestra MAC/muestra   RAM estado
-bloqueo DC                          4.0        1.0         8 B
-FIR multibanda (M=256)            203.4      257.0      1032 B
-banco IIR (2x2 biquads)             6.1       20.0        32 B
-tuberia completa                  220.8      287.0      1176 B
-Coeficientes en flash: FIR 1028 B, IIR 80 B, ventana Hann 1600 B
+bloqueo DC                          6.1        1.0         8 B
+FIR multibanda (M=256)            311.2      257.0      1032 B
+banco IIR (2x2 biquads)             9.5       20.0        32 B
+tuberia completa                  339.8      287.0      1264 B
+Coeficientes en flash: FIR 1028 B, IIR 80 B, ventana Hann 1280 B
 
 Listo. CSVs en out/

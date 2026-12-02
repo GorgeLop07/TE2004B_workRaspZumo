@@ -1,0 +1,17 @@
+
+=== Perfilado espectral (tono 1000 Hz, SNR de entrada 0 dB, AWGN + factory1 + volvo) ===
+SNR de banda ancha a la entrada del filtro: +0.22 dB
+FIR  SNR de salida +16.30 dB  -> ganancia de SNR +16.08 dB ; ganancia del tono +0.01 dB
+IIR  SNR de salida +14.53 dB  -> ganancia de SNR +14.31 dB ; ganancia del tono -0.20 dB
+Atenuacion del ruido (PSD media del ruido solo, entrada -> salida):
+  100-600 Hz (bajas, motores)    FIR   68.7 dB   IIR   48.5 dB
+  1100-1200 Hz (entre tonos)     FIR   56.6 dB   IIR   12.9 dB
+  1150-3900 Hz (altas)           FIR   60.7 dB   IIR   33.0 dB
+Componentes espectrales dominantes fuera de banda (mezcla, relativo al pico del tono, a mas de 100 Hz de ambos tonos de comando):
+  sin filtro pico fuera de banda a   19.5 Hz :  -12.8 dB respecto al tono
+  FIR        pico fuera de banda a  898.4 Hz :  -76.0 dB respecto al tono
+  IIR        pico fuera de banda a 1101.6 Hz :  -40.5 dB respecto al tono
+Distorsion armonica (tono solo, 2do y 3er armonico respecto al fundamental):
+  sin filtro 2f:   -61.3 dBc   3f:   -65.9 dBc
+  FIR        2f:  -121.7 dBc   3f:  -133.2 dBc
+  IIR        2f:  -102.2 dBc   3f:  -127.0 dBc

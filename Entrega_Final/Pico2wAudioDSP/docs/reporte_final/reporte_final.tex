@@ -1,0 +1,91 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.85in,top=0.8in,bottom=0.8in]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\definecolor{azul}{RGB}{23,63,115}
+\hypersetup{colorlinks=true,linkcolor=azul,urlcolor=azul}
+\titleformat{\section}{\large\bfseries\color{azul}}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small TE2004B -- Módulo de Procesamiento Digital de Señales}
+\rhead{\small Reporte final: Pico2wAudioDSP}
+\cfoot{\thepage}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=1.2em}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.2cm}
+{\large\bfseries Instituto Tecnológico y de Estudios Superiores de Monterrey\\[2pt] Campus Monterrey}\\[1.2cm]
+\includegraphics[height=3cm]{logo_tec.png}\\[1.8cm]
+{\Huge\bfseries\color{azul} Reporte final del Módulo DSP}\\[10pt]
+{\Large Detección de Tonos de Comando con Filtros FIR e IIR\\[2pt] en Ruido Hostil}\\[8pt]
+{\large Pico2wAudioDSP -- Etapa Final}\\[1.8cm]
+{\large\bfseries Equipo}\\[6pt]
+Jorge Luis López García -- A01247379\\
+Diego Armando Fondón Gómez -- A01199394\\
+Fernando Gutiérrez Karam -- A01736022\\
+Erik Sebastián Arratia Rodríguez -- A01234868\\
+Emiliano Méndez Jiménez -- A01384447\\[1.5cm]
+TE2004B -- Diseño de sistemas embebidos avanzados\\[4pt]
+Profesor Alfredo Esquivel Jaramillo\\[4pt]
+{\bfseries Grupo 601}\\[1.5cm]
+\today
+\end{titlepage}
+
+\section*{1. Del Avance 1 a la versión final}
+El \textbf{Avance 1} dejó la adquisición determinista (ADC en GP26, DMA, $F_s=8$ kHz), el algoritmo de Goertzel (Programa 8.20 de Tan y Jiang), la FFT de 1024 puntos y un detector con umbral calibrado. La \textbf{versión final} agrega lo que faltaba de REQ-AUD-03 a 06 y 08 a 10: inyección de AWGN y de dos archivos de NoiseX-92 (\texttt{factory1}, \texttt{volvo}), el \textbf{FIR multibanda} (ventana Hamming, $M=256$, bandas de $\pm50$ Hz alrededor de 1000 y 1300 Hz), el \textbf{banco IIR} (prototipo analógico Butterworth pasa-bajas de orden $N=2$ transformado a pasa-banda y discretizado con la bilineal con pre-alabeo, 2 biquads por tono en paralelo), la validación de magnitud, duración (4 bloques de 40 ms) y ambigüedad, y el envío del campo ganador por CAN (ID \texttt{0x102}). Los coeficientes se calculan con las ecuaciones explícitas (\texttt{dsp/dsp\_design.hpp}), sin funciones de diseño automático, y el \emph{mismo} \texttt{dsp/dsp\_runtime.c} corre en la Pico 2 W y en el banco de pruebas de la PC. Los tonos están separados 300 Hz ($\ge150$ Hz); el FIR tiene retardo de grupo $\tau=M/(2F_s)=16$ ms y todos los polos del IIR cumplen $|p|\le0.9734<1$.
+
+\section*{2. Metodología de las pruebas}
+Cada prueba suma al tono de un campo ruido de varianza fija ($\sigma=0.10$ de escala completa, con un offset (componente de DC) de 0.03, como el que entrega el micrófono polarizado, y cuantización de 12 bits) y escala el tono para fijar la $\mathrm{SNR}=A^2/(2\sigma^2)$ en $\{-5,0,5,10\}$ dB, medida en banda ancha (0 a 4 kHz). Tres escenarios, todos con potencia unitaria por componente: \textbf{AWGN}, \textbf{AWGN + 2 NoiseX-92} y \textbf{NoiseX-92} (los dos archivos, remuestreados de 19.98 a 8 kHz). Se reportan: (i) la ganancia de SNR de cada filtro, filtrando por separado tono y ruido (son sistemas lineales) durante 30 s tras descartar el transitorio de 1 s, y (ii) la tasa de comandos correctos de la cadena completa (Goertzel + validación, umbral calibrado con 40 bloques de ruido solo), con 200 pruebas por punto y semilla fija 12345 y, para el borde de detección, dos semillas más (\texttt{host/bench}). \emph{Son resultados de simulación en PC con la cadena real en C; no son mediciones con el micrófono físico.}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{fig_hallazgos.png}
+\caption{(a) PSD a SNR $=0$ dB: el FIR deja \emph{solo} las dos ventanas de paso y limpia el espacio intermedio; el IIR deja colas anchas. (b) SNR de banda ancha a la salida. (c) Tasa de acierto hasta $-15$ dB (semilla 12345); la zona verde es el rango pedido ($-5$ a $10$ dB). Bajo $-8$ dB la curva cambia entre semillas (Tabla 3).}
+\end{figure}
+
+\section*{3. Resultados}
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{minipage}[t]{0.45\linewidth}\centering
+\textbf{Tabla 1.} Ganancia de SNR [dB] respecto a la señal sin filtro (salida $-$ entrada del filtro).\\[3pt]
+\input{tabla_snr.tex}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}\centering
+\textbf{Tabla 2.} Comandos correctos [\%] según la SNR de entrada (200 pruebas/punto, semilla 12345; columna extra a $-10$ dB).\\[3pt]
+\input{tabla_acierto.tex}
+\end{minipage}\\[6pt]
+\begin{minipage}{0.62\linewidth}\centering
+\textbf{Tabla 3.} Comandos correctos [\%] a $-10$ dB con tres semillas distintas.\\[3pt]
+\input{tabla_semillas.tex}
+\end{minipage}
+\end{center}
+
+\section*{4. Hallazgos}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.5em]
+\item \textbf{Ambos filtros elevan la SNR de banda ancha de forma casi constante en todo el rango de $-5$ a $10$ dB} (Tabla 1): FIR $+14$ a $+19$ dB e IIR $+12$ a $+17$ dB, según el escenario. Es lo esperado de un sistema lineal: la ganancia no depende del nivel de la señal, solo del ruido que cae fuera de las bandas de paso. Con AWGN (ruido plano) la ganancia es $\approx10\log_{10}(4000/200)=13$ dB al conservar $\approx200$ Hz de 4 kHz, que concuerda con lo medido (FIR $14.1$, IIR $12.4$ dB); con NoiseX es mayor (hasta $19$ dB) porque ese ruido concentra energía en bajas frecuencias, lejos de los tonos.
+\item \textbf{El FIR supera al IIR por $\approx1.7$ dB en todos los casos} y rechaza mucho más el espacio entre tonos: en 1100 a 1200 Hz atenúa $56.6$ dB frente a $12.9$ dB del IIR (con $\Delta f=300$ Hz un Butterworth de orden 4 tiene colas lentas, Fig.~1a), y el pico espectral fuera de banda queda $76$ dB bajo el tono (FIR) frente a $40.5$ dB (IIR). Ambos conservan el tono ($+0.01$ dB FIR, $-0.20$ dB IIR) y no generan distorsión armónica apreciable (2.º y 3.er armónico $<-100$ dBc).
+\item \textbf{La tasa de acierto es del 100\,\% con las tres cadenas de $-5$ a $10$ dB} (Tabla 2), con cero falsas alarmas en 106 s de ruido solo por escenario y cero comandos aceptados cuando llegan dos tonos de igual amplitud (rechazo de ambigüedad). La razón es que el propio Goertzel con ventana Hann ($N=320$, ancho de banda de ruido $\approx37.5$ Hz) ya aporta unos $20$ dB de ganancia de procesamiento, de modo que en ese rango el filtro no cambia la decisión; su aporte allí es de margen y de robustez, no de tasa.
+\item \textbf{Cerca del límite ($-10$ dB) no hay una ventaja consistente de ningún filtro.} Repetí el barrido con tres semillas (ruido y calibración del umbral distintos; Tabla 3). Con la semilla 12345 el FIR parecía muy superior en AWGN + NoiseX ($82\,\%$ frente a $48\,\%$ sin filtro), pero con la semilla 777 ocurre lo contrario ($54\,\%$ frente a $83\,\%$). Promediando, las tres cadenas quedan en $19$ a $29\,\%$ con AWGN, $67$ a $74\,\%$ con AWGN + NoiseX y $66$ a $77\,\%$ con NoiseX, con variaciones de más de 30 puntos entre semillas. La causa es que el umbral se calibra una sola vez con 40 bloques de ruido y, en el borde, un umbral algo alto o bajo mueve la tasa decenas de puntos. A $-12$ dB la detección cae a $\le14\,\%$ con AWGN y con AWGN + NoiseX, y a $-15$ dB es prácticamente nula. Por eso \emph{no afirmo} que un filtro detecte mejor que otro: el límite lo pone la compuerta de validación y el Goertzel, no el filtro.
+\item \textbf{Costo computacional (PC x86, \texttt{-O2}; el tiempo varía con la carga de la PC):} FIR $311.2$ ns/muestra, 257 MAC y 1032 B de estado; IIR $9.5$ ns/muestra, 20 MAC y 32 B; tubería completa (bloqueo de offset, ambos filtros y tres Goertzel) $339.8$ ns y 287 MAC por muestra. El IIR cuesta $\approx33$ veces menos tiempo y $\approx13$ veces menos MAC que el FIR, a cambio de rechazar menos y de fase no lineal; el FIR agrega 16 ms de retardo constante, tolerable frente a la ventana de detección de 160 ms.
+\end{enumerate}
+
+\section*{5. Conclusión y limitaciones}
+Para tonos separados 300 Hz, el \textbf{FIR multibanda es la mejor opción de acondicionamiento por su SNR de salida y su rechazo} (más ganancia, fase lineal) y el IIR es la alternativa barata si el presupuesto de cómputo lo exige. Sin embargo, en las condiciones pedidas ($-5$ a $10$ dB) Goertzel más validación ya aciertan el 100\,\% sin filtrar, y cerca del límite ($-10$ dB) el resultado depende de la calibración del umbral más que del filtro. Limitaciones: (i) los datos provienen de simulación en PC (cadena real en C, modelo de ruido descrito arriba), no del micrófono; (ii) los tiempos por muestra de la Pico 2 W se obtienen con el comando \texttt{b} del firmware y \textbf{aún no están medidos} en este reporte; (iii) tono de 1 s y umbral calibrado por escenario.
+
+\section*{Anexo: reproducción}
+\texttt{cd host \&\& make run} regenera \texttt{host/out/} (\texttt{stress.csv}, \texttt{snr\_sweep.csv}, \texttt{design\_report.txt}, figuras); \texttt{python3 docs/reporte\_final/make\_figs.py} y \texttt{make\_tables.py} regeneran la figura y las tablas de este reporte.
+\end{document}

@@ -14,7 +14,8 @@ Pico2wAudioDSP/
 │   └── dsp_runtime.c         bufer circular, FIR, IIR, Goertzel, validación
 ├── host/                   banco de pruebas en la PC (C++): AWGN + NoiseX-92, FFT, estrés, benchmark
 ├── matlab/                 la misma cadena en MATLAB, paso a paso, para entender y experimentar (ver matlab/README.md)
-├── docs/MEMORIA_DE_CALCULO.md   entregable 1 con figuras y resultados
+├── firmware/Pico2wAudioDSP.uf2  firmware ya compilado (Pico 2 W)
+├── docs/reporte_final/     reporte final (2 págs + portada) y memoria de cálculo (Entregable 1), en LaTeX/PDF
 └── mcp2515.c/h             driver CAN (pines Pico 2 W: GP4/5/6/7, INT GP20)
 ```
 
@@ -59,3 +60,22 @@ El mensaje está en `audio_can.h` (`0x102`, DLC 4: campo, SNR, amplitud, seq). P
 la misma Pico 2 W que manda la pose (`0x101`, WiFi), `Pico2wLocalPositioningCAN` ya incluye
 `audio_cmd.c/h` (compila `dsp/dsp_runtime.c` de esta carpeta, sin copiarla) y el Zumo
 (`Avance2/route_follower.c`) decodifica `0x102`: campo 1 = ir hacia el blanco, campo 2 = hacia el negro.
+
+
+## Adquisición de datos desde la laptop (serial USB)
+
+1. Flashear: mantener BOOTSEL al conectar la Pico 2 W y copiar `firmware/Pico2wAudioDSP.uf2` a la unidad que aparece.
+   (Es el firmware con el micrófono MAX4466 en GP26; el Zumo solo recibe `0x102` por CAN.)
+2. En la laptop: `pip install pyserial`, estar en el grupo `dialout` (o `sudo`) y cerrar otros monitores seriales.
+3. Desde `host/`:
+```bash
+python3 capture.py --list                                    # ver el puerto (/dev/ttyACM0)
+python3 capture.py bench   --port /dev/ttyACM0               # Entregable 4: us/muestra, MAC, CPU en la placa
+python3 capture.py monitor --port /dev/ttyACM0 --seconds 20  # fs, overruns, DC, pp, clip (REQ-AUD-02)
+python3 capture.py selftest --port /dev/ttyACM0              # autoprueba AWGN dentro de la placa
+python3 capture.py record  --port /dev/ttyACM0 --label f1_snr0 --field 1 --snr 0 --seconds 30
+python3 analyze_capture.py captures/*.csv                    # SNR de salida, ganancia y acierto por bloque
+```
+`record` pide: (1) encender el ruido de fondo sin tono y ENTER (recalibra el umbral), (2) encender el tono y ENTER
+(graba). Usa `--field 0` para solo ruido. El firmware agrega el comando `k` (CSV por bloque de 40 ms con potencias
+y amplitudes de Goertzel de las tres cadenas). `host/fake_pico.py` simula la placa para probar los scripts sin hardware.

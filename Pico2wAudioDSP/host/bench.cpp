@@ -242,7 +242,7 @@ int main(int argc, char** argv) {
             both("%-4s SNR de salida %+.2f dB  -> ganancia de SNR %+.2f dB ; ganancia del tono %+.2f dB\n", nm[c], snr_out, snr_out - snr_in,
                  db(power(xs[c][1], skip) / power(xs[0][1], skip)));
         }
-        struct Band { const char* n; double a, b; } bands[] = { { "100-600 Hz (bajas, motores)", 100, 600 }, { "800-900 Hz (entre tonos)", dsp_tone_hz[0] + 100, dsp_tone_hz[1] - 100 },
+        struct Band { const char* n; double a, b; } bands[] = { { "100-600 Hz (bajas, motores)", 100, 600 }, { "1100-1200 Hz (entre tonos)", dsp_tone_hz[0] + 100, dsp_tone_hz[1] - 100 },
                                                                { "1150-3900 Hz (altas)", dsp_tone_hz[1] + 150, 3900 } };
         both("Atenuacion del ruido (PSD media del ruido solo, entrada -> salida):\n");
         for (auto& b : bands) {
@@ -263,6 +263,66 @@ int main(int argc, char** argv) {
         }
     }
 
+    /* ---- Barrido de SNR (-5, 0, 5, 10 dB) para el reporte final ----
+     * Por escenario y SNR, mide con la MISMA cadena que corre en la Pico:
+     *  (a) SNR de banda ancha a la salida de cada filtro (los filtros son lineales: se filtran por
+     *      separado tono y ruido y se comparan potencias; sin cuantizar para no sumar error de 12 bits),
+     *  (b) ganancia del tono,
+     *  (c) acierto por BLOQUE de Goertzel (40 ms, sin la regla de duracion minima): bloque correcto si
+     *      mag[campo] >= umbral calibrado y es el maximo de los dos tonos. Es mas exigente que la
+     *      tasa de comando completo (que acumula 4 bloques) y por eso si discrimina entre cadenas. */
+    {
+        const double snrs[] = { -5, 0, 5, 10 };
+        ofstream f(outdir + "/snr_sweep.csv"); f << "scenario,snr_db,chain,snr_out_db,snr_gain_db,tone_gain_db,block_hit_pct\n";
+        printf("\n=== Barrido de SNR: salida de cada cadena (tono de campo 1, 30 s de ruido; acierto por bloque en ambos campos) ===\n");
+        for (int mix = 0; mix < 3; mix++) {
+            const char* scn = mix == 0 ? "AWGN" : mix == 1 ? "AWGN+NoiseX" : "NoiseX";
+            Calib cal = calibrate(nz, mix);
+            printf("\nEscenario %s\n  SNR_in | %-28s | %-28s | %-28s\n", scn, "sin filtro: SNRout / hit%", "FIR: SNRout / gan.tono / hit%", "IIR: SNRout / gan.tono / hit%");
+            for (double snr : snrs) {
+                size_t N = (size_t)(FS * 30); vector<double> noise = nz.gen(N, mix);
+                double A = sqrt(2.0 * pow(10.0, snr / 10.0) * SIGMA_N * SIGMA_N);
+                vector<double> xt[3], xn[3];
+                for (int c = 0; c < 3; c++) { xt[c].resize(N); xn[c].resize(N); }
+                dsp_dc_t dc[2] = {}; dsp_fir_t fir[2] = {}; dsp_iir_t iir[2] = {};
+                for (size_t i = 0; i < N; i++) {
+                    double in[2] = { A * sin(2 * PI * dsp_tone_hz[0] * i / FS), SIGMA_N * noise[i] };
+                    for (int s = 0; s < 2; s++) {
+                        float xd = dsp_dc_step(&dc[s], (float)in[s]);
+                        vector<double>* dst = s == 0 ? xt : xn;
+                        dst[0][i] = xd; dst[1][i] = dsp_fir_step(&fir[s], xd); dst[2][i] = dsp_iir_step(&iir[s], xd);
+                    }
+                }
+                const size_t skip = (size_t)FS;
+                double snr_out[3], tone_gain[3], hit[3] = {};
+                for (int c = 0; c < 3; c++) { snr_out[c] = db(power(xt[c], skip) / power(xn[c], skip)); tone_gain[c] = db(power(xt[c], skip) / power(xt[0], skip)); }
+                /* acierto por bloque, campos 1 y 2, 300 bloques cada uno */
+                long nb = 0, ok[3] = {};
+                for (int fld = 0; fld < 2; fld++) {
+                    dsp_pipeline_t p; dsp_pipeline_init(&p);
+                    vector<double> nn = nz.gen((size_t)310 * DSP_GOERTZEL_N, mix);
+                    int blk = 0;
+                    for (size_t i = 0; i < nn.size(); i++) {
+                        double x = DC_BIAS + SIGMA_N * nn[i] + A * sin(2 * PI * dsp_tone_hz[fld] * i / FS);
+                        if (dsp_pipeline_push(&p, quant12(x)) && ++blk > 10) {
+                            nb++;
+                            for (int c = 0; c < 3; c++) {
+                                const dsp_block_t& b = p.blk[c];
+                                if (b.mag[fld] >= cal.det[c].thr[fld] && b.mag[fld] > b.mag[1 - fld]) ok[c]++;
+                            }
+                        }
+                    }
+                }
+                for (int c = 0; c < 3; c++) {
+                    hit[c] = 100.0 * ok[c] / nb;
+                    f << scn << "," << snr << "," << CHAIN[c] << "," << snr_out[c] << "," << snr_out[c] - snr_out[0] << "," << tone_gain[c] << "," << hit[c] << "\n";
+                }
+                printf("  %+5.0f  | %+6.2f dB / %5.1f%%          | %+6.2f dB / %+5.2f dB / %5.1f%% | %+6.2f dB / %+5.2f dB / %5.1f%%\n", snr,
+                       snr_out[0], hit[0], snr_out[1], tone_gain[1], hit[1], snr_out[2], tone_gain[2], hit[2]);
+            }
+        }
+    }
+
     /* ---- Curva de estres SNR vs tasa de acierto ---- */
     {
         const double snrs[] = { 10, 5, 0, -5, -8, -10, -12, -15 };
@@ -271,7 +331,7 @@ int main(int argc, char** argv) {
         for (int mix = 0; mix < 3; mix++) {
             const char* scn = mix == 0 ? "AWGN" : mix == 1 ? "AWGN+NoiseX" : "NoiseX";
             Calib cal = calibrate(nz, mix);
-            printf("\nEscenario %s   umbrales calibrados (A700/A1000):", scn);
+            printf("\nEscenario %s   umbrales calibrados (A%.0f/A%.0f Hz):", scn, dsp_tone_hz[0], dsp_tone_hz[1]);
             for (int k = 0; k < DSP_NCHAINS; k++) printf("  %s=%.4f/%.4f", CHAIN[k], cal.det[k].thr[0], cal.det[k].thr[1]);
             printf("\n  SNR[dB] |");
             for (int k = 0; k < DSP_NCHAINS; k++) printf(" %-10s ok%% wrong%%|", CHAIN[k]);

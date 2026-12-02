@@ -1,0 +1,164 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{hyperref}
+\graphicspath{{../../host/out/}{./}}
+\definecolor{azul}{RGB}{23,63,115}
+\hypersetup{colorlinks=true,linkcolor=azul,urlcolor=azul}
+\titleformat{\section}{\large\bfseries\color{azul}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small TE2004B -- Módulo DSP}\rhead{\small Entregable 1: Memoria de cálculo}\cfoot{\thepage}
+\setlength{\parindent}{1.2em}\setlist{nosep,leftmargin=1.4em}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}\centering\vspace*{1.2cm}
+{\large\bfseries Instituto Tecnológico y de Estudios Superiores de Monterrey\\[2pt] Campus Monterrey}\\[1.2cm]
+\includegraphics[height=3cm]{logo_tec.png}\\[1.8cm]
+{\Huge\bfseries\color{azul} Memoria de cálculo}\\[10pt]
+{\Large Filtros FIR multibanda e IIR en banco para detección de tonos}\\[8pt]
+{\large Entregable 1 -- Módulo de Procesamiento Digital de Señales}\\[1.8cm]
+{\large\bfseries Equipo}\\[6pt]
+Jorge Luis López García -- A01247379\\ Diego Armando Fondón Gómez -- A01199394\\ Fernando Gutiérrez Karam -- A01736022\\
+Erik Sebastián Arratia Rodríguez -- A01234868\\ Emiliano Méndez Jiménez -- A01384447\\[1.5cm]
+TE2004B -- Diseño de sistemas embebidos avanzados\\[4pt] Profesor Alfredo Esquivel Jaramillo\\[4pt] {\bfseries Grupo 601}\\[1.5cm]\today
+\end{titlepage}
+
+\noindent Todos los coeficientes salen de las ecuaciones de este documento, implementadas en \texttt{dsp/dsp\_design.hpp}; no se usó \texttt{butter}, \texttt{fir1}, \texttt{designfilt} ni \texttt{scipy.signal}. Los números provienen de \texttt{host/out/design\_report.txt}, \texttt{profile\_metrics.txt} y \texttt{stress.csv}, generados por el mismo código que se compila en la Pico (\texttt{make -C host run}).
+
+\section{Parámetros (REQ-AUD-01 y 02)}
+\begin{center}\small\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}p{1.6cm}p{5cm}p{8.4cm}@{}}\toprule
+ & Valor & Justificación \\ \midrule
+$F_s$ & 8000 Hz ($T_s=125\ \mu$s) & Nyquist 4 kHz $\gg$ tono más alto (1.3 kHz) y armónicos 2.º y 3.º del campo 1 (2 y 3 kHz) \\
+Tonos & 1000 Hz (campo 1), 1300 Hz (campo 2) & $>100$ Hz; separación $300\ge150$ Hz \\
+Muestreo & reloj del ADC 48 MHz $\div$ 6000 + DMA a búfer circular & el periodo lo fija el hardware, no la CPU \\
+\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\section{FIR multibanda por ventaneo (REQ-AUD-04)}
+\subsection{Respuesta al impulso}
+La respuesta ideal de una banda $[\omega_1,\omega_2]$ (rad/muestra), retardada $M/2$ para que sea causal y de fase lineal, con $m=n-M/2$, es
+\begin{equation}
+h_k[n]=\frac{\sin(\omega_2 m)-\sin(\omega_1 m)}{\pi m}\ (m\ne0),\qquad h_k[M/2]=\frac{\omega_2-\omega_1}{\pi}.
+\end{equation}
+Cada tono $F_k$ abre una ventana de paso $\omega_{1,2}=2\pi(F_k\mp B)/F_s$ con $B=50$ Hz. Se superponen las bandas, se aplica la ventana de Hamming $w[n]=0.54-0.46\cos(2\pi n/M)$ y se normaliza la ganancia en cada tono:
+\begin{equation}
+h[n]=\sum_{k}\frac{h_k[n]\,w[n]}{G_k},\qquad G_k=\Big|\sum_n h_k[n]w[n]e^{-j\omega_k n}\Big|.
+\end{equation}
+El enventanado baja la ganancia en el centro: $G_1=0.9912$ y $G_2=0.9916$, y por eso se divide entre ellas para que cada tono pase con ganancia 1. Los 257 coeficientes están en \texttt{dsp/dsp\_coeffs.h}; son simétricos, $h[n]=h[M-n]$ (diferencia máxima 0 en los 257 valores), lo que da fase exactamente lineal. Valores representativos: $h[0]=-4.997\times10^{-4}$, $h[64]=6.094\times10^{-4}$ y $h[128]=0.050436$ (coeficiente central).
+
+\subsection{Elección del orden $M$}
+Un FIR por ventana no pasa de 1 a 0 de golpe: tiene una zona de transición de ancho $\Delta f\approx 3.3F_s/M$ para Hamming (con $\Delta f\propto F_s/M$; 3.1 Hann, 5.5 Blackman). La transición de cada banda está centrada en su borde, así que el rechazo pleno (cerca de 53 dB para Hamming) empieza a $B+\Delta f/2$ del tono. Entre tonos separados $F_{sep}$ queda una brecha entre bordes $g=F_{sep}-2B=300-100=200$ Hz:
+\begin{center}\small\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}p{6.2cm}p{4.6cm}p{4.6cm}@{}}\toprule
+Condición & Desigualdad & Resultado ($F_s=8$ kHz) \\ \midrule
+(a) \textbf{necesaria}: las transiciones vecinas no se traslapan & $\Delta f\le g\Rightarrow M\ge3.3F_s/g$ & $M\ge132$ (solo se tocan) \\
+(b) \textbf{deseada}: queda una banda de rechazo real $\ge g/2$ & $\Delta f\le g/2\Rightarrow M\ge6.6F_s/g$ & $M\ge264\Rightarrow$ \textbf{$M=256$} (potencia de 2 más cercana) \\
+\bottomrule\end{tabular}\end{adjustbox}\end{center}
+Con $M=256$: $\Delta f=3.3(8000)/256=103.1$ Hz, el rechazo pleno empieza a 101.6 Hz de cada tono y queda una banda de rechazo de 1102 a 1198 Hz entre ellos. El \textbf{retardo de grupo} es $\tau=M/(2F_s)=128$ muestras $=16$ ms. Rechazo medido en el \emph{peor punto} de 1100--1200 Hz según $M$ (\texttt{matlab/explain\_order\_M.m}):
+\begin{center}\small\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+$M$ & 32 & 64 & 100 & 132 & 192 & \textbf{256} & 264 & 384 & 512 & 768 \\ \midrule
+Rechazo [dB] & $-3.5$ & 3.0 & 9.8 & 15.7 & 27.5 & \textbf{48.5} & 50.1 & 50.9 & 55.2 & 57.3 \\
+Retardo [ms] & 2.0 & 4.0 & 6.2 & 8.2 & 12 & \textbf{16} & 16.5 & 24 & 32 & 48 \\ \bottomrule\end{tabular}\end{adjustbox}\end{center}
+$M=132$ cumple (a) pero rechaza solo 15.7 dB; $M=256$ ya está cerca del piso de la ventana (${\approx}50$ dB); duplicar a 512 gana unos 7 dB al doble de retardo y de MAC. Si los tonos se acercaran a 150 Hz (límite de REQ-AUD-01), con $B=50$ Hz $g=50$ Hz y haría falta $M\ge1056$; con $B=25$ Hz, $M\ge528$. Costo: 257 MAC/muestra en forma directa I con búfer circular.
+
+\section{Banco IIR desde un prototipo analógico (REQ-AUD-05)}
+Por cada tono, un pasa-banda Butterworth de orden 4 (2 biquads en cascada); los tonos van en paralelo y sus salidas se suman.
+
+\subsection{Prototipo y transformación a pasa-banda}
+Prototipo analógico Butterworth pasa-bajas con $\Omega_c=1$ rad/s y orden $N=2$: $H_a(s)=1/(s^2+\sqrt2\,s+1)$, con polos $p_i=e^{j\pi(2i+N-1)/(2N)}=-0.7071\pm0.7071j$. Los bordes de $-3$ dB son $F_k\pm50$ Hz, que se pre-alabean con $\Omega=\tfrac{2}{T_s}\tan(\omega/2)$ para compensar la compresión de la bilineal. Luego se aplica la transformación de pasa-bajas a pasa-banda:
+\begin{equation}
+\Omega_0^2=\Omega_1\Omega_2,\qquad B=\Omega_2-\Omega_1,\qquad s\to\frac{s^2+\Omega_0^2}{Bs}.
+\end{equation}
+\begin{center}\small\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Tono & $\Omega_1$ [rad/s] & $\Omega_2$ [rad/s] & $B$ & $\Omega_{0,k}=\sqrt{\Omega_1\Omega_2}$ & centro digital real \\ \midrule
+1000 Hz & 6262.279 & 6998.544 & 736.264 & \textbf{6620.184} & 999.0 Hz \\
+1300 Hz & 8552.178 & 9377.762 & 825.584 & \textbf{8955.462} & 1299.4 Hz \\ \bottomrule\end{tabular}\end{adjustbox}\end{center}
+Cada polo $p$ del prototipo produce dos polos del pasa-banda, las raíces de $s^2-pBs+\Omega_0^2=0$; el pasa-banda tiene $N$ ceros en $s=0$ y $N$ en $s=\infty$.
+
+\subsection{Discretización: bilineal con pre-alabeo}
+Con $s=\tfrac{2}{T_s}\tfrac{1-z^{-1}}{1+z^{-1}}$ (equivalente a $z=\tfrac{1+sT_s/2}{1-sT_s/2}$), $s=0\mapsto z=1$ y $s=\infty\mapsto z=-1$, así que cada biquad toma la forma
+\begin{equation}
+H(z)=g\,\frac{1-z^{-2}}{1+a_1z^{-1}+a_2z^{-2}},
+\end{equation}
+con $g$ ajustada para que $|H(e^{j\omega_k})|=1$ en el tono. Coeficientes obtenidos (convención $y[n]=-a_1y[n-1]-a_2y[n-2]+b_0x[n]+b_1x[n-1]+b_2x[n-2]$, con $b_0=-b_2=g$ y $b_1=0$):
+\begin{center}\small\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}llrrrl@{}}\toprule
+Tono & Biquad & $b_0=-b_2$ & $a_1$ & $a_2$ & polo $z$ ($|z|$) \\ \midrule
+1000 Hz & 0 & 0.03821409 & $-1.41530480$ & 0.94744168 & $0.7077\mp0.6683j$ (0.9734) \\
+1000 Hz & 1 & 0.03821409 & $-1.33677862$ & 0.94451654 & $0.6684\pm0.7055j$ (0.9719) \\
+1300 Hz & 0 & 0.03821409 & $-1.06335601$ & 0.94687424 & $0.5317\mp0.8150j$ (0.9731) \\
+1300 Hz & 1 & 0.03821409 & $-0.97022601$ & 0.94508257 & $0.4851\pm0.8425j$ (0.9722) \\ \bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\subsection{Por qué bilineal y no invarianza al impulso}
+La invarianza al impulso, $z=e^{sT_s}$, conserva la respuesta solo si $H_a$ está limitada en banda; un pasa-banda Butterworth no lo está (decae como $1/\Omega$), así que sus colas se pliegan sobre la banda de interés (\textbf{aliasing}) y la ganancia en Nyquist no se controla. La bilineal mapea todo el eje $\Omega$ al círculo unitario (sin aliasing y con ceros exactos en $z=\pm1$); su costo es la compresión no lineal $\omega=2\arctan(\Omega T_s/2)$, que se compensa con el pre-alabeo (el centro digital queda a 1.0 Hz de 1000 Hz y a 0.6 Hz de 1300 Hz). Su fase no es lineal, a diferencia del FIR, pero a Goertzel solo le importa la magnitud.
+
+\subsection{Estabilidad}
+Radio máximo de polos: 0.9734 (1000 Hz) y 0.9731 (1300 Hz), ambos $<1$, así que el banco es \textbf{estable}; el generador (\texttt{gen\_coeffs}) termina con error si algún $|p_i|\ge1$.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.98\linewidth]{fig2_polos_ceros.png}
+\caption{Diagrama de polos y ceros en el plano $z$: banco IIR (izquierda, todos los polos dentro del círculo, ceros en $z=\pm1$) y FIR multibanda (derecha, 256 ceros y 256 polos en $z=0$).}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.98\linewidth]{fig1_respuesta.png}
+\caption{Respuesta en magnitud de los coeficientes que se compilan en la Pico: FIR multibanda (Hamming, $M=256$) y banco IIR.}
+\end{figure}
+
+\section{Goertzel y validación (REQ-AUD-07, 08 y 10)}
+\begin{itemize}
+\item \textbf{Goertzel:} bloque de $N=320$ muestras (40 ms) con ventana Hann $w[n]=0.5(1-\cos(2\pi n/N))$; los tonos caen exactamente en los bins $k=NF/F_s=40$ y $52$ (resolución $F_s/N=25$ Hz), sin fuga. Recursión $s_0=x_w+2\cos(\omega_k)s_1-s_2$ y $|X|^2=s_1^2+s_2^2-2\cos(\omega_k)s_1s_2$; como $\sum w=N/2$, la amplitud estimada es $A=4|X|/N$. El acumulador es \texttt{double} para evitar deriva.
+\item \textbf{Magnitud:} umbral por tono calibrado con 40 bloques (1.6 s) de ruido ambiente: $\mathrm{thr}=\max(0.01,\ \mu+6\sigma)$.
+\item \textbf{Ambigüedad:} se rechaza el bloque si el segundo tono alcanza $\ge50\,\%$ de la amplitud del mayor.
+\item \textbf{SNR:} $\mathrm{SNR}=P_{tono}/(P_{total}-P_{tono})$ con $P_{tono}=A^2/2$; se rechaza si cae bajo $-10$ dB.
+\item \textbf{Duración:} 4 bloques consecutivos (160 ms) con el mismo tono; luego 38 bloques ($\approx1.5$ s) de reposo.
+\item \textbf{Acción (REQ-AUD-10):} solo tras superar todo lo anterior se envía el campo por CAN (ID \texttt{0x102}).
+\end{itemize}
+
+\section{Resultados (PC, misma cadena que la Pico)}
+\subsection{Perfilado espectral (Entregable 2)}
+Tono de 1000 Hz, SNR de entrada 0 dB, AWGN + \texttt{factory1} + \texttt{volvo} (SNR de banda ancha medida a la entrada: $+0.22$ dB).
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\linewidth]{fig3_espectros.png}
+\caption{PSD de Welch antes y después de cada filtro (líneas rojas: tonos de comando).}
+\end{figure}
+\begin{center}\small\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lrr@{}}\toprule
+Métrica & FIR & IIR \\ \midrule
+Ganancia de SNR (banda ancha) & $+16.1$ dB & $+14.3$ dB \\
+Ganancia del tono en la banda de paso & $+0.01$ dB & $-0.20$ dB \\
+Atenuación del ruido, 100--600 Hz & 68.7 dB & 48.5 dB \\
+Atenuación del ruido \textbf{entre tonos} (1100--1200 Hz) & \textbf{56.6 dB} & \textbf{12.9 dB} \\
+Atenuación del ruido, 1150--3900 Hz (altas) & 60.7 dB & 33.0 dB \\
+Máx.\ componente fuera de banda ($\ge100$ Hz de ambos tonos) & $-76.0$ dB re tono (a 898 Hz) & $-40.5$ dB re tono (a 1102 Hz) \\
+2.º / 3.er armónico del tono solo & $-122$ / $-133$ dBc & $-102$ / $-127$ dBc \\
+\bottomrule\end{tabular}\end{adjustbox}\end{center}
+Sin filtro el mayor componente fuera de banda está a $-12.8$ dB del tono (19.5 Hz, ruido de baja frecuencia), y los armónicos del tono solo ya son bajos ($-61$ y $-66$ dBc). El IIR de orden 4 deja solo ${\approx}13$ dB entre tonos; subir \texttt{DSP\_IIR\_LP\_ORDER} lo mejora a costa de más biquads.
+
+\subsection{Curva de estrés y hallazgos por SNR (Entregable 3)}
+El detalle por SNR ($-5$, 0, 5 y 10 dB; ganancia de SNR y tasa de acierto en AWGN, AWGN + NoiseX y NoiseX) está en el \emph{Reporte final}. Resumen: de $-5$ a 10 dB las tres cadenas aciertan 100\,\% con 0 falsas alarmas y 0 comandos ambiguos aceptados; cerca de $-10$ dB el resultado cambia entre semillas (ruido y calibración del umbral), por lo que no se concluye que un filtro detecte mejor que otro; a $-15$ dB ninguna detecta.
+
+\subsection{Benchmark (Entregable 4)}
+Referencia en la PC (x86 \texttt{-O2}, MAC instrumentados; el tiempo varía con la carga de la PC) y columna de la Pico 2 W \textbf{por medir} con el comando \texttt{b} del firmware (\texttt{host/capture.py bench}):
+\begin{center}\small\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lrrrr@{}}\toprule
+Bloque & MAC/muestra & RAM de estado & PC [ns/muestra] & Pico 2 W [$\mu$s/muestra] \\ \midrule
+Bloqueo de offset & 1 & 8 B & 6.1 & \emph{por medir} \\
+FIR multibanda ($M=256$) & 257 & 1032 B & 311.2 & \emph{por medir} \\
+Banco IIR (2 tonos $\times$ 2 biquads) & 20 & 32 B & 9.5 & \emph{por medir} \\
+Tubería completa (offset + FIR + IIR + 3 Goertzel) & 287 & 1264 B & 339.8 & \emph{por medir} \\ \bottomrule\end{tabular}\end{adjustbox}\end{center}
+Flash: coeficientes FIR 1028 B e IIR 80 B; ventana Hann 1280 B en RAM. Presupuesto de tiempo real a 8 kHz: 125 $\mu$s por muestra.
+
+\section{Limitaciones}
+No se ha medido el micrófono físico ni los tiempos en la placa (el firmware compila sin avisos). El banco de pruebas supone ruido ambiente de nivel fijo y un ADC ideal de 12 bits, sin el ruido analógico del MAX4466 ni la respuesta de la bocina. La compuerta de SNR usa la potencia total del bloque, así que se sesga si domina un ruido de muy baja frecuencia. El pin GP29 no sale al header de la Pico 2 W; el micrófono va en GP26.
+
+\section*{Referencias}
+Tan, L. y Jiang, J. (2013). \emph{Digital Signal Processing: Fundamentals and Applications} (2.ª ed.). Academic Press. FIR por ventana: Secs.\ 7.2--7.3 y Ec.\ 4.31; FIR transversal y fase lineal: Sec.\ 7.7; IIR (prototipo, bilineal, pre-alabeo, Butterworth, pasa-banda, cascada): Secs.\ 8.2--8.4; invarianza al impulso: Sec.\ 8.6; biquads en forma directa II: Sec.\ 8.8; Goertzel: Sec.\ 8.11.3 y Programa 8.20; ventana Hann: Ecs.\ 4.19--4.21.
+\end{document}

@@ -4,6 +4,7 @@
  *  Comandos por el monitor serial (115200):
  *    h ayuda   b benchmark   c recalibrar   t autoprueba AWGN en la Pico
  *    r/f/i  decide con: sin filtro / FIR / IIR      v  imprime cada bloque
+ *    k  captura CSV por bloque (una linea 'K,...' por bloque de 40 ms) para analizar en la laptop
  */
 #include <math.h>
 #include <stdio.h>
@@ -30,7 +31,8 @@ static const char *CHAIN_NAME[DSP_NCHAINS] = { "SIN FILTRO", "FIR", "IIR" };
 static dsp_pipeline_t pipe;
 static dsp_detector_t det[DSP_NCHAINS];
 static int decide = DSP_CHAIN_FIR;
-static bool verbose = false, can_ok = false;
+static bool verbose = false, can_ok = false, capture = false;
+static uint32_t cap_seq = 0;
 static int warm = WARM_BLOCKS;
 
 static void restart_calibration(void) {
@@ -57,7 +59,7 @@ static float lcg_noise(void) { lcg_state = lcg_state * 1664525u + 1013904223u; r
 
 static void run_benchmark(void) {
     printf("\n=== Benchmark Pico 2 W @ %u MHz (RP2350, float32) - 16000 muestras por bloque ===\n", (unsigned)(clock_get_hz(clk_sys) / 1000000));
-    for (int i = 0; i < 4000; i++) bench_in[i] = 0.05f * sinf(6.2831853f * 700.0f * i / DSP_FS_HZ) + 0.1f * lcg_noise();
+    for (int i = 0; i < 4000; i++) bench_in[i] = 0.05f * sinf(6.2831853f * (float)dsp_tone_hz[0] * i / DSP_FS_HZ) + 0.1f * lcg_noise();
     dsp_dc_t dc = {0}; dsp_fir_t fir = {0}; dsp_iir_t iir = {0}; dsp_pipeline_t pl; dsp_pipeline_init(&pl);
     printf("%-26s %9s %10s %9s %9s\n", "Bloque", "us/muestra", "MAC/muest", "CPU[%]", "RAM[B]");
     TIME_BLOCK("bloqueo DC", 1, sizeof dc, acc += dsp_dc_step(&dc, v));
@@ -151,7 +153,11 @@ int main(void) {
                 case 'f': decide = DSP_CHAIN_FIR; printf("Decide con: %s\n", CHAIN_NAME[decide]); break;
                 case 'i': decide = DSP_CHAIN_IIR; printf("Decide con: %s\n", CHAIN_NAME[decide]); break;
                 case 'v': verbose = !verbose; break;
-                default:  printf("b benchmark | t autoprueba AWGN | c recalibrar | r/f/i decide sin filtro/FIR/IIR | v verbose\n");
+                case 'k': capture = !capture; cap_seq = 0;
+                          if (capture) printf("K_HDR,seq,pRaw,pFIR,pIIR,rawA1,rawA2,firA1,firA2,iirA1,iirA2,thrRawA1,thrRawA2,thrFirA1,thrFirA2,thrIirA1,thrIirA2\n");
+                          else printf("K_OFF\n");
+                          break;
+                default:  printf("b benchmark | t autoprueba AWGN | c recalibrar | r/f/i decide sin filtro/FIR/IIR | v verbose | k captura CSV\n");
             }
         }
 
@@ -180,6 +186,12 @@ int main(void) {
                         can_frame_t f; audio_pack(&f, (uint8_t)ev.field, (int)lroundf(ev.snr_db), ev.mag, ++seq);
                         printf("  -> CAN 0x%03X %s\n", AUDIO_CAN_ID, mcp2515_send_message(&f) ? "enviado" : "FALLO (sin ACK; revisar bus)");
                     } else printf("\n");
+                }
+                if (capture) {
+                    printf("K,%lu,%.3e,%.3e,%.3e", (unsigned long)cap_seq++, pipe.blk[0].p_out, pipe.blk[1].p_out, pipe.blk[2].p_out);
+                    for (int c = 0; c < DSP_NCHAINS; c++) printf(",%.5f,%.5f", pipe.blk[c].mag[0], pipe.blk[c].mag[1]);
+                    for (int c = 0; c < DSP_NCHAINS; c++) printf(",%.5f,%.5f", det[c].thr[0] > 1e8f ? 0.0f : det[c].thr[0], det[c].thr[1] > 1e8f ? 0.0f : det[c].thr[1]);
+                    printf("\n");
                 }
                 if (verbose) {
                     const dsp_block_t *b = &pipe.blk[decide];

@@ -38,6 +38,7 @@ float dsp_iir_step(dsp_iir_t *s, float x);
 typedef struct {
     float mag[DSP_NTONES];   /* amplitud estimada de cada tono (escala completa = 1.0) */
     float p_raw;             /* potencia media de la senal sin filtrar en el bloque    */
+    float p_out;             /* potencia media a la salida de ESTA cadena (captura serial) */
 } dsp_block_t;
 
 typedef struct {
@@ -75,6 +76,7 @@ typedef struct {
     dsp_dc_t dc; dsp_fir_t fir; dsp_iir_t iir;
     dsp_goertzel_t g[DSP_NCHAINS];
     float raw_energy;
+    float out_energy[DSP_NCHAINS];   /* energia de la salida de cada cadena en el bloque */
     int   n;
     dsp_block_t blk[DSP_NCHAINS];
 } dsp_pipeline_t;

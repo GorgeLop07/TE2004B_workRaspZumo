@@ -50,11 +50,11 @@ fig.tight_layout(); fig.savefig(f"{OUT}/fig2_polos_ceros.png", dpi=130); plt.clo
 s = rows("spectra.csv")
 f = np.array([float(x["f_hz"]) for x in s])
 fig, ax = plt.subplots(3, 1, figsize=(11, 8.5), sharex=True, sharey=True)
-for a, (key, t, c) in zip(ax, [("raw_db", "Senal contaminada (AWGN + factory1 + volvo + tono 700 Hz, SNR 0 dB)", "gray"),
+for a, (key, t, c) in zip(ax, [("raw_db", "Senal contaminada (AWGN + factory1 + volvo + tono 1000 Hz, SNR 0 dB)", "gray"),
                                 ("fir_db", "Salida FIR multibanda", "tab:blue"), ("iir_db", "Salida banco IIR", "tab:orange")]):
     a.plot(f, [float(x[key]) for x in s], c=c, lw=.9); a.set_title(t, fontsize=10); a.grid(alpha=.3); a.set_ylabel("PSD [dB]")
-    for t0 in (700, 1000): a.axvline(t0, c="red", ls=":", lw=.8)
-ax[-1].set_xlabel("f [Hz]  (lineas rojas: tonos de comando 700 y 1000 Hz)")
+    for t0 in (1000, 1300): a.axvline(t0, c="red", ls=":", lw=.8)
+ax[-1].set_xlabel("f [Hz]  (lineas rojas: tonos de comando 1000 y 1300 Hz)")
 fig.tight_layout(); fig.savefig(f"{OUT}/fig3_espectros.png", dpi=130); plt.close(fig)
 
 # --- 4. Curva de estres -------------------------------------------------------

@@ -106,10 +106,15 @@ bool dsp_pipeline_push(dsp_pipeline_t *p, float x) {
     goertzel_push(&p->g[DSP_CHAIN_FIR], yf);
     goertzel_push(&p->g[DSP_CHAIN_IIR], yi);
     p->raw_energy += xd * xd;
+    p->out_energy[DSP_CHAIN_RAW] += xd * xd;
+    p->out_energy[DSP_CHAIN_FIR] += yf * yf;
+    p->out_energy[DSP_CHAIN_IIR] += yi * yi;
     if (++p->n < DSP_GOERTZEL_N) return false;
     for (int c = 0; c < DSP_NCHAINS; c++) {
         goertzel_finish(&p->g[c], p->blk[c].mag);
         p->blk[c].p_raw = p->raw_energy / (float)DSP_GOERTZEL_N;
+        p->blk[c].p_out = p->out_energy[c] / (float)DSP_GOERTZEL_N;
+        p->out_energy[c] = 0.0f;
     }
     p->raw_energy = 0.0f;
     p->n = 0;
