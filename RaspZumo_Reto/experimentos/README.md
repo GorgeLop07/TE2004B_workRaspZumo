@@ -33,8 +33,8 @@ directamente con los de después.
 | `G_ramps` | 22.9 s | 22.7 / 41 | Rampas de aceleración y frenado ×2 |
 | `H_motorcomp` | 20.8 s | 14.3 / 40 | Compensación del motor izquierdo (×1.045) y PWM máx. 6000 |
 | `I_5500` | 19.3 s | 20.3 / 48 | Cruise 5500 |
-| `J_estimator` | 18.6 s | 12.5 / 32 | Parámetros del estimador ajustados con los registros de H e I |
-| `K_slow275` | **18.1 s** | 13.9 / 42 | Radio de frenado en curva 275 mm: **configuración final** |
+| `J_estimator` | 18.6 s | **12.5 / 32** | Parámetros del estimador ajustados con los registros de H e I: **configuración final** (la más precisa) |
+| `K_slow275` | **18.1 s** | 13.9 / 42 | Radio de frenado en curva 275 mm: la más rápida, pero se sale más; se regresó a 400 |
 | `L_right112` | 18.2 s | 16.2 / 46 | Ganancia derecha 1.12: peor en las rectas, se regresó a 1.20 |
 | `final` | 18.4 s | 19.3 / 62 | Verificación con la configuración final |
 

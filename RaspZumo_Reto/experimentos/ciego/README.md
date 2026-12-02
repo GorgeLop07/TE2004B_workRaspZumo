@@ -28,3 +28,10 @@ Conclusiones:
 en la prueba 2 (mediana 60 mm contra 82), y el rumbo sale mejor con gris (mediana 3° contra 8°), pero sigue sin
 ganarle a encoders + giroscopio solos. Entre repeticiones del mismo modo hay mucha variación (19 contra 43 mm de
 mediana en `L`), así que con tres corridas no se puede afirmar una mejora de unos pocos centímetros.
+
+**Prueba 4: secuencia completa sola** (`prueba4_secuencia_completa_ciego_mapa.txt`, registrador interno, tecla `F`).
+Vuelta → centro gris con la cámara → al llegar se pasa solo al modo ciego con mapa (`GRAY_AUTO_BLIND 2`) → tonos
+reales de la Pico (blanco, negro, blanco). La pose ciega contra la cámara (en el instante en que la cámara vio al
+robot): mediana 68 mm, p95 173 mm; rumbo con ~10° de error. Llegadas: el robot creía estar a 24–25 mm de cada
+punto, pero la cámara lo vio a 98 mm (negro) y 183 mm (blanco). Igual que en las pruebas 2 y 3, el mapa dentro del
+filtro no ayuda: para la demostración conviene `GRAY_AUTO_BLIND 1` (sin mapa) o `0` (con cámara).

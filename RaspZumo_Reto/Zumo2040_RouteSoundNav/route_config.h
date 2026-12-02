@@ -28,7 +28,8 @@
 #define ROUTE_CRUISE_SPEED           5500  /* default lap cruise on straights (+ / - keys adjust it before A). Laps J/K */
 #define ROUTE_LAP_CRUISE_LIMIT      5500  /* highest lap cruise reachable with + (the outer wheel in curves needs headroom) */
 #define ROUTE_MIN_SPEED               1300  /* tightest curves (must still move)*/
-#define ROUTE_SLOW_RADIUS_MM          275  /* reduce speed below this radius (was 400; lap K: 18.6 -> 18.1 s). [ / ] adjust */
+#define ROUTE_SLOW_RADIUS_MM          400  /* reduce speed below this radius. Lap J (400): 18.6 s, cross-track mean 12.5 /
+                                              max 32 mm; lap K (275): 18.1 s but 13.9 / 42 mm. 400 keeps the robot on the line. [ / ] adjust */
 #define ROUTE_DECEL_PER_MM           12.0f /* PWM lost per mm before a curve (x cruise/2500). Was 6: 35 % of lap F was spent
                                               in gentle ramps (~440 mm/s2); sim 21.5 -> 20.1 s. { / } scale both */
 #define ROUTE_ACCEL_PER_MM           10.0f /* PWM gained per mm after a curve (was 5) */

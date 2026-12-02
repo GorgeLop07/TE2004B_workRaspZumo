@@ -34,7 +34,7 @@ void flight_reset(void)
 
 static bool skip_line(const char *line)
 {
-    static const char *const noisy[] = { "GOTO ", "LOC ", "RX POSE", "SOUND " };
+    static const char *const noisy[] = { "GOTO ", "LOC ", "RX POSE", "SOUND ", "RUNNING ", "PAUSED_DATA_LOSS " };
     for (unsigned i = 0; i < sizeof noisy / sizeof noisy[0]; ++i)
         if (strncmp(line, noisy[i], strlen(noisy[i])) == 0) return true;
     return false;

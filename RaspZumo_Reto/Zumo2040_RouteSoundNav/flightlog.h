@@ -4,7 +4,7 @@
  * Flight recorder: the whole run (lap, trip to the gray centre, blind mode, tone targets) is kept in RAM so
  * the robot can run without the USB cable; key F dumps it afterwards.
  *  - Events: every log line (lap start, waypoints, BLIND ON, tones, ARRIVED, stops...) with its time, except
- *    the high-rate GOTO / LOC / RX POSE / SOUND lines. Written by the Monitor task (core 1) as it prints them.
+ *    the high-rate GOTO / LOC / RX POSE / SOUND / RUNNING lines. Written by the Monitor task (core 1) as it prints them.
  *  - Track: one record every FLIGHT_TRACK_MS from the Control task (core 0): state, the pose used to steer,
  *    the last camera pose and its age, the filter spread and the gray reading.
  * Both are rings (the oldest data is overwritten) and are cleared when a lap or the trip to the centre starts.

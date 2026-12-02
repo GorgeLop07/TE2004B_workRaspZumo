@@ -36,7 +36,8 @@ static bool build_lap(robot_t *r)
     if (!ok) return false;
     int from = 0;
     for (int i = 0; i < ROUTE_ORDER_COUNT; ++i) {
-        from = path_closest(&r->path, r->route_xy[i][0], r->route_xy[i][1], from, r->path.count);
+        /* P14 is both ends of the closed lap: the start is index 0, not the closest point (the end) */
+        from = i == 0 ? 0 : path_closest(&r->path, r->route_xy[i][0], r->route_xy[i][1], from, r->path.count);
         if (i == ROUTE_ORDER_COUNT - 1) from = r->path.count - 1;
         r->wp_path_idx[i] = from;
     }

@@ -91,7 +91,7 @@ encoders y las muestras de cámara grabados en vueltas reales por el mismo `pose
   se midió con la misma cámara del sistema de posicionamiento y está en `survey_route.h`, como puntos cada 15 mm.
 - `path.c` calcula la curvatura de cada punto y un **perfil de velocidad**:
   - En recta va a cruise (5500 PWM).
-  - En curvas con radio menor a 275 mm la velocidad baja como √R.
+  - En curvas con radio menor a 400 mm la velocidad baja como √R (configuración de la vuelta J, la más precisa).
   - Frena y acelera con límites por milímetro.
 - Al pasar cada waypoint, el Zumo registra el nombre y el tiempo (`Passed P5 at 6.10 s`).
 
