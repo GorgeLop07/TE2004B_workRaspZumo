@@ -17,6 +17,7 @@ const char *state_name(route_state_t s)
         case RUNNING: return "RUNNING";
         case PAUSED_DATA_LOSS: return "PAUSED_DATA_LOSS";
         case SOUND: return "SOUND";
+        case MAPPING: return "MAPPING";
         default: return "DONE";
     }
 }
@@ -24,6 +25,9 @@ const char *state_name(route_state_t s)
 static void print_help(void)
 {
     printf("Keys: B start lap (or button A, or the 1000 Hz tone while idle) | G go to gray centre now | W / K simulate white / black tone | + / - lap speed |\n"
+           "      M survey the gray field (zigzag, stores pose + gray) | N resume it | J dump the survey samples (CSV) |\n"
+           "      L blind mode: steer on encoders + gyro only, gray checked at the target (camera just logged) | O the same + gray map in the filter (experimental) |\n"
+           "      0 / 1 / 2 record the gray centre / white / black target at the robot's camera pose (robot still on the spot) |\n"
            "      [ / ] faster / slower curves (slow-down radius) | < / > turn gain | ( / ) straight lookahead | { / } ramps |\n"
            "      R read the gray sensors | Z calibration turn again | X stop | D dump lap log | C test CAN TX |\n"
            "      T task table (core, priority, CPU %%, stack) | V survey mode (A saves a point) | U undo point | S dump points | H help\n");
@@ -43,7 +47,7 @@ void console_poll(robot_t *r, bool *button_start)
     r->start_request = *button_start || k == 'b' || k == 'B' || r->tone_start;
     r->tone_start = false;
     if (k >= 'A' && k <= 'Z') k += 'a' - 'A';
-    bool lap_busy = r->state == RUNNING || r->state == PAUSED_DATA_LOSS;
+    bool lap_busy = r->state == RUNNING || r->state == PAUSED_DATA_LOSS || r->state == MAPPING;
 
     switch (k) {
     case 'h': case '?': print_help(); break;
@@ -55,8 +59,18 @@ void console_poll(robot_t *r, bool *button_start)
         }
         drive_stop(&r->drive);
         break;
-    case 'w': r->audio_dir = -1; printf("Simulated tone: go to WHITE.\n"); break;
-    case 'k': r->audio_dir = +1; printf("Simulated tone: go to BLACK.\n"); break;
+    case 'w': case 'k':
+        r->audio_dir = k == 'w' ? -1 : +1;
+        r->tone_field = k == 'w' ? SOUND_WHITE_FIELD : SOUND_BLACK_FIELD;
+        r->tone_new = true;
+        printf("Simulated tone: go to %s.\n", k == 'w' ? "WHITE" : "BLACK");
+        break;
+    case '0': case '1': case '2': if (!lap_busy) sound_record_target(r, k - '0'); break;
+    case 'm': if (!lap_busy) graymap_begin(r); break;
+    case 'j': if (!lap_busy) graymap_dump(); break;
+    case 'n': if (!lap_busy) graymap_resume(r); break;
+    case 'l': if (!lap_busy) blind_toggle(r, false); break;   /* encoders + gyro: test 2, 19 mm median error */
+    case 'o': if (!lap_busy) blind_toggle(r, true); break;    /* + gray map in the filter: 82 mm, experimental */
     case '+': case '=': case '-':
         if (lap_busy) break;
         r->lap_cruise += (k == '-') ? -250 : 250;
@@ -103,7 +117,7 @@ void console_poll(robot_t *r, bool *button_start)
                    (unsigned)g.timeout_mask);
         break;
     }
-    case 'z': if (r->state == SOUND) { r->begin_sound = true; printf("New calibration turn requested.\n"); } break;
+    case 'z': if (r->state == SOUND) { r->begin_sound = r->spin_request = true; printf("New calibration turn requested.\n"); } break;
     case 'g':
         if (r->state == CAN_MONITOR || r->state == DONE || r->state == SOUND) {
             r->transfer_request = true;

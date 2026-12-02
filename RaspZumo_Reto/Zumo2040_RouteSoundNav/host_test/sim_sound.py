@@ -37,12 +37,12 @@ def C(n): return float(re.search(r"#define %s\s+(-?[0-9.]+)" % n, cfg).group(1))
 P = Par(C("SOUND_SPEED"), C("SOUND_HEADING_KP"), C("SOUND_MAX_TURN"), C("SOUND_PIVOT_SPEED"), C("SOUND_PIVOT_ENTER_DEG"),
         C("SOUND_PIVOT_EXIT_DEG"), C("SOUND_WEAVE_PWM"), C("SOUND_WEAVE_PERIOD_MS") / 1000, C("SOUND_GRAD_MIN"),
         C("SOUND_DIR_SMOOTH"), C("GRAY_CENTER_X_MM"), C("GRAY_CENTER_Y_MM"), C("GRAY_FIELD_HALF_MM"), C("GRAY_EDGE_MARGIN_MM"))
-WINDOW, RIDGE, FWD, SPACING = int(C("SOUND_FIT_WINDOW")), C("SOUND_FIT_RIDGE"), C("GRAY_SENSOR_FORWARD_MM"), C("GRAY_SENSOR_SPACING_MM")
+WINDOW, RIDGE, FWD = int(C("SOUND_FIT_WINDOW")), C("SOUND_FIT_RIDGE"), C("GRAY_SENSOR_FORWARD_MM")
 MMT, NOM_TRACK, PERIOD, SPIN_PWM, SPIN_STEP = C("ODOM_MM_PER_TICK"), C("ROUTE_TRACK_WIDTH_MM"), C("SOUND_PERIOD_MS") / 1000, C("SOUND_SPIN_PWM"), math.radians(C("SOUND_SPIN_STEP_DEG"))
 MIN_SNR = C("SOUND_SPIN_MIN_SNR")
 cx, cy, hs = P.center_x, P.center_y, P.half_size
 white = np.array([cx - hs, cy - hs])
-LAT = [(2 - j) * SPACING for j in range(5)]
+LAT = [44.4, 9.5, 0.0, -9.5, -44.4]          # GRAY_SENSOR_LAT_MM in route_config.h
 
 def run(schedule, T, seed):
     rng = np.random.default_rng(seed)
@@ -86,7 +86,7 @@ def run(schedule, T, seed):
     cam_rot = (th - th_true0) * rng.normal(1.0, 0.01); od_rot = od.th - od0
     scale = cam_rot / od_rot
     offsets, gx, gy, snr = (F * 5)(), F(), F(), F()
-    ok = lib.spinscan_solve(ctypes.byref(scan), F(FWD), F(SPACING), F(scale), offsets, ctypes.byref(gx), ctypes.byref(gy), ctypes.byref(snr))
+    ok = lib.spinscan_solve(ctypes.byref(scan), F(FWD), (F * 5)(*LAT), F(scale), offsets, ctypes.byref(gx), ctypes.byref(gy), ctypes.byref(snr))
     true_dir = math.degrees(math.atan2(y - white[1], x - white[0]))   # uphill direction at the centre
     print(f"spin: odometry turned {math.degrees(od_rot):.0f} deg, camera {math.degrees(cam_rot):.0f} deg (scale {scale:.3f}); "
           f"solve ok={ok}, |g|={math.hypot(gx.value, gy.value):.2f} us/mm (units differ), snr={snr.value:.1f}, "

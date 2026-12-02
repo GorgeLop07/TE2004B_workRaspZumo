@@ -126,14 +126,6 @@ static void follow_step(robot_t *r)
     }
 
     bool at_end = idx >= ap->count - 1 && cross_track < ROUTE_LOST_DISTANCE_MM;
-    float to_center = hypotf(px - GRAY_CENTER_X_MM, py - GRAY_CENTER_Y_MM);
-    if (r->phase == PHASE_CENTER && (to_center < CENTER_CAPTURE_MM || at_end)) {
-        drive_stop(&r->drive);
-        r->begin_sound = true;
-        r->last_stop_reason = "at gray centre";
-        log_printf("At the gray field centre (%.0f mm off). Starting sound mode.\n", to_center);
-        return;
-    }
     if (at_end) {
         drive_stop(&r->drive);
         r->last_stop_reason = "lap complete";
@@ -153,7 +145,7 @@ static void follow_step(robot_t *r)
     /* Pure pursuit: aim at a point a lookahead distance ahead on the path; the circle through
      * the robot and that point gives the curvature to command. */
     float v = ap->pts[idx].speed;
-    float kk = (r->phase == PHASE_LAP) ? r->lap_k : 1.0f;
+    float kk = r->lap_k;
     float ratio = (v - ROUTE_MIN_SPEED * kk) / ((ROUTE_SPEED_REF - ROUTE_MIN_SPEED) * kk);
     if (ratio < 0.0f) ratio = 0.0f;
     if (ratio > 1.0f) ratio = 1.0f;
@@ -219,6 +211,8 @@ static void follow_step(robot_t *r)
     }
 }
 
+static void center_step(robot_t *r);
+
 void lap_step(robot_t *r)
 {
     if (r->state != RUNNING && r->state != PAUSED_DATA_LOSS) return;
@@ -240,41 +234,92 @@ void lap_step(robot_t *r)
         r->state = r->paused_from;
         log_printf("Camera samples restored; resuming %s.\n", state_name(r->state));
     }
-    follow_step(r);
+    if (r->phase == PHASE_CENTER) center_step(r);
+    else follow_step(r);
+}
+
+bool goto_tick(robot_t *r, float cruise, float capture_mm, const char *label, goto_out_t *out)
+{
+    if (absolute_time_diff_us(r->drive.last_fb, r->now) >= ROUTE_WHEEL_PERIOD_MS * 1000)
+        drive_feedback(&r->drive, r->now, 0, 0);
+    float x, y, th;
+    robot_pose(r, &x, &y, &th);
+    goto_params_t p = {
+        .cruise = cruise, .min_speed = CENTER_MIN_SPEED, .slow_mm = GOTO_SLOW_MM, .capture_mm = capture_mm,
+        .pivot_speed = GOTO_PIVOT_SPEED, .align_enter_deg = GOTO_ALIGN_ENTER_DEG,
+        .align_exit_deg = GOTO_ALIGN_EXIT_DEG, .look_min_mm = ROUTE_LOOKAHEAD_MIN_MM,
+        .max_curvature = ROUTE_MAX_CURVATURE, .track_mm = ROUTE_TRACK_WIDTH_MM,
+        .turn_gain_left = r->turn_gain_left, .turn_gain_right = r->turn_gain_right,
+    };
+    goto_step(&p, &r->nav, x, y, th, out);
+    /* Pivot boost: on the gray sheet (and with tired batteries) GOTO_PIVOT_SPEED sometimes stops turning
+     * for seconds. Every GOTO_BOOST_CHECK_MS that turned less than 2 deg, add GOTO_BOOST_STEP PWM. */
+    uint32_t now_ms = to_ms_since_boot(r->now);
+    if (!out->pivot) {
+        r->pivot_boost = 0;
+        r->pivot_ref_ms = 0;
+    } else if (r->pivot_ref_ms == 0) {
+        r->pivot_ref_ms = now_ms;
+        r->pivot_ref_th = th;
+    } else if (now_ms - r->pivot_ref_ms >= GOTO_BOOST_CHECK_MS) {
+        if (fabsf(wrap_rad(th - r->pivot_ref_th)) < 2.0f * (PI_F / 180.0f) &&
+            GOTO_PIVOT_SPEED + r->pivot_boost < GOTO_PIVOT_MAX)
+            r->pivot_boost += GOTO_BOOST_STEP;
+        r->pivot_ref_ms = now_ms;
+        r->pivot_ref_th = th;
+    }
+    if (out->pivot && r->pivot_boost) {
+        int sgn = out->right > 0 ? 1 : -1;
+        out->left = -sgn * (GOTO_PIVOT_SPEED + r->pivot_boost);
+        out->right = sgn * (GOTO_PIVOT_SPEED + r->pivot_boost);
+    }
+    if (out->arrived) drive_stop(&r->drive);
+    else if (out->pivot) drive_pivot(&r->drive, out->left, out->right);
+    else drive_command(&r->drive, out->left, out->right);
+    if (absolute_time_diff_us(r->last_report, r->now) >= 200000) {
+        r->last_report = r->now;
+        log_printf("GOTO %s %s %s=(%.0f,%.0f,%.0f deg) cam=(%d,%d)%s target=(%.0f,%.0f) d=%.0f err=%.0f cmd=%ld,%ld\n",
+                   label, out->pivot ? "PIVOT" : "ARC", r->blind ? "blind" : "est", x, y, th * (180.0f / PI_F),
+                   r->pose.x_mm, r->pose.y_mm, r->blind ? " (not used)" : "",
+                   r->nav.tx, r->nav.ty, out->dist_mm, out->err_deg, (long)r->drive.cmd_l, (long)r->drive.cmd_r);
+    }
+    return out->arrived;
+}
+
+/* After the lap: drive to the gray-field centre, then sound mode. */
+static void center_step(robot_t *r)
+{
+    goto_out_t o;
+    if (!goto_tick(r, CENTER_CRUISE_SPEED, CENTER_CAPTURE_MM, "to-centre", &o)) return;
+    r->begin_sound = true;
+    r->last_stop_reason = "at gray centre";
+    log_printf("At the gray field centre (%.0f mm off). Starting sound mode.\n", o.dist_mm);
 }
 
 void transfer_step(robot_t *r)
 {
     if (!r->transfer_request) return;
     r->transfer_request = false;
-    if (!r->encoders_ready || !r->pose_fresh) {
-        log_printf("Transfer refused: needs encoders ok and a fresh pose.\n");
+    if (!r->encoders_ready || !r->est.valid) {
+        log_printf("Transfer refused: needs encoders ok and a pose estimate (camera seen at least once).\n");
         if (r->state == RUNNING) r->state = DONE;
         return;
     }
-    float cx = GRAY_CENTER_X_MM, cy = GRAY_CENTER_Y_MM;
-    float xy[2][2] = { { (float)r->pose.x_mm, (float)r->pose.y_mm }, { cx, cy } };
-    if (hypotf(xy[0][0] - cx, xy[0][1] - cy) < CENTER_CAPTURE_MM) {
+    float x, y, th;
+    pose_est_get(&r->est, &x, &y, &th);
+    float cx = r->gray_target[0][0], cy = r->gray_target[0][1];
+    float d = hypotf(x - cx, y - cy);
+    if (d < CENTER_CAPTURE_MM) {
         log_printf("Already at the gray centre.\n");
         r->begin_sound = true;
         return;
     }
-    path_params_t cp = {
-        .spacing_mm = ROUTE_PATH_SPACING_MM, .corner_radius_mm = ROUTE_CORNER_RADIUS_MM,
-        .cruise_speed = CENTER_CRUISE_SPEED, .min_speed = CENTER_MIN_SPEED,
-        .slow_radius_mm = ROUTE_SLOW_RADIUS_MM, .decel_per_mm = ROUTE_DECEL_PER_MM,
-        .accel_per_mm = ROUTE_ACCEL_PER_MM, .end_speed = CENTER_END_SPEED,
-    };
-    if (!path_build(&r->center_path, (const float (*)[2])xy, 2, false, 0, &cp)) {
-        log_printf("Could not build the path to the centre.\n");
-        r->state = DONE;
-        return;
-    }
+    goto_start(&r->nav, cx, cy);
+    r->nav_field = 0;
     r->phase = PHASE_CENTER;
-    r->ap = &r->center_path;
-    r->path_idx = 0;
     r->pivoting = false;
     drive_reset(&r->drive, r->now);
     r->state = RUNNING;
-    log_printf("Path to the gray centre (%.0f,%.0f): %.0f mm. Turning toward it, then driving.\n", cx, cy, r->center_path.length);
+    log_printf("Going to the gray centre (%.0f,%.0f): %.0f mm from (%.0f,%.0f). Turning toward it, then driving.\n",
+               cx, cy, d, x, y);
 }

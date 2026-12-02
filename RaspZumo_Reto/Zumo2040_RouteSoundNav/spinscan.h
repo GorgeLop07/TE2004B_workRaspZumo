@@ -29,12 +29,12 @@ void spinscan_reset(spinscan_t *s);
 bool spinscan_add(spinscan_t *s, float theta_rad, const float v[SPIN_SENSORS]); /* false when full */
 float spinscan_rotation_rad(const spinscan_t *s);   /* total heading change so far */
 
-/* Sensor j is fwd_mm ahead of the spin centre and (2-j)*spacing_mm to the left
+/* Sensor j is fwd_mm ahead of the spin centre and lat_mm[j] to the left
  * (S1 leftmost). theta_scale multiplies the heading change (used to correct the
  * odometry with the camera). Outputs: offsets[5] (zero mean), gradient gx, gy in
  * reading units per mm (camera/odometry frame), and snr = fitted signal rms over
  * residual rms. Returns false if there is too little rotation (< 300 deg). */
-bool spinscan_solve(const spinscan_t *s, float fwd_mm, float spacing_mm, float theta_scale,
+bool spinscan_solve(const spinscan_t *s, float fwd_mm, const float lat_mm[SPIN_SENSORS], float theta_scale,
                     float offsets[SPIN_SENSORS], float *gx, float *gy, float *snr);
 
 #endif

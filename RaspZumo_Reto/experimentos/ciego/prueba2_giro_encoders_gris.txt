@@ -1,0 +1,741 @@
+## 1.5 s: sent l
+    1.7 [DONE] CAN=fresh frames=1670 age=39ms | x=-535 y=-242 ang=27.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=829us period max=10192us | gray reads=7151 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=4.7% core1=2.2% idle=193% | log drops=0 | stop=manual stop (X)
+    1.7 BLIND mode ON: pose from encoders + gyro + gray map only, starting at the camera pose (-534,-240,27 deg). The camera is only logged for comparison. L again to turn it off.
+    1.7 LOC blind=(-533,-241,27 deg) spread=20 ess=150 upd=0 | cam=(-534,-240,27 deg) err=2 mm 0 deg | turned gyro 0 enc 0 deg | locate pass max 2982 us
+    1.7 [DONE] CAN=fresh frames=1682 age=49ms | x=-535 y=-241 ang=27.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=933us period max=11403us | gray reads=7201 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=5.0% core1=7.3% idle=187% | log drops=0 | stop=manual stop (X)
+## 3.2 s: sent g
+    3.4 LOC blind=(-516,-249,28 deg) spread=14 ess=98 upd=5 | cam=(-535,-243,26 deg) err=20 mm 2 deg | turned gyro -0 enc 0 deg | locate pass max 37915 us
+    3.4 LOC blind=(-514,-248,28 deg) spread=12 ess=135 upd=10 | cam=(-535,-242,27 deg) err=22 mm 1 deg | turned gyro -0 enc 0 deg | locate pass max 38457 us
+    3.4 [DONE] CAN=fresh frames=1693 age=14ms | x=-535 y=-242 ang=27.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=2016us period max=10220us | gray reads=7251 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=5.8% core1=44.5% idle=149% | log drops=0 | stop=manual stop (X)
+    3.4 LOC blind=(-512,-247,27 deg) spread=10 ess=100 upd=15 | cam=(-534,-241,27 deg) err=23 mm 0 deg | turned gyro 0 enc 0 deg | locate pass max 38457 us
+    3.4 Go to gray centre requested.
+    3.4 Going to the gray centre (-5,-638): 662 mm from (-535,-242). Turning toward it, then driving.
+    3.4 GOTO to-centre PIVOT blind=(-512,-247,27 deg) cam=(-535,-242) (not used) target=(-5,-638) d=640 err=-65 cmd=1600,-1600
+    3.6 GOTO to-centre PIVOT blind=(-513,-246,23 deg) cam=(-535,-242) (not used) target=(-5,-638) d=642 err=-61 cmd=1600,-1600
+    3.6 LOC blind=(-514,-247,19 deg) spread=9 ess=81 upd=20 | cam=(-535,-240,23 deg) err=22 mm -4 deg | turned gyro -9 enc -8 deg | locate pass max 38457 us
+    3.8 GOTO to-centre PIVOT blind=(-515,-247,18 deg) cam=(-536,-242) (not used) target=(-5,-638) d=643 err=-56 cmd=1600,-1600
+    3.8 [RUNNING] CAN=fresh frames=1704 age=9ms | x=-536 y=-242 ang=19.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=2092us period max=10216us | gray reads=7301 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.3% core1=43.7% idle=150% | log drops=0 | stop=manual stop (X)
+    4.0 GOTO to-centre PIVOT blind=(-520,-248,14 deg) cam=(-538,-243) (not used) target=(-5,-638) d=646 err=-51 cmd=1600,-1600
+    4.2 LOC blind=(-523,-250,11 deg) spread=10 ess=77 upd=25 | cam=(-542,-243,13 deg) err=20 mm -2 deg | turned gyro -17 enc -17 deg | locate pass max 38457 us
+    4.2 GOTO to-centre PIVOT blind=(-523,-250,11 deg) cam=(-542,-243) (not used) target=(-5,-638) d=648 err=-47 cmd=1600,-1600
+    4.4 GOTO to-centre PIVOT blind=(-526,-249,8 deg) cam=(-544,-244) (not used) target=(-5,-638) d=650 err=-44 cmd=1600,-1600
+    4.6 GOTO to-centre PIVOT blind=(-529,-248,5 deg) cam=(-549,-244) (not used) target=(-5,-638) d=653 err=-42 cmd=1600,-1600
+    4.6 LOC blind=(-530,-247,5 deg) spread=10 ess=124 upd=30 | cam=(-550,-245,7 deg) err=20 mm -2 deg | turned gyro -23 enc -23 deg | locate pass max 38622 us
+    4.8 [RUNNING] CAN=fresh frames=1717 age=0ms | x=-550 y=-244 ang=7.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1113us period max=10182us | gray reads=7351 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.5% core1=44.0% idle=149% | log drops=0 | stop=manual stop (X)
+    4.8 GOTO to-centre PIVOT blind=(-531,-247,3 deg) cam=(-550,-245) (not used) target=(-5,-638) d=656 err=-40 cmd=1600,-1600
+    5.0 GOTO to-centre PIVOT blind=(-532,-247,2 deg) cam=(-551,-245) (not used) target=(-5,-638) d=657 err=-39 cmd=1600,-1600
+    5.2 LOC blind=(-532,-247,2 deg) spread=9 ess=100 upd=35 | cam=(-551,-243,3 deg) err=19 mm -1 deg | turned gyro -25 enc -25 deg | locate pass max 38622 us
+    5.2 GOTO to-centre PIVOT blind=(-532,-247,2 deg) cam=(-552,-244) (not used) target=(-5,-638) d=656 err=-39 cmd=1600,-1600
+    5.4 GOTO to-centre PIVOT blind=(-532,-247,2 deg) cam=(-552,-246) (not used) target=(-5,-638) d=656 err=-38 cmd=1900,-1900
+    5.6 GOTO to-centre PIVOT blind=(-532,-246,1 deg) cam=(-552,-243) (not used) target=(-5,-638) d=657 err=-38 cmd=1900,-1900
+    5.6 LOC blind=(-532,-245,1 deg) spread=10 ess=74 upd=40 | cam=(-552,-243,5 deg) err=20 mm -4 deg | turned gyro -25 enc -25 deg | locate pass max 39152 us
+    5.8 [RUNNING] CAN=fresh frames=1728 age=59ms | x=-552 y=-245 ang=4.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1990us period max=10183us | gray reads=7401 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=44.2% idle=149% | log drops=0 | stop=manual stop (X)
+    5.8 GOTO to-centre PIVOT blind=(-533,-245,-0 deg) cam=(-552,-245) (not used) target=(-5,-638) d=658 err=-37 cmd=1900,-1900
+    6.0 GOTO to-centre PIVOT blind=(-537,-244,-4 deg) cam=(-554,-245) (not used) target=(-5,-638) d=662 err=-32 cmd=1900,-1900
+    6.2 LOC blind=(-540,-243,-8 deg) spread=9 ess=126 upd=45 | cam=(-556,-246,-3 deg) err=17 mm -5 deg | turned gyro -33 enc -34 deg | locate pass max 39152 us
+    6.2 GOTO to-centre PIVOT blind=(-540,-243,-8 deg) cam=(-559,-247) (not used) target=(-5,-638) d=666 err=-28 cmd=1900,-1900
+    6.4 GOTO to-centre PIVOT blind=(-544,-241,-12 deg) cam=(-561,-246) (not used) target=(-5,-638) d=669 err=-24 cmd=1900,-1900
+    6.6 GOTO to-centre PIVOT blind=(-546,-241,-15 deg) cam=(-564,-246) (not used) target=(-5,-638) d=672 err=-21 cmd=1900,-1900
+    6.6 LOC blind=(-547,-240,-16 deg) spread=10 ess=99 upd=50 | cam=(-564,-246,-10 deg) err=18 mm -6 deg | turned gyro -41 enc -42 deg | locate pass max 39152 us
+    6.8 [RUNNING] CAN=fresh frames=1740 age=59ms | x=-564 y=-246 ang=-10.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1080us period max=10190us | gray reads=7451 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.6% core1=43.9% idle=149% | log drops=0 | stop=manual stop (X)
+    6.8 GOTO to-centre PIVOT blind=(-549,-239,-18 deg) cam=(-564,-246) (not used) target=(-5,-638) d=674 err=-18 cmd=1900,-1900
+    7.0 GOTO to-centre PIVOT blind=(-552,-237,-21 deg) cam=(-566,-246) (not used) target=(-5,-638) d=678 err=-15 cmd=1900,-1900
+    7.2 LOC blind=(-549,-238,-21 deg) spread=10 ess=134 upd=55 | cam=(-570,-246,-15 deg) err=23 mm -6 deg | turned gyro -43 enc -45 deg | locate pass max 39152 us
+    7.2 GOTO to-centre ARC blind=(-540,-241,-21 deg) cam=(-570,-247) (not used) target=(-5,-638) d=667 err=-16 cmd=1645,1407
+    7.4 GOTO to-centre ARC blind=(-524,-247,-19 deg) cam=(-552,-253) (not used) target=(-5,-638) d=650 err=-18 cmd=1651,1389
+    7.6 GOTO to-centre ARC blind=(-507,-253,-18 deg) cam=(-542,-257) (not used) target=(-5,-638) d=632 err=-19 cmd=1640,1370
+    7.6 LOC blind=(-502,-254,-18 deg) spread=10 ess=118 upd=60 | cam=(-531,-259,-13 deg) err=29 mm -5 deg | turned gyro -42 enc -44 deg | locate pass max 39152 us
+    7.8 [RUNNING] CAN=fresh frames=1752 age=69ms | x=-531 y=-259 ang=-13.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1227us period max=10186us | gray reads=7501 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=44.1% idle=149% | log drops=0 | stop=manual stop (X)
+    7.8 GOTO to-centre ARC blind=(-489,-259,-18 deg) cam=(-514,-266) (not used) target=(-5,-638) d=615 err=-20 cmd=1644,1357
+    8.0 GOTO to-centre ARC blind=(-467,-265,-17 deg) cam=(-502,-270) (not used) target=(-5,-638) d=594 err=-22 cmd=1654,1346
+    8.2 LOC blind=(-459,-267,-17 deg) spread=10 ess=94 upd=65 | cam=(-497,-272,-12 deg) err=39 mm -5 deg | turned gyro -41 enc -44 deg | locate pass max 39152 us
+    8.2 GOTO to-centre ARC blind=(-451,-269,-17 deg) cam=(-484,-274) (not used) target=(-5,-638) d=579 err=-23 cmd=1661,1333
+    8.4 GOTO to-centre ARC blind=(-435,-274,-17 deg) cam=(-463,-281) (not used) target=(-5,-638) d=563 err=-23 cmd=1666,1330
+    8.6 LOC blind=(-419,-279,-17 deg) spread=11 ess=94 upd=70 | cam=(-453,-286,-13 deg) err=35 mm -4 deg | turned gyro -41 enc -44 deg | locate pass max 39152 us
+    8.6 GOTO to-centre ARC blind=(-419,-279,-17 deg) cam=(-453,-286) (not used) target=(-5,-638) d=548 err=-24 cmd=1670,1315
+    8.8 [RUNNING] CAN=fresh frames=1763 age=59ms | x=-453 y=-286 ang=-13.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1938us period max=10203us | gray reads=7551 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=43.3% idle=150% | log drops=0 | stop=manual stop (X)
+    8.8 GOTO to-centre ARC blind=(-402,-283,-17 deg) cam=(-435,-292) (not used) target=(-5,-638) d=533 err=-25 cmd=1666,1299
+    9.0 GOTO to-centre ARC blind=(-386,-288,-17 deg) cam=(-424,-294) (not used) target=(-5,-638) d=517 err=-26 cmd=1672,1286
+    9.2 LOC blind=(-377,-291,-17 deg) spread=12 ess=91 upd=75 | cam=(-410,-300,-12 deg) err=34 mm -5 deg | turned gyro -42 enc -45 deg | locate pass max 39152 us
+    9.2 GOTO to-centre ARC blind=(-369,-294,-17 deg) cam=(-396,-302) (not used) target=(-5,-638) d=501 err=-26 cmd=1685,1279
+    9.4 GOTO to-centre ARC blind=(-354,-299,-18 deg) cam=(-379,-307) (not used) target=(-5,-638) d=487 err=-27 cmd=1698,1276
+    9.6 LOC blind=(-339,-303,-18 deg) spread=13 ess=89 upd=80 | cam=(-369,-311,-14 deg) err=31 mm -4 deg | turned gyro -42 enc -46 deg | locate pass max 39152 us
+    9.6 GOTO to-centre ARC blind=(-339,-303,-18 deg) cam=(-369,-311) (not used) target=(-5,-638) d=473 err=-27 cmd=1702,1261
+    9.8 [RUNNING] CAN=fresh frames=1775 age=84ms | x=-369 y=-311 ang=-14.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1902us period max=10185us | gray reads=7601 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=43.2% idle=150% | log drops=0 | stop=manual stop (X)
+    9.8 GOTO to-centre ARC blind=(-324,-307,-18 deg) cam=(-349,-319) (not used) target=(-5,-638) d=459 err=-29 cmd=1704,1239
+   10.0 GOTO to-centre ARC blind=(-308,-312,-18 deg) cam=(-336,-324) (not used) target=(-5,-638) d=445 err=-29 cmd=1706,1220
+   10.2 LOC blind=(-300,-314,-18 deg) spread=14 ess=79 upd=85 | cam=(-336,-324,-13 deg) err=37 mm -5 deg | turned gyro -43 enc -47 deg | locate pass max 39152 us
+   10.2 GOTO to-centre ARC blind=(-288,-318,-18 deg) cam=(-324,-329) (not used) target=(-5,-638) d=428 err=-30 cmd=1712,1198
+   10.4 GOTO to-centre ARC blind=(-273,-324,-19 deg) cam=(-301,-335) (not used) target=(-5,-638) d=413 err=-31 cmd=1721,1182
+   10.6 LOC blind=(-262,-328,-19 deg) spread=15 ess=78 upd=90 | cam=(-298,-337,-15 deg) err=37 mm -4 deg | turned gyro -43 enc -48 deg | locate pass max 39152 us
+   10.8 GOTO to-centre ARC blind=(-259,-329,-19 deg) cam=(-293,-339) (not used) target=(-5,-638) d=400 err=-32 cmd=1736,1172
+   10.8 [RUNNING] CAN=fresh frames=1786 age=74ms | x=-298 y=-337 ang=-15.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1055us period max=10225us | gray reads=7651 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=43.1% idle=150% | log drops=0 | stop=manual stop (X)
+   11.0 GOTO to-centre ARC blind=(-242,-334,-19 deg) cam=(-275,-346) (not used) target=(-5,-638) d=385 err=-33 cmd=1736,1147
+   11.2 GOTO to-centre ARC blind=(-228,-340,-20 deg) cam=(-266,-349) (not used) target=(-5,-638) d=372 err=-34 cmd=1741,1132
+   11.2 LOC blind=(-228,-340,-20 deg) spread=17 ess=149 upd=95 | cam=(-266,-349,-16 deg) err=39 mm -4 deg | turned gyro -44 enc -49 deg | locate pass max 39152 us
+   11.4 GOTO to-centre ARC blind=(-213,-345,-20 deg) cam=(-253,-355) (not used) target=(-5,-638) d=359 err=-34 cmd=1746,1102
+   11.6 GOTO to-centre ARC blind=(-199,-351,-21 deg) cam=(-235,-360) (not used) target=(-5,-638) d=346 err=-35 cmd=1752,1085
+   11.6 LOC blind=(-191,-354,-22 deg) spread=18 ess=146 upd=100 | cam=(-226,-363,-17 deg) err=36 mm -5 deg | turned gyro -46 enc -51 deg | locate pass max 39152 us
+   11.8 [RUNNING] CAN=fresh frames=1797 age=64ms | x=-226 y=-363 ang=-17.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=2134us period max=10205us | gray reads=7701 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.4% idle=150% | log drops=0 | stop=manual stop (X)
+   11.8 GOTO to-centre ARC blind=(-184,-358,-22 deg) cam=(-218,-368) (not used) target=(-5,-638) d=333 err=-35 cmd=1762,1067
+   12.0 GOTO to-centre ARC blind=(-170,-364,-22 deg) cam=(-211,-370) (not used) target=(-5,-638) d=320 err=-36 cmd=1775,1045
+   12.2 LOC blind=(-158,-369,-23 deg) spread=19 ess=141 upd=105 | cam=(-193,-378,-18 deg) err=37 mm -5 deg | turned gyro -47 enc -52 deg | locate pass max 39152 us
+   12.2 GOTO to-centre ARC blind=(-158,-369,-23 deg) cam=(-193,-378) (not used) target=(-5,-638) d=309 err=-37 cmd=1788,1022
+   12.4 GOTO to-centre ARC blind=(-146,-374,-24 deg) cam=(-177,-386) (not used) target=(-5,-638) d=299 err=-38 cmd=1793,999
+   12.6 GOTO to-centre ARC blind=(-133,-379,-24 deg) cam=(-173,-389) (not used) target=(-5,-638) d=289 err=-39 cmd=1793,968
+   12.6 LOC blind=(-127,-382,-25 deg) spread=21 ess=141 upd=110 | cam=(-159,-392,-19 deg) err=33 mm -6 deg | turned gyro -49 enc -54 deg | locate pass max 39152 us
+   12.8 [RUNNING] CAN=fresh frames=1809 age=64ms | x=-159 y=-392 ang=-19.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1887us period max=10237us | gray reads=7751 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=43.0% idle=150% | log drops=0 | stop=manual stop (X)
+   12.8 GOTO to-centre ARC blind=(-121,-385,-25 deg) cam=(-156,-394) (not used) target=(-5,-638) d=278 err=-40 cmd=1801,935
+   13.0 GOTO to-centre ARC blind=(-108,-391,-26 deg) cam=(-140,-403) (not used) target=(-5,-638) d=268 err=-41 cmd=1798,891
+   13.2 LOC blind=(-95,-398,-27 deg) spread=22 ess=140 upd=115 | cam=(-127,-410,-23 deg) err=34 mm -4 deg | turned gyro -51 enc -56 deg | locate pass max 39152 us
+   13.2 GOTO to-centre ARC blind=(-95,-398,-27 deg) cam=(-127,-410) (not used) target=(-5,-638) d=256 err=-42 cmd=1805,859
+   13.4 GOTO to-centre ARC blind=(-84,-405,-28 deg) cam=(-111,-420) (not used) target=(-5,-638) d=246 err=-43 cmd=1816,831
+   13.6 GOTO to-centre ARC blind=(-73,-412,-29 deg) cam=(-103,-424) (not used) target=(-5,-638) d=236 err=-44 cmd=1829,797
+   13.6 LOC blind=(-68,-415,-29 deg) spread=24 ess=134 upd=120 | cam=(-103,-424,-23 deg) err=36 mm -6 deg | turned gyro -53 enc -58 deg | locate pass max 39152 us
+   13.8 [RUNNING] CAN=fresh frames=1820 age=54ms | x=-96 y=-428 ang=-24.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1854us period max=10208us | gray reads=7801 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.0% idle=150% | log drops=0 | stop=manual stop (X)
+   13.8 GOTO to-centre ARC blind=(-61,-422,-30 deg) cam=(-92,-432) (not used) target=(-5,-638) d=224 err=-45 cmd=1843,765
+   14.0 GOTO to-centre ARC blind=(-53,-429,-31 deg) cam=(-85,-433) (not used) target=(-5,-638) d=214 err=-46 cmd=1851,734
+   14.2 LOC blind=(-45,-434,-32 deg) spread=26 ess=119 upd=125 | cam=(-81,-437,-26 deg) err=36 mm -6 deg | turned gyro -55 enc -60 deg | locate pass max 39152 us
+   14.2 GOTO to-centre ARC blind=(-43,-434,-32 deg) cam=(-72,-443) (not used) target=(-5,-638) d=207 err=-47 cmd=1830,691
+   14.4 GOTO to-centre ARC blind=(-30,-439,-33 deg) cam=(-65,-444) (not used) target=(-5,-638) d=201 err=-50 cmd=1782,631
+   14.6 GOTO to-centre ARC blind=(-19,-444,-34 deg) cam=(-55,-454) (not used) target=(-5,-638) d=195 err=-51 cmd=1737,577
+   14.6 LOC blind=(-19,-444,-34 deg) spread=26 ess=132 upd=130 | cam=(-55,-454,-29 deg) err=37 mm -5 deg | turned gyro -58 enc -64 deg | locate pass max 39152 us
+   14.8 [RUNNING] CAN=fresh frames=1832 age=44ms | x=-52 y=-454 ang=-27.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=2052us period max=10274us | gray reads=7851 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=42.8% idle=150% | log drops=0 | stop=manual stop (X)
+   14.8 GOTO to-centre ARC blind=(-10,-450,-36 deg) cam=(-44,-459) (not used) target=(-5,-638) d=188 err=-53 cmd=1698,532
+   15.0 GOTO to-centre ARC blind=(-2,-455,-37 deg) cam=(-37,-466) (not used) target=(-5,-638) d=183 err=-54 cmd=1660,495
+   15.2 LOC blind=(2,-457,-38 deg) spread=26 ess=133 upd=135 | cam=(-31,-470,-31 deg) err=36 mm -7 deg | turned gyro -62 enc -68 deg | locate pass max 39152 us
+   15.2 GOTO to-centre ARC blind=(6,-459,-38 deg) cam=(-29,-474) (not used) target=(-5,-638) d=180 err=-55 cmd=1625,463
+   15.4 GOTO to-centre ARC blind=(12,-463,-39 deg) cam=(-19,-481) (not used) target=(-5,-638) d=176 err=-57 cmd=1631,443
+   15.6 LOC blind=(17,-467,-40 deg) spread=26 ess=129 upd=140 | cam=(-13,-485,-34 deg) err=35 mm -6 deg | turned gyro -64 enc -70 deg | locate pass max 39152 us
+   15.6 GOTO to-centre ARC blind=(17,-467,-40 deg) cam=(-13,-485) (not used) target=(-5,-638) d=172 err=-58 cmd=1649,428
+   15.8 [RUNNING] CAN=fresh frames=1843 age=14ms | x=-13 y=-485 ang=-34.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1817us period max=10186us | gray reads=7901 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=42.6% idle=150% | log drops=0 | stop=manual stop (X)
+   15.8 GOTO to-centre ARC blind=(23,-472,-41 deg) cam=(-8,-489) (not used) target=(-5,-638) d=168 err=-59 cmd=1673,414
+   16.0 GOTO to-centre PIVOT blind=(28,-477,-42 deg) cam=(-3,-493) (not used) target=(-5,-638) d=165 err=-60 cmd=1600,-1600
+   16.2 LOC blind=(28,-477,-44 deg) spread=26 ess=117 upd=145 | cam=(-3,-493,-36 deg) err=35 mm -8 deg | turned gyro -69 enc -74 deg | locate pass max 39152 us
+   16.2 GOTO to-centre PIVOT blind=(28,-477,-48 deg) cam=(2,-497) (not used) target=(-5,-638) d=164 err=-54 cmd=1600,-1600
+   16.4 GOTO to-centre PIVOT blind=(25,-475,-52 deg) cam=(-1,-496) (not used) target=(-5,-638) d=166 err=-48 cmd=1600,-1600
+   16.6 LOC blind=(23,-470,-57 deg) spread=25 ess=103 upd=150 | cam=(-1,-492,-49 deg) err=32 mm -8 deg | turned gyro -81 enc -86 deg | locate pass max 39152 us
+   16.6 GOTO to-centre PIVOT blind=(23,-470,-57 deg) cam=(-4,-490) (not used) target=(-5,-638) d=170 err=-43 cmd=1600,-1600
+   16.8 [RUNNING] CAN=fresh frames=1854 age=24ms | x=-4 y=-490 ang=-52.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1798us period max=10210us | gray reads=7951 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.7% idle=150% | log drops=0 | stop=manual stop (X)
+   16.8 GOTO to-centre PIVOT blind=(22,-466,-60 deg) cam=(-5,-490) (not used) target=(-5,-638) d=174 err=-39 cmd=1600,-1600
+   17.0 GOTO to-centre PIVOT blind=(20,-462,-63 deg) cam=(-5,-486) (not used) target=(-5,-638) d=177 err=-35 cmd=1600,-1600
+   17.2 LOC blind=(20,-460,-65 deg) spread=24 ess=99 upd=155 | cam=(-5,-486,-58 deg) err=36 mm -7 deg | turned gyro -89 enc -94 deg | locate pass max 39152 us
+   17.2 GOTO to-centre PIVOT blind=(19,-459,-66 deg) cam=(-6,-481) (not used) target=(-5,-638) d=181 err=-32 cmd=1600,-1600
+   17.4 GOTO to-centre PIVOT blind=(19,-455,-69 deg) cam=(-10,-478) (not used) target=(-5,-638) d=184 err=-29 cmd=1600,-1600
+   17.6 LOC blind=(18,-452,-72 deg) spread=22 ess=99 upd=160 | cam=(-10,-479,-67 deg) err=39 mm -5 deg | turned gyro -96 enc -101 deg | locate pass max 39152 us
+   17.6 GOTO to-centre PIVOT blind=(18,-452,-72 deg) cam=(-9,-479) (not used) target=(-5,-638) d=187 err=-26 cmd=1600,-1600
+   17.8 [RUNNING] CAN=fresh frames=1866 age=69ms | x=-10 y=-479 ang=-67.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1725us period max=10200us | gray reads=8001 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=42.8% idle=150% | log drops=0 | stop=manual stop (X)
+   17.8 At the gray field centre (190 mm off). Starting sound mode.
+   17.8 SOUND mode: waiting for a tone. 1000 Hz -> WHITE (490,-1060), 1300 Hz -> BLACK (-500,-215). Keys W / K simulate them.
+## 19.3 s: sent k
+   19.5 LOC blind=(17,-448,-74 deg) spread=22 ess=97 upd=165 | cam=(-10,-474,-73 deg) err=38 mm -1 deg | turned gyro -99 enc -104 deg | locate pass max 39152 us
+   19.5 LOC blind=(17,-448,-74 deg) spread=22 ess=94 upd=170 | cam=(-11,-473,-72 deg) err=37 mm -2 deg | turned gyro -99 enc -104 deg | locate pass max 39152 us
+   19.5 [SOUND] CAN=fresh frames=1878 age=34ms | x=-11 y=-475 ang=-72.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1777us period max=10226us | gray reads=8051 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=5.3% core1=42.1% idle=153% | log drops=0 | stop=at gray centre
+   19.5 LOC blind=(17,-449,-74 deg) spread=22 ess=89 upd=175 | cam=(-12,-475,-72 deg) err=39 mm -2 deg | turned gyro -99 enc -104 deg | locate pass max 39152 us
+   19.5 Simulated tone: go to BLACK.
+   19.5 Tone -> BLACK target (-500,-215).
+   19.5 GOTO BLACK PIVOT blind=(17,-449,-74 deg) cam=(-10,-474) (not used) target=(-500,-215) d=567 err=-130 cmd=1600,-1600
+   19.5 LOC blind=(17,-448,-77 deg) spread=21 ess=86 upd=180 | cam=(-10,-474,-73 deg) err=37 mm -4 deg | turned gyro -102 enc -107 deg | locate pass max 39152 us
+   19.7 GOTO BLACK PIVOT blind=(17,-448,-77 deg) cam=(-10,-474) (not used) target=(-500,-215) d=567 err=-127 cmd=1600,-1600
+   19.7 [SOUND] CAN=fresh frames=1890 age=14ms | x=-10 y=-474 ang=-73.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=2509us period max=10207us | gray reads=8101 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=5.7% core1=42.2% idle=152% | log drops=0 | stop=at gray centre
+   19.9 GOTO BLACK PIVOT blind=(16,-445,-80 deg) cam=(-10,-473) (not used) target=(-500,-215) d=565 err=-124 cmd=1600,-1600
+   20.1 GOTO BLACK PIVOT blind=(16,-442,-83 deg) cam=(-11,-468) (not used) target=(-500,-215) d=564 err=-121 cmd=1600,-1600
+   20.1 LOC blind=(16,-441,-84 deg) spread=21 ess=83 upd=185 | cam=(-11,-469,-83 deg) err=39 mm -1 deg | turned gyro -109 enc -114 deg | locate pass max 39152 us
+   20.3 GOTO BLACK PIVOT blind=(15,-440,-85 deg) cam=(-11,-469) (not used) target=(-500,-215) d=562 err=-118 cmd=1600,-1600
+   20.5 GOTO BLACK PIVOT blind=(15,-437,-88 deg) cam=(-9,-463) (not used) target=(-500,-215) d=561 err=-115 cmd=1600,-1600
+   20.5 LOC blind=(14,-435,-90 deg) spread=22 ess=150 upd=190 | cam=(-11,-464,-87 deg) err=38 mm -3 deg | turned gyro -115 enc -120 deg | locate pass max 39152 us
+   20.7 GOTO BLACK PIVOT blind=(14,-435,-90 deg) cam=(-10,-462) (not used) target=(-500,-215) d=559 err=-113 cmd=1600,-1600
+   20.7 [SOUND] CAN=fresh frames=1901 age=34ms | x=-10 y=-462 ang=-88.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1811us period max=10201us | gray reads=8151 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=43.4% idle=150% | log drops=0 | stop=at gray centre
+   20.9 GOTO BLACK PIVOT blind=(14,-433,-93 deg) cam=(-12,-459) (not used) target=(-500,-215) d=558 err=-110 cmd=1600,-1600
+   21.1 GOTO BLACK PIVOT blind=(14,-430,-94 deg) cam=(-10,-458) (not used) target=(-500,-215) d=557 err=-108 cmd=1600,-1600
+   21.1 LOC blind=(14,-430,-95 deg) spread=22 ess=143 upd=195 | cam=(-10,-458,-93 deg) err=37 mm -2 deg | turned gyro -120 enc -124 deg | locate pass max 39152 us
+   21.3 GOTO BLACK PIVOT blind=(14,-430,-95 deg) cam=(-10,-458) (not used) target=(-500,-215) d=557 err=-108 cmd=1600,-1600
+   21.5 GOTO BLACK PIVOT blind=(13,-429,-95 deg) cam=(-10,-458) (not used) target=(-500,-215) d=556 err=-108 cmd=1900,-1900
+   21.5 LOC blind=(13,-429,-95 deg) spread=22 ess=135 upd=200 | cam=(-10,-457,-93 deg) err=36 mm -2 deg | turned gyro -120 enc -124 deg | locate pass max 39152 us
+   21.7 GOTO BLACK PIVOT blind=(13,-429,-95 deg) cam=(-10,-457) (not used) target=(-500,-215) d=556 err=-108 cmd=1900,-1900
+   21.7 [SOUND] CAN=fresh frames=1914 age=19ms | x=-10 y=-457 ang=-93.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1189us period max=10296us | gray reads=8201 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.6% core1=42.9% idle=150% | log drops=0 | stop=at gray centre
+   21.9 GOTO BLACK PIVOT blind=(13,-428,-95 deg) cam=(-10,-457) (not used) target=(-500,-215) d=556 err=-108 cmd=1900,-1900
+   22.1 GOTO BLACK PIVOT blind=(13,-428,-95 deg) cam=(-10,-458) (not used) target=(-500,-215) d=556 err=-108 cmd=2200,-2200
+   22.1 LOC blind=(13,-428,-95 deg) spread=23 ess=124 upd=205 | cam=(-10,-458,-92 deg) err=38 mm -3 deg | turned gyro -120 enc -124 deg | locate pass max 39152 us
+   22.3 GOTO BLACK PIVOT blind=(13,-428,-94 deg) cam=(-10,-458) (not used) target=(-500,-215) d=555 err=-108 cmd=2200,-2200
+   22.5 GOTO BLACK PIVOT blind=(13,-426,-96 deg) cam=(-10,-458) (not used) target=(-500,-215) d=555 err=-106 cmd=2500,-2500
+   22.5 LOC blind=(14,-422,-100 deg) spread=23 ess=116 upd=210 | cam=(-10,-457,-92 deg) err=42 mm -8 deg | turned gyro -125 enc -130 deg | locate pass max 39152 us
+   22.7 [SOUND] CAN=fresh frames=1926 age=34ms | x=-9 y=-456 ang=-95.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1841us period max=10216us | gray reads=8251 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.5% core1=42.9% idle=150% | log drops=0 | stop=at gray centre
+   22.7 GOTO BLACK PIVOT blind=(14,-418,-104 deg) cam=(-9,-454) (not used) target=(-500,-215) d=553 err=-98 cmd=2500,-2500
+   22.9 GOTO BLACK PIVOT blind=(17,-409,-111 deg) cam=(-8,-446) (not used) target=(-500,-215) d=552 err=-89 cmd=2500,-2500
+   23.1 LOC blind=(19,-402,-118 deg) spread=22 ess=103 upd=215 | cam=(-7,-444,-110 deg) err=50 mm -8 deg | turned gyro -144 enc -149 deg | locate pass max 39152 us
+   23.1 GOTO BLACK PIVOT blind=(19,-402,-118 deg) cam=(-7,-444) (not used) target=(-500,-215) d=552 err=-82 cmd=2500,-2500
+   23.3 GOTO BLACK PIVOT blind=(23,-396,-125 deg) cam=(-3,-436) (not used) target=(-500,-215) d=553 err=-74 cmd=2500,-2500
+   23.5 GOTO BLACK PIVOT blind=(27,-390,-133 deg) cam=(2,-431) (not used) target=(-500,-215) d=555 err=-66 cmd=2500,-2500
+   23.5 LOC blind=(27,-389,-140 deg) spread=22 ess=92 upd=220 | cam=(2,-431,-126 deg) err=49 mm -14 deg | turned gyro -166 enc -171 deg | locate pass max 39152 us
+   23.7 [SOUND] CAN=fresh frames=1938 age=84ms | x=2 y=-431 ang=-126.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1987us period max=11364us | gray reads=8301 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.6% core1=42.7% idle=150% | log drops=0 | stop=at gray centre
+   23.7 GOTO BLACK PIVOT blind=(27,-389,-148 deg) cam=(7,-429) (not used) target=(-500,-215) d=555 err=-50 cmd=2500,-2500
+   23.9 GOTO BLACK PIVOT blind=(28,-387,-166 deg) cam=(9,-427) (not used) target=(-500,-215) d=555 err=-32 cmd=2500,-2500
+   24.1 LOC blind=(28,-386,174 deg) spread=22 ess=75 upd=225 | cam=(8,-432,-172 deg) err=50 mm -14 deg | turned gyro -213 enc -213 deg | locate pass max 39152 us
+   24.1 GOTO BLACK ARC blind=(28,-386,174 deg) cam=(7,-434) (not used) target=(-500,-215) d=555 err=-12 cmd=1479,1262
+   24.3 GOTO BLACK ARC blind=(15,-385,173 deg) cam=(6,-437) (not used) target=(-500,-215) d=543 err=-11 cmd=1446,1263
+   24.5 GOTO BLACK ARC blind=(-4,-384,173 deg) cam=(-11,-434) (not used) target=(-500,-215) d=524 err=-12 cmd=1456,1256
+   24.5 LOC blind=(-7,-384,173 deg) spread=22 ess=149 upd=230 | cam=(-16,-433,172 deg) err=50 mm 1 deg | turned gyro -212 enc -211 deg | locate pass max 39152 us
+   24.7 [SOUND] CAN=fresh frames=1949 age=69ms | x=-16 y=-433 ang=172.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1301us period max=10293us | gray reads=8351 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.4% idle=150% | log drops=0 | stop=at gray centre
+   24.7 GOTO BLACK ARC blind=(-18,-383,174 deg) cam=(-21,-432) (not used) target=(-500,-215) d=510 err=-13 cmd=1468,1253
+   24.9 GOTO BLACK ARC blind=(-37,-381,174 deg) cam=(-43,-430) (not used) target=(-500,-215) d=492 err=-14 cmd=1472,1236
+   25.1 LOC blind=(-45,-380,174 deg) spread=21 ess=148 upd=235 | cam=(-49,-427,171 deg) err=47 mm 3 deg | turned gyro -211 enc -211 deg | locate pass max 39152 us
+   25.1 GOTO BLACK ARC blind=(-53,-378,174 deg) cam=(-59,-427) (not used) target=(-500,-215) d=476 err=-15 cmd=1473,1223
+   25.3 GOTO BLACK ARC blind=(-71,-376,175 deg) cam=(-75,-424) (not used) target=(-500,-215) d=458 err=-15 cmd=1474,1214
+   25.5 LOC blind=(-86,-373,175 deg) spread=20 ess=145 upd=240 | cam=(-84,-423,173 deg) err=50 mm 2 deg | turned gyro -211 enc -211 deg | locate pass max 39152 us
+   25.5 GOTO BLACK ARC blind=(-86,-373,175 deg) cam=(-84,-423) (not used) target=(-500,-215) d=443 err=-16 cmd=1496,1221
+   25.7 [SOUND] CAN=fresh frames=1960 age=19ms | x=-84 y=-423 ang=173.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1846us period max=10185us | gray reads=8401 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.9% idle=150% | log drops=0 | stop=at gray centre
+   25.9 GOTO BLACK ARC blind=(-101,-372,175 deg) cam=(-107,-419) (not used) target=(-500,-215) d=429 err=-16 cmd=1511,1220
+   26.1 GOTO BLACK ARC blind=(-114,-371,175 deg) cam=(-122,-417) (not used) target=(-500,-215) d=416 err=-17 cmd=1526,1227
+   26.1 LOC blind=(-120,-371,174 deg) spread=19 ess=146 upd=245 | cam=(-122,-417,172 deg) err=46 mm 2 deg | turned gyro -211 enc -211 deg | locate pass max 39152 us
+   26.3 GOTO BLACK ARC blind=(-127,-370,174 deg) cam=(-131,-417) (not used) target=(-500,-215) d=404 err=-17 cmd=1533,1220
+   26.5 GOTO BLACK ARC blind=(-141,-369,174 deg) cam=(-150,-414) (not used) target=(-500,-215) d=391 err=-17 cmd=1539,1216
+   26.5 LOC blind=(-156,-366,173 deg) spread=18 ess=145 upd=250 | cam=(-156,-413,172 deg) err=47 mm 1 deg | turned gyro -212 enc -212 deg | locate pass max 39152 us
+   26.7 GOTO BLACK ARC blind=(-156,-366,173 deg) cam=(-162,-413) (not used) target=(-500,-215) d=376 err=-17 cmd=1546,1207
+   26.7 [SOUND] CAN=fresh frames=1973 age=59ms | x=-162 y=-413 ang=172.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1865us period max=10215us | gray reads=8451 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.9% idle=150% | log drops=0 | stop=at gray centre
+   26.9 GOTO BLACK ARC blind=(-171,-364,173 deg) cam=(-175,-410) (not used) target=(-500,-215) d=361 err=-17 cmd=1549,1202
+   27.1 GOTO BLACK ARC blind=(-187,-362,172 deg) cam=(-191,-407) (not used) target=(-500,-215) d=346 err=-17 cmd=1573,1202
+   27.1 LOC blind=(-194,-361,172 deg) spread=18 ess=144 upd=255 | cam=(-196,-406,171 deg) err=45 mm 1 deg | turned gyro -214 enc -214 deg | locate pass max 39152 us
+   27.4 GOTO BLACK ARC blind=(-201,-360,172 deg) cam=(-210,-404) (not used) target=(-500,-215) d=332 err=-18 cmd=1585,1201
+   27.6 GOTO BLACK ARC blind=(-215,-358,171 deg) cam=(-222,-402) (not used) target=(-500,-215) d=319 err=-18 cmd=1606,1194
+   27.6 LOC blind=(-229,-356,171 deg) spread=17 ess=141 upd=260 | cam=(-229,-400,169 deg) err=44 mm 2 deg | turned gyro -215 enc -215 deg | locate pass max 39152 us
+   27.8 GOTO BLACK ARC blind=(-229,-356,171 deg) cam=(-238,-399) (not used) target=(-500,-215) d=305 err=-18 cmd=1619,1189
+   27.8 [SOUND] CAN=fresh frames=1984 age=14ms | x=-229 y=-400 ang=169.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=2147us period max=10224us | gray reads=8501 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.1% idle=150% | log drops=0 | stop=at gray centre
+   28.0 GOTO BLACK ARC blind=(-243,-353,170 deg) cam=(-246,-396) (not used) target=(-500,-215) d=292 err=-19 cmd=1627,1174
+   28.2 GOTO BLACK ARC blind=(-256,-350,170 deg) cam=(-266,-394) (not used) target=(-500,-215) d=279 err=-19 cmd=1636,1159
+   28.2 LOC blind=(-263,-349,170 deg) spread=17 ess=130 upd=265 | cam=(-266,-394,168 deg) err=45 mm 2 deg | turned gyro -216 enc -216 deg | locate pass max 39152 us
+   28.4 GOTO BLACK ARC blind=(-273,-347,170 deg) cam=(-277,-391) (not used) target=(-500,-215) d=263 err=-20 cmd=1652,1132
+   28.6 GOTO BLACK ARC blind=(-287,-344,169 deg) cam=(-297,-386) (not used) target=(-500,-215) d=249 err=-20 cmd=1678,1129
+   28.6 LOC blind=(-297,-342,168 deg) spread=18 ess=105 upd=270 | cam=(-297,-386,166 deg) err=44 mm 2 deg | turned gyro -218 enc -218 deg | locate pass max 39152 us
+   28.8 [SOUND] CAN=fresh frames=1996 age=14ms | x=-309 y=-383 ang=166.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1842us period max=10227us | gray reads=8551 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=43.0% idle=150% | log drops=0 | stop=at gray centre
+   28.8 GOTO BLACK ARC blind=(-304,-340,168 deg) cam=(-309,-383) (not used) target=(-500,-215) d=233 err=-21 cmd=1708,1109
+   29.0 GOTO BLACK ARC blind=(-316,-338,167 deg) cam=(-327,-379) (not used) target=(-500,-215) d=222 err=-21 cmd=1731,1096
+   29.2 LOC blind=(-327,-334,167 deg) spread=17 ess=76 upd=275 | cam=(-336,-376,164 deg) err=43 mm 3 deg | turned gyro -220 enc -220 deg | locate pass max 39152 us
+   29.2 GOTO BLACK ARC blind=(-327,-334,167 deg) cam=(-336,-376) (not used) target=(-500,-215) d=210 err=-21 cmd=1758,1083
+   29.4 GOTO BLACK ARC blind=(-339,-331,166 deg) cam=(-344,-374) (not used) target=(-500,-215) d=199 err=-21 cmd=1766,1057
+   29.6 GOTO BLACK ARC blind=(-353,-327,165 deg) cam=(-362,-369) (not used) target=(-500,-215) d=185 err=-22 cmd=1752,1000
+   29.6 LOC blind=(-360,-325,164 deg) spread=18 ess=146 upd=280 | cam=(-367,-367,162 deg) err=42 mm 2 deg | turned gyro -223 enc -222 deg | locate pass max 39152 us
+   29.8 [SOUND] CAN=fresh frames=2008 age=19ms | x=-379 y=-365 ang=161.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=2591us period max=10190us | gray reads=8601 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.4% idle=150% | log drops=0 | stop=at gray centre
+   29.8 GOTO BLACK ARC blind=(-367,-323,164 deg) cam=(-379,-365) (not used) target=(-500,-215) d=171 err=-23 cmd=1744,933
+   30.0 GOTO BLACK ARC blind=(-380,-319,163 deg) cam=(-398,-361) (not used) target=(-500,-215) d=158 err=-24 cmd=1743,870
+   30.2 LOC blind=(-392,-314,162 deg) spread=18 ess=138 upd=285 | cam=(-403,-356,160 deg) err=43 mm 2 deg | turned gyro -225 enc -225 deg | locate pass max 39152 us
+   30.2 GOTO BLACK ARC blind=(-392,-314,162 deg) cam=(-403,-356) (not used) target=(-500,-215) d=147 err=-25 cmd=1753,815
+   30.4 GOTO BLACK ARC blind=(-402,-310,161 deg) cam=(-417,-352) (not used) target=(-500,-215) d=136 err=-25 cmd=1765,766
+   30.6 GOTO BLACK ARC blind=(-412,-304,160 deg) cam=(-430,-347) (not used) target=(-500,-215) d=126 err=-25 cmd=1772,728
+   30.6 LOC blind=(-416,-300,159 deg) spread=17 ess=98 upd=290 | cam=(-430,-347,158 deg) err=49 mm 1 deg | turned gyro -228 enc -228 deg | locate pass max 39152 us
+   30.8 [SOUND] CAN=fresh frames=2020 age=79ms | x=-430 y=-347 ang=158.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1846us period max=10183us | gray reads=8651 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.1% idle=150% | log drops=0 | stop=at gray centre
+   30.8 GOTO BLACK ARC blind=(-420,-297,158 deg) cam=(-440,-343) (not used) target=(-500,-215) d=114 err=-24 cmd=1780,690
+   31.0 GOTO BLACK ARC blind=(-429,-290,157 deg) cam=(-452,-337) (not used) target=(-500,-215) d=103 err=-23 cmd=1799,641
+   31.2 LOC blind=(-438,-283,155 deg) spread=13 ess=136 upd=295 | cam=(-456,-337,155 deg) err=57 mm -0 deg | turned gyro -232 enc -231 deg | locate pass max 39152 us
+   31.2 GOTO BLACK ARC blind=(-438,-283,155 deg) cam=(-459,-335) (not used) target=(-500,-215) d=92 err=-23 cmd=1812,590
+   31.4 GOTO BLACK ARC blind=(-448,-278,153 deg) cam=(-468,-331) (not used) target=(-500,-215) d=81 err=-23 cmd=1834,503
+   31.6 GOTO BLACK ARC blind=(-458,-272,150 deg) cam=(-472,-329) (not used) target=(-500,-215) d=71 err=-24 cmd=1811,466
+   31.6 LOC blind=(-463,-269,149 deg) spread=12 ess=86 upd=300 | cam=(-478,-324,150 deg) err=57 mm -1 deg | turned gyro -238 enc -237 deg | locate pass max 39152 us
+   31.8 [SOUND] CAN=fresh frames=2032 age=0ms | x=-483 y=-321 ang=148.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=2255us period max=10213us | gray reads=8701 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=44.4% idle=149% | log drops=0 | stop=at gray centre
+   31.8 GOTO BLACK ARC blind=(-468,-266,148 deg) cam=(-487,-318) (not used) target=(-500,-215) d=60 err=-25 cmd=1789,415
+   32.0 GOTO BLACK ARC blind=(-475,-263,145 deg) cam=(-492,-316) (not used) target=(-500,-215) d=55 err=-28 cmd=1795,363
+   32.2 LOC blind=(-479,-260,143 deg) spread=14 ess=89 upd=305 | cam=(-495,-313,146 deg) err=55 mm -3 deg | turned gyro -243 enc -242 deg | locate pass max 39152 us
+   32.2 GOTO BLACK ARC blind=(-479,-260,143 deg) cam=(-498,-313) (not used) target=(-500,-215) d=50 err=-28 cmd=1786,341
+   32.4 GOTO BLACK ARC blind=(-483,-255,140 deg) cam=(-505,-306) (not used) target=(-500,-215) d=44 err=-28 cmd=1756,352
+   32.6 GOTO BLACK ARC blind=(-485,-249,138 deg) cam=(-511,-301) (not used) target=(-500,-215) d=37 err=-24 cmd=1700,417
+   32.6 LOC blind=(-485,-249,138 deg) spread=17 ess=80 upd=310 | cam=(-511,-301,140 deg) err=59 mm -2 deg | turned gyro -246 enc -246 deg | locate pass max 39152 us
+   32.8 [SOUND] CAN=fresh frames=2044 age=4ms | x=-513 y=-300 ang=136.0 | idx=0/445 to-centre audio=BLACK gray=142 | ctl loop max=1879us period max=10189us | gray reads=8751 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=43.6% idle=149% | log drops=0 | stop=at gray centre
+   32.8 GOTO BLACK ARC blind=(-487,-241,137 deg) cam=(-515,-296) (not used) target=(-500,-215) d=29 err=-19 cmd=1610,518
+   33.2 ARRIVED BLACK target (-500,-215): blind estimate (-482,-229) 24 mm off, camera (-523,-291) 79 mm off; gray 183 us, reference 140 us (+30 %)
+   33.2 LOC blind=(-479,-226,135 deg) spread=13 ess=134 upd=315 | cam=(-523,-291,135 deg) err=78 mm -0 deg | turned gyro -248 enc -247 deg | locate pass max 39152 us
+## 34.7 s: sent w
+   34.9 LOC blind=(-474,-223,134 deg) spread=11 ess=144 upd=320 | cam=(-523,-291,135 deg) err=84 mm -1 deg | turned gyro -248 enc -247 deg | locate pass max 39152 us
+   34.9 [SOUND] CAN=fresh frames=2055 age=59ms | x=-523 y=-290 ang=134.0 | idx=0/445 to-centre audio=BLACK gray=183 | ctl loop max=1986us period max=10205us | gray reads=8801 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=5.5% core1=43.1% idle=151% | log drops=0 | stop=at black target
+   34.9 LOC blind=(-470,-221,133 deg) spread=12 ess=48 upd=325 | cam=(-524,-290,134 deg) err=88 mm -1 deg | turned gyro -248 enc -247 deg | locate pass max 39152 us
+   34.9 LOC blind=(-463,-217,133 deg) spread=12 ess=138 upd=330 | cam=(-523,-289,133 deg) err=94 mm 0 deg | turned gyro -248 enc -247 deg | locate pass max 39152 us
+   34.9 [SOUND] CAN=fresh frames=2068 age=39ms | x=-523 y=-291 ang=135.0 | idx=0/445 to-centre audio=BLACK gray=183 | ctl loop max=891us period max=10198us | gray reads=8851 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=5.0% core1=43.4% idle=151% | log drops=0 | stop=at black target
+   34.9 Simulated tone: go to WHITE.
+   34.9 Tone -> WHITE target (490,-1060).
+   34.9 GOTO WHITE PIVOT blind=(-462,-216,133 deg) cam=(-523,-289) (not used) target=(490,-1060) d=1272 err=-175 cmd=1600,-1600
+   35.1 GOTO WHITE PIVOT blind=(-462,-215,127 deg) cam=(-522,-291) (not used) target=(490,-1060) d=1273 err=-169 cmd=1600,-1600
+   35.1 LOC blind=(-463,-215,122 deg) spread=9 ess=69 upd=335 | cam=(-522,-293,128 deg) err=98 mm -6 deg | turned gyro -261 enc -259 deg | locate pass max 39152 us
+   35.3 GOTO WHITE PIVOT blind=(-463,-215,121 deg) cam=(-521,-293) (not used) target=(490,-1060) d=1274 err=-162 cmd=1600,-1600
+   35.5 GOTO WHITE PIVOT blind=(-463,-217,116 deg) cam=(-521,-294) (not used) target=(490,-1060) d=1272 err=-158 cmd=1600,-1600
+   35.7 GOTO WHITE PIVOT blind=(-462,-221,112 deg) cam=(-518,-296) (not used) target=(490,-1060) d=1269 err=-153 cmd=1600,-1600
+   35.7 LOC blind=(-462,-221,111 deg) spread=8 ess=100 upd=340 | cam=(-518,-298,115 deg) err=95 mm -4 deg | turned gyro -272 enc -269 deg | locate pass max 39152 us
+   35.7 [SOUND] CAN=fresh frames=2079 age=29ms | x=-518 y=-298 ang=115.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=2174us period max=10284us | gray reads=8901 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=44.2% idle=149% | log drops=0 | stop=at black target
+   35.9 GOTO WHITE PIVOT blind=(-461,-224,108 deg) cam=(-518,-298) (not used) target=(490,-1060) d=1266 err=-149 cmd=1600,-1600
+   36.1 GOTO WHITE PIVOT blind=(-460,-228,104 deg) cam=(-516,-303) (not used) target=(490,-1060) d=1262 err=-145 cmd=1600,-1600
+   36.1 LOC blind=(-458,-232,101 deg) spread=7 ess=95 upd=345 | cam=(-515,-305,107 deg) err=93 mm -6 deg | turned gyro -282 enc -279 deg | locate pass max 39152 us
+   36.3 GOTO WHITE PIVOT blind=(-458,-233,100 deg) cam=(-513,-306) (not used) target=(490,-1060) d=1258 err=-141 cmd=1600,-1600
+   36.5 GOTO WHITE PIVOT blind=(-457,-237,95 deg) cam=(-513,-311) (not used) target=(490,-1060) d=1255 err=-136 cmd=1600,-1600
+   36.7 GOTO WHITE PIVOT blind=(-457,-243,90 deg) cam=(-511,-312) (not used) target=(490,-1060) d=1250 err=-131 cmd=1600,-1600
+   36.7 LOC blind=(-457,-243,90 deg) spread=8 ess=145 upd=350 | cam=(-511,-312,96 deg) err=88 mm -6 deg | turned gyro -292 enc -289 deg | locate pass max 39152 us
+   36.7 [SOUND] CAN=fresh frames=2090 age=29ms | x=-513 y=-315 ang=96.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1057us period max=10214us | gray reads=8951 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.6% core1=44.4% idle=149% | log drops=0 | stop=at black target
+   36.9 GOTO WHITE PIVOT blind=(-457,-245,87 deg) cam=(-511,-316) (not used) target=(490,-1060) d=1250 err=-128 cmd=1600,-1600
+   37.1 GOTO WHITE PIVOT blind=(-458,-247,84 deg) cam=(-507,-317) (not used) target=(490,-1060) d=1249 err=-125 cmd=1600,-1600
+   37.1 LOC blind=(-458,-249,81 deg) spread=7 ess=104 upd=355 | cam=(-508,-319,90 deg) err=86 mm -9 deg | turned gyro -300 enc -296 deg | locate pass max 39152 us
+   37.3 GOTO WHITE PIVOT blind=(-458,-250,80 deg) cam=(-507,-320) (not used) target=(490,-1060) d=1247 err=-121 cmd=1600,-1600
+   37.5 GOTO WHITE PIVOT blind=(-459,-254,75 deg) cam=(-507,-324) (not used) target=(490,-1060) d=1245 err=-116 cmd=1600,-1600
+   37.7 LOC blind=(-459,-256,72 deg) spread=8 ess=86 upd=360 | cam=(-507,-326,81 deg) err=84 mm -9 deg | turned gyro -309 enc -305 deg | locate pass max 39152 us
+   37.7 GOTO WHITE PIVOT blind=(-459,-256,72 deg) cam=(-507,-326) (not used) target=(490,-1060) d=1244 err=-113 cmd=1600,-1600
+   37.7 [SOUND] CAN=fresh frames=2102 age=34ms | x=-507 y=-326 ang=81.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1756us period max=10193us | gray reads=9001 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.6% core1=43.4% idle=150% | log drops=0 | stop=at black target
+   37.9 GOTO WHITE PIVOT blind=(-460,-258,70 deg) cam=(-507,-329) (not used) target=(490,-1060) d=1243 err=-110 cmd=1600,-1600
+   38.1 GOTO WHITE PIVOT blind=(-461,-261,67 deg) cam=(-508,-332) (not used) target=(490,-1060) d=1242 err=-107 cmd=1600,-1600
+   38.1 LOC blind=(-462,-262,66 deg) spread=10 ess=145 upd=365 | cam=(-508,-332,74 deg) err=84 mm -8 deg | turned gyro -316 enc -312 deg | locate pass max 39152 us
+   38.3 GOTO WHITE PIVOT blind=(-463,-263,65 deg) cam=(-508,-333) (not used) target=(490,-1060) d=1243 err=-105 cmd=1600,-1600
+   38.5 GOTO WHITE PIVOT blind=(-465,-265,61 deg) cam=(-509,-336) (not used) target=(490,-1060) d=1242 err=-101 cmd=1600,-1600
+   38.7 LOC blind=(-467,-267,58 deg) spread=10 ess=112 upd=370 | cam=(-509,-338,67 deg) err=82 mm -9 deg | turned gyro -324 enc -319 deg | locate pass max 39152 us
+   38.7 GOTO WHITE PIVOT blind=(-467,-267,58 deg) cam=(-511,-340) (not used) target=(490,-1060) d=1242 err=-98 cmd=1600,-1600
+   38.7 [SOUND] CAN=fresh frames=2115 age=59ms | x=-511 y=-340 ang=66.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1095us period max=10288us | gray reads=9051 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=43.7% idle=149% | log drops=0 | stop=at black target
+   38.9 GOTO WHITE PIVOT blind=(-469,-270,54 deg) cam=(-514,-343) (not used) target=(490,-1060) d=1243 err=-94 cmd=1600,-1600
+   39.1 GOTO WHITE PIVOT blind=(-473,-273,51 deg) cam=(-513,-345) (not used) target=(490,-1060) d=1244 err=-90 cmd=1600,-1600
+   39.1 LOC blind=(-475,-274,49 deg) spread=12 ess=139 upd=375 | cam=(-514,-347,58 deg) err=83 mm -9 deg | turned gyro -333 enc -328 deg | locate pass max 39152 us
+   39.3 GOTO WHITE PIVOT blind=(-476,-275,48 deg) cam=(-512,-349) (not used) target=(490,-1060) d=1245 err=-87 cmd=1600,-1600
+   39.5 GOTO WHITE PIVOT blind=(-480,-277,44 deg) cam=(-518,-350) (not used) target=(490,-1060) d=1247 err=-83 cmd=1600,-1600
+   39.7 LOC blind=(-483,-279,40 deg) spread=12 ess=101 upd=380 | cam=(-518,-350,52 deg) err=79 mm -12 deg | turned gyro -342 enc -336 deg | locate pass max 39152 us
+   39.7 GOTO WHITE PIVOT blind=(-484,-280,39 deg) cam=(-519,-356) (not used) target=(490,-1060) d=1248 err=-78 cmd=1600,-1600
+   39.7 [SOUND] CAN=fresh frames=2127 age=4ms | x=-518 y=-350 ang=52.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1779us period max=10218us | gray reads=9101 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.6% core1=43.7% idle=150% | log drops=0 | stop=at black target
+   39.9 GOTO WHITE PIVOT blind=(-488,-283,35 deg) cam=(-521,-357) (not used) target=(490,-1060) d=1249 err=-74 cmd=1600,-1600
+   40.1 GOTO WHITE PIVOT blind=(-491,-286,32 deg) cam=(-520,-358) (not used) target=(490,-1060) d=1250 err=-70 cmd=1600,-1600
+   40.1 LOC blind=(-491,-286,32 deg) spread=11 ess=81 upd=385 | cam=(-524,-359,38 deg) err=80 mm -6 deg | turned gyro -351 enc -345 deg | locate pass max 39152 us
+   40.3 GOTO WHITE PIVOT blind=(-494,-288,28 deg) cam=(-524,-361) (not used) target=(490,-1060) d=1251 err=-67 cmd=1600,-1600
+   40.5 GOTO WHITE PIVOT blind=(-498,-290,25 deg) cam=(-525,-361) (not used) target=(490,-1060) d=1253 err=-63 cmd=1600,-1600
+   40.7 LOC blind=(-500,-291,23 deg) spread=10 ess=143 upd=390 | cam=(-527,-362,31 deg) err=76 mm -8 deg | turned gyro -359 enc -352 deg | locate pass max 39152 us
+   40.7 [SOUND] CAN=fresh frames=2139 age=69ms | x=-527 y=-362 ang=31.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1774us period max=10197us | gray reads=9151 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.5% core1=43.6% idle=150% | log drops=0 | stop=at black target
+   40.7 GOTO WHITE PIVOT blind=(-501,-292,21 deg) cam=(-527,-362) (not used) target=(490,-1060) d=1254 err=-59 cmd=1600,-1600
+   40.9 GOTO WHITE PIVOT blind=(-504,-293,19 deg) cam=(-530,-364) (not used) target=(490,-1060) d=1255 err=-56 cmd=1600,-1600
+   41.1 LOC blind=(-506,-293,16 deg) spread=8 ess=112 upd=395 | cam=(-533,-365,26 deg) err=77 mm -10 deg | turned gyro -366 enc -359 deg | locate pass max 39152 us
+   41.1 GOTO WHITE PIVOT blind=(-506,-293,16 deg) cam=(-533,-365) (not used) target=(490,-1060) d=1257 err=-53 cmd=1600,-1600
+   41.3 GOTO WHITE PIVOT blind=(-508,-293,13 deg) cam=(-536,-366) (not used) target=(490,-1060) d=1259 err=-51 cmd=1600,-1600
+   41.5 GOTO WHITE PIVOT blind=(-511,-293,11 deg) cam=(-537,-367) (not used) target=(490,-1060) d=1261 err=-48 cmd=1600,-1600
+   41.7 LOC blind=(-511,-293,10 deg) spread=7 ess=88 upd=400 | cam=(-537,-366,19 deg) err=77 mm -9 deg | turned gyro -373 enc -365 deg | locate pass max 39152 us
+   41.7 [SOUND] CAN=fresh frames=2150 age=64ms | x=-537 y=-366 ang=19.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=2643us period max=10211us | gray reads=9201 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=43.2% idle=150% | log drops=0 | stop=at black target
+   41.7 GOTO WHITE PIVOT blind=(-512,-293,9 deg) cam=(-543,-366) (not used) target=(490,-1060) d=1262 err=-47 cmd=1600,-1600
+   41.9 GOTO WHITE PIVOT blind=(-511,-292,9 deg) cam=(-539,-367) (not used) target=(490,-1060) d=1261 err=-47 cmd=1600,-1600
+   42.1 LOC blind=(-511,-292,10 deg) spread=9 ess=148 upd=405 | cam=(-540,-367,16 deg) err=81 mm -6 deg | turned gyro -373 enc -366 deg | locate pass max 39152 us
+   42.3 GOTO WHITE PIVOT blind=(-511,-292,10 deg) cam=(-540,-367) (not used) target=(490,-1060) d=1262 err=-47 cmd=1600,-1600
+   42.5 GOTO WHITE PIVOT blind=(-510,-291,10 deg) cam=(-542,-368) (not used) target=(490,-1060) d=1261 err=-47 cmd=1900,-1900
+   42.7 GOTO WHITE PIVOT blind=(-509,-290,10 deg) cam=(-542,-368) (not used) target=(490,-1060) d=1261 err=-47 cmd=1900,-1900
+   42.7 LOC blind=(-509,-290,10 deg) spread=8 ess=106 upd=410 | cam=(-539,-368,17 deg) err=83 mm -7 deg | turned gyro -373 enc -366 deg | locate pass max 39152 us
+   42.7 [SOUND] CAN=fresh frames=2162 age=49ms | x=-539 y=-368 ang=17.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1194us period max=10224us | gray reads=9251 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.6% core1=43.8% idle=149% | log drops=0 | stop=at black target
+   42.9 GOTO WHITE PIVOT blind=(-508,-290,10 deg) cam=(-542,-368) (not used) target=(490,-1060) d=1261 err=-47 cmd=2200,-2200
+   43.1 GOTO WHITE PIVOT blind=(-508,-289,10 deg) cam=(-541,-368) (not used) target=(490,-1060) d=1261 err=-48 cmd=2200,-2200
+   43.1 LOC blind=(-507,-289,10 deg) spread=9 ess=149 upd=415 | cam=(-539,-367,16 deg) err=84 mm -6 deg | turned gyro -373 enc -366 deg | locate pass max 39152 us
+   43.3 GOTO WHITE PIVOT blind=(-507,-289,10 deg) cam=(-540,-367) (not used) target=(490,-1060) d=1260 err=-48 cmd=2200,-2200
+   43.5 GOTO WHITE PIVOT blind=(-506,-289,5 deg) cam=(-539,-367) (not used) target=(490,-1060) d=1260 err=-43 cmd=2500,-2500
+   43.7 GOTO WHITE PIVOT blind=(-507,-288,-12 deg) cam=(-542,-365) (not used) target=(490,-1060) d=1261 err=-26 cmd=2500,-2500
+   43.7 LOC blind=(-507,-288,-12 deg) spread=8 ess=128 upd=420 | cam=(-542,-365,5 deg) err=85 mm -17 deg | turned gyro -400 enc -390 deg | locate pass max 39152 us
+   43.7 [SOUND] CAN=fresh frames=2173 age=54ms | x=-542 y=-365 ang=5.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1612us period max=10194us | gray reads=9301 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=43.9% idle=149% | log drops=0 | stop=at black target
+   43.9 GOTO WHITE ARC blind=(-507,-288,-28 deg) cam=(-541,-365) (not used) target=(490,-1060) d=1261 err=-10 cmd=1452,1334
+   44.1 GOTO WHITE ARC blind=(-493,-296,-26 deg) cam=(-539,-363) (not used) target=(490,-1060) d=1245 err=-12 cmd=1418,1302
+   44.1 LOC blind=(-481,-301,-26 deg) spread=9 ess=124 upd=425 | cam=(-530,-368,-19 deg) err=82 mm -7 deg | turned gyro -409 enc -397 deg | locate pass max 39152 us
+   44.3 GOTO WHITE ARC blind=(-473,-305,-25 deg) cam=(-523,-371) (not used) target=(490,-1060) d=1224 err=-13 cmd=1421,1294
+   44.5 GOTO WHITE ARC blind=(-458,-312,-25 deg) cam=(-505,-379) (not used) target=(490,-1060) d=1208 err=-14 cmd=1422,1292
+   44.7 LOC blind=(-444,-319,-24 deg) spread=8 ess=86 upd=430 | cam=(-493,-383,-17 deg) err=81 mm -7 deg | turned gyro -407 enc -396 deg | locate pass max 39152 us
+   44.7 GOTO WHITE ARC blind=(-444,-319,-24 deg) cam=(-493,-383) (not used) target=(490,-1060) d=1193 err=-14 cmd=1425,1286
+   44.7 [SOUND] CAN=fresh frames=2185 age=24ms | x=-488 y=-386 ang=-16.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1053us period max=10204us | gray reads=9351 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.2% idle=150% | log drops=0 | stop=at black target
+   44.9 GOTO WHITE ARC blind=(-431,-325,-24 deg) cam=(-479,-390) (not used) target=(490,-1060) d=1178 err=-15 cmd=1424,1289
+   45.1 GOTO WHITE ARC blind=(-417,-331,-24 deg) cam=(-464,-395) (not used) target=(490,-1060) d=1163 err=-15 cmd=1433,1291
+   45.1 LOC blind=(-410,-334,-23 deg) spread=9 ess=93 upd=435 | cam=(-460,-397,-17 deg) err=80 mm -6 deg | turned gyro -406 enc -396 deg | locate pass max 39152 us
+   45.3 GOTO WHITE ARC blind=(-402,-337,-23 deg) cam=(-448,-402) (not used) target=(490,-1060) d=1148 err=-16 cmd=1441,1291
+   45.5 GOTO WHITE ARC blind=(-386,-343,-23 deg) cam=(-444,-404) (not used) target=(490,-1060) d=1132 err=-17 cmd=1442,1289
+   45.7 LOC blind=(-372,-349,-22 deg) spread=10 ess=131 upd=440 | cam=(-426,-411,-14 deg) err=83 mm -8 deg | turned gyro -405 enc -395 deg | locate pass max 39152 us
+   45.7 GOTO WHITE ARC blind=(-372,-349,-22 deg) cam=(-426,-411) (not used) target=(490,-1060) d=1118 err=-17 cmd=1446,1291
+   45.7 [SOUND] CAN=fresh frames=2197 age=54ms | x=-426 y=-411 ang=-14.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1874us period max=10197us | gray reads=9401 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.5% idle=149% | log drops=0 | stop=at black target
+   45.9 GOTO WHITE ARC blind=(-359,-352,-22 deg) cam=(-410,-417) (not used) target=(490,-1060) d=1105 err=-18 cmd=1456,1293
+   46.1 GOTO WHITE ARC blind=(-344,-357,-21 deg) cam=(-399,-421) (not used) target=(490,-1060) d=1091 err=-19 cmd=1459,1286
+   46.1 LOC blind=(-337,-360,-21 deg) spread=10 ess=80 upd=445 | cam=(-399,-421,-15 deg) err=87 mm -6 deg | turned gyro -405 enc -395 deg | locate pass max 39152 us
+   46.3 GOTO WHITE ARC blind=(-329,-363,-21 deg) cam=(-382,-426) (not used) target=(490,-1060) d=1075 err=-19 cmd=1458,1281
+   46.5 GOTO WHITE ARC blind=(-314,-369,-21 deg) cam=(-370,-432) (not used) target=(490,-1060) d=1060 err=-20 cmd=1460,1286
+   46.7 LOC blind=(-300,-375,-21 deg) spread=12 ess=137 upd=450 | cam=(-364,-434,-13 deg) err=87 mm -8 deg | turned gyro -404 enc -395 deg | locate pass max 39152 us
+   46.7 GOTO WHITE ARC blind=(-300,-375,-21 deg) cam=(-357,-437) (not used) target=(490,-1060) d=1046 err=-20 cmd=1471,1286
+   46.7 [SOUND] CAN=fresh frames=2210 age=74ms | x=-357 y=-437 ang=-14.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1899us period max=10244us | gray reads=9451 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=43.6% idle=149% | log drops=0 | stop=at black target
+   46.9 GOTO WHITE ARC blind=(-287,-380,-20 deg) cam=(-344,-441) (not used) target=(490,-1060) d=1033 err=-21 cmd=1468,1277
+   47.1 GOTO WHITE ARC blind=(-274,-384,-20 deg) cam=(-330,-446) (not used) target=(490,-1060) d=1020 err=-22 cmd=1474,1277
+   47.1 LOC blind=(-268,-386,-20 deg) spread=12 ess=140 upd=455 | cam=(-330,-446,-14 deg) err=86 mm -6 deg | turned gyro -403 enc -394 deg | locate pass max 39152 us
+   47.3 GOTO WHITE ARC blind=(-261,-389,-19 deg) cam=(-321,-448) (not used) target=(490,-1060) d=1007 err=-22 cmd=1482,1278
+   47.5 GOTO WHITE ARC blind=(-248,-394,-19 deg) cam=(-308,-453) (not used) target=(490,-1060) d=994 err=-23 cmd=1482,1275
+   47.7 LOC blind=(-235,-399,-19 deg) spread=12 ess=126 upd=460 | cam=(-295,-457,-12 deg) err=84 mm -7 deg | turned gyro -403 enc -394 deg | locate pass max 39152 us
+   47.7 GOTO WHITE ARC blind=(-235,-399,-19 deg) cam=(-295,-457) (not used) target=(490,-1060) d=981 err=-23 cmd=1483,1274
+   47.7 [SOUND] CAN=fresh frames=2222 age=44ms | x=-295 y=-457 ang=-12.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1163us period max=10253us | gray reads=9501 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.0% idle=150% | log drops=0 | stop=at black target
+   47.9 GOTO WHITE ARC blind=(-221,-404,-19 deg) cam=(-278,-462) (not used) target=(490,-1060) d=968 err=-24 cmd=1480,1272
+   48.1 GOTO WHITE ARC blind=(-208,-408,-19 deg) cam=(-270,-466) (not used) target=(490,-1060) d=955 err=-24 cmd=1487,1271
+   48.1 LOC blind=(-201,-411,-19 deg) spread=12 ess=118 upd=465 | cam=(-270,-466,-11 deg) err=88 mm -8 deg | turned gyro -403 enc -394 deg | locate pass max 39152 us
+   48.3 GOTO WHITE ARC blind=(-195,-413,-19 deg) cam=(-255,-471) (not used) target=(490,-1060) d=942 err=-24 cmd=1492,1273
+   48.5 GOTO WHITE ARC blind=(-182,-417,-19 deg) cam=(-240,-474) (not used) target=(490,-1060) d=930 err=-24 cmd=1495,1268
+   48.7 LOC blind=(-169,-422,-19 deg) spread=13 ess=125 upd=470 | cam=(-237,-476,-11 deg) err=87 mm -8 deg | turned gyro -403 enc -394 deg | locate pass max 39152 us
+   48.7 GOTO WHITE ARC blind=(-165,-423,-19 deg) cam=(-229,-479) (not used) target=(490,-1060) d=914 err=-25 cmd=1494,1263
+   48.7 [SOUND] CAN=fresh frames=2233 age=64ms | x=-229 y=-479 ang=-13.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1906us period max=10217us | gray reads=9551 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.0% idle=150% | log drops=0 | stop=at black target
+   48.9 GOTO WHITE ARC blind=(-152,-428,-19 deg) cam=(-212,-484) (not used) target=(490,-1060) d=901 err=-26 cmd=1505,1266
+   49.1 GOTO WHITE ARC blind=(-136,-434,-19 deg) cam=(-199,-489) (not used) target=(490,-1060) d=886 err=-26 cmd=1508,1270
+   49.1 LOC blind=(-136,-434,-19 deg) spread=13 ess=121 upd=475 | cam=(-199,-489,-12 deg) err=84 mm -7 deg | turned gyro -403 enc -394 deg | locate pass max 39152 us
+   49.3 GOTO WHITE ARC blind=(-122,-439,-19 deg) cam=(-187,-492) (not used) target=(490,-1060) d=872 err=-26 cmd=1512,1262
+   49.5 GOTO WHITE ARC blind=(-109,-444,-19 deg) cam=(-175,-497) (not used) target=(490,-1060) d=859 err=-27 cmd=1513,1264
+   49.7 LOC blind=(-102,-446,-19 deg) spread=14 ess=108 upd=480 | cam=(-166,-498,-11 deg) err=82 mm -8 deg | turned gyro -403 enc -395 deg | locate pass max 39152 us
+   49.7 [SOUND] CAN=fresh frames=2245 age=69ms | x=-166 y=-498 ang=-11.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=2114us period max=10187us | gray reads=9601 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.8% idle=150% | log drops=0 | stop=at black target
+   49.7 GOTO WHITE ARC blind=(-96,-448,-19 deg) cam=(-166,-498) (not used) target=(490,-1060) d=848 err=-27 cmd=1519,1261
+   49.9 GOTO WHITE ARC blind=(-83,-452,-19 deg) cam=(-149,-503) (not used) target=(490,-1060) d=836 err=-27 cmd=1517,1254
+   50.1 LOC blind=(-71,-456,-19 deg) spread=15 ess=119 upd=485 | cam=(-133,-509,-11 deg) err=82 mm -8 deg | turned gyro -403 enc -395 deg | locate pass max 39152 us
+   50.1 GOTO WHITE ARC blind=(-71,-456,-19 deg) cam=(-133,-509) (not used) target=(490,-1060) d=824 err=-28 cmd=1526,1249
+   50.3 GOTO WHITE ARC blind=(-58,-461,-19 deg) cam=(-124,-512) (not used) target=(490,-1060) d=812 err=-29 cmd=1522,1244
+   50.5 GOTO WHITE ARC blind=(-45,-465,-19 deg) cam=(-106,-520) (not used) target=(490,-1060) d=800 err=-29 cmd=1528,1242
+   50.7 LOC blind=(-39,-467,-19 deg) spread=15 ess=122 upd=490 | cam=(-106,-520,-11 deg) err=86 mm -8 deg | turned gyro -402 enc -395 deg | locate pass max 39152 us
+   50.7 [SOUND] CAN=fresh frames=2257 age=0ms | x=-101 y=-521 ang=-13.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1963us period max=10287us | gray reads=9651 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.8% idle=150% | log drops=0 | stop=at black target
+   50.7 GOTO WHITE ARC blind=(-32,-469,-19 deg) cam=(-96,-521) (not used) target=(490,-1060) d=789 err=-29 cmd=1529,1238
+   50.9 GOTO WHITE ARC blind=(-19,-474,-19 deg) cam=(-84,-525) (not used) target=(490,-1060) d=776 err=-30 cmd=1532,1235
+   51.1 LOC blind=(-6,-479,-20 deg) spread=16 ess=120 upd=495 | cam=(-75,-529,-11 deg) err=85 mm -9 deg | turned gyro -403 enc -396 deg | locate pass max 39152 us
+   51.1 GOTO WHITE ARC blind=(-6,-479,-20 deg) cam=(-71,-530) (not used) target=(490,-1060) d=764 err=-30 cmd=1535,1234
+   51.5 GOTO WHITE ARC blind=(6,-484,-20 deg) cam=(-55,-535) (not used) target=(490,-1060) d=752 err=-30 cmd=1541,1234
+   51.7 GOTO WHITE ARC blind=(19,-490,-20 deg) cam=(-47,-538) (not used) target=(490,-1060) d=740 err=-30 cmd=1550,1235
+   51.7 LOC blind=(26,-492,-20 deg) spread=18 ess=109 upd=500 | cam=(-42,-540,-13 deg) err=83 mm -7 deg | turned gyro -404 enc -396 deg | locate pass max 39152 us
+   51.7 [SOUND] CAN=fresh frames=2268 age=29ms | x=-33 y=-542 ang=-14.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1862us period max=10231us | gray reads=9701 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.8% idle=150% | log drops=0 | stop=at black target
+   51.7 GOTO WHITE ARC blind=(32,-495,-20 deg) cam=(-30,-544) (not used) target=(490,-1060) d=727 err=-31 cmd=1551,1226
+   51.9 GOTO WHITE ARC blind=(46,-498,-20 deg) cam=(-18,-549) (not used) target=(490,-1060) d=716 err=-31 cmd=1546,1221
+   52.1 LOC blind=(59,-502,-20 deg) spread=18 ess=114 upd=505 | cam=(-11,-549,-13 deg) err=84 mm -7 deg | turned gyro -404 enc -397 deg | locate pass max 39152 us
+   52.3 GOTO WHITE ARC blind=(62,-504,-21 deg) cam=(-3,-552) (not used) target=(490,-1060) d=702 err=-32 cmd=1550,1216
+   52.5 GOTO WHITE ARC blind=(75,-509,-21 deg) cam=(9,-557) (not used) target=(490,-1060) d=690 err=-32 cmd=1538,1211
+   52.7 GOTO WHITE ARC blind=(87,-513,-21 deg) cam=(27,-562) (not used) target=(490,-1060) d=679 err=-33 cmd=1540,1205
+   52.7 LOC blind=(87,-513,-21 deg) spread=19 ess=118 upd=510 | cam=(27,-562,-13 deg) err=77 mm -8 deg | turned gyro -405 enc -398 deg | locate pass max 39152 us
+   52.7 [SOUND] CAN=fresh frames=2280 age=39ms | x=27 y=-562 ang=-13.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1790us period max=10280us | gray reads=9751 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.8% idle=150% | log drops=0 | stop=at black target
+   52.9 GOTO WHITE ARC blind=(102,-518,-21 deg) cam=(35,-565) (not used) target=(490,-1060) d=666 err=-33 cmd=1541,1206
+   53.1 GOTO WHITE ARC blind=(114,-522,-21 deg) cam=(44,-570) (not used) target=(490,-1060) d=656 err=-34 cmd=1534,1194
+   53.1 LOC blind=(120,-525,-21 deg) spread=22 ess=117 upd=515 | cam=(53,-572,-14 deg) err=82 mm -7 deg | turned gyro -405 enc -398 deg | locate pass max 39152 us
+   53.3 GOTO WHITE ARC blind=(126,-527,-21 deg) cam=(61,-575) (not used) target=(490,-1060) d=645 err=-34 cmd=1531,1187
+   53.5 GOTO WHITE ARC blind=(137,-534,-22 deg) cam=(73,-579) (not used) target=(490,-1060) d=633 err=-35 cmd=1528,1184
+   53.7 LOC blind=(148,-541,-22 deg) spread=24 ess=102 upd=520 | cam=(82,-584,-14 deg) err=79 mm -8 deg | turned gyro -405 enc -399 deg | locate pass max 39152 us
+   53.7 GOTO WHITE ARC blind=(148,-541,-22 deg) cam=(82,-584) (not used) target=(490,-1060) d=621 err=-35 cmd=1527,1181
+   53.7 [SOUND] CAN=fresh frames=2291 age=54ms | x=86 y=-584 ang=-13.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1815us period max=10216us | gray reads=9801 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.7% idle=150% | log drops=0 | stop=at black target
+   53.9 GOTO WHITE ARC blind=(159,-548,-22 deg) cam=(98,-589) (not used) target=(490,-1060) d=609 err=-35 cmd=1524,1175
+   54.1 GOTO WHITE ARC blind=(171,-555,-23 deg) cam=(104,-591) (not used) target=(490,-1060) d=597 err=-35 cmd=1526,1175
+   54.1 LOC blind=(177,-559,-23 deg) spread=26 ess=81 upd=525 | cam=(118,-593,-13 deg) err=68 mm -10 deg | turned gyro -406 enc -400 deg | locate pass max 39152 us
+   54.3 GOTO WHITE ARC blind=(183,-562,-23 deg) cam=(122,-596) (not used) target=(490,-1060) d=585 err=-35 cmd=1525,1175
+   54.5 GOTO WHITE ARC blind=(196,-568,-24 deg) cam=(139,-603) (not used) target=(490,-1060) d=573 err=-35 cmd=1533,1173
+   54.7 LOC blind=(208,-573,-24 deg) spread=27 ess=149 upd=530 | cam=(146,-606,-14 deg) err=70 mm -10 deg | turned gyro -407 enc -401 deg | locate pass max 39152 us
+   54.7 GOTO WHITE ARC blind=(208,-573,-24 deg) cam=(146,-606) (not used) target=(490,-1060) d=563 err=-36 cmd=1529,1170
+   54.7 [SOUND] CAN=fresh frames=2303 age=54ms | x=146 y=-606 ang=-14.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1824us period max=10189us | gray reads=9851 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.2% idle=150% | log drops=0 | stop=at black target
+   54.9 GOTO WHITE ARC blind=(219,-578,-25 deg) cam=(159,-611) (not used) target=(490,-1060) d=552 err=-36 cmd=1527,1161
+   55.1 GOTO WHITE ARC blind=(231,-583,-25 deg) cam=(172,-618) (not used) target=(490,-1060) d=543 err=-37 cmd=1525,1150
+   55.1 LOC blind=(237,-585,-25 deg) spread=29 ess=147 upd=535 | cam=(172,-618,-16 deg) err=73 mm -9 deg | turned gyro -408 enc -402 deg | locate pass max 39152 us
+   55.3 GOTO WHITE ARC blind=(243,-588,-25 deg) cam=(184,-622) (not used) target=(490,-1060) d=533 err=-37 cmd=1514,1140
+   55.5 GOTO WHITE ARC blind=(256,-593,-25 deg) cam=(188,-624) (not used) target=(490,-1060) d=523 err=-38 cmd=1511,1131
+   55.7 LOC blind=(268,-598,-26 deg) spread=30 ess=143 upd=540 | cam=(201,-628,-16 deg) err=73 mm -10 deg | turned gyro -408 enc -403 deg | locate pass max 39152 us
+   55.7 GOTO WHITE ARC blind=(268,-598,-26 deg) cam=(210,-632) (not used) target=(490,-1060) d=513 err=-39 cmd=1501,1116
+   55.7 [SOUND] CAN=fresh frames=2314 age=54ms | x=210 y=-632 ang=-18.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1866us period max=10219us | gray reads=9901 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.9% idle=150% | log drops=0 | stop=at black target
+   55.9 GOTO WHITE ARC blind=(279,-604,-26 deg) cam=(219,-635) (not used) target=(490,-1060) d=502 err=-39 cmd=1497,1106
+   56.1 GOTO WHITE ARC blind=(290,-609,-26 deg) cam=(231,-641) (not used) target=(490,-1060) d=493 err=-40 cmd=1498,1096
+   56.1 LOC blind=(296,-611,-26 deg) spread=31 ess=142 upd=545 | cam=(231,-641,-17 deg) err=71 mm -9 deg | turned gyro -409 enc -403 deg | locate pass max 39152 us
+   56.3 GOTO WHITE ARC blind=(301,-614,-26 deg) cam=(241,-645) (not used) target=(490,-1060) d=485 err=-41 cmd=1485,1080
+   56.5 GOTO WHITE ARC blind=(312,-618,-26 deg) cam=(255,-650) (not used) target=(490,-1060) d=477 err=-42 cmd=1475,1069
+   56.7 LOC blind=(323,-622,-26 deg) spread=33 ess=134 upd=550 | cam=(259,-653,-17 deg) err=71 mm -9 deg | turned gyro -409 enc -404 deg | locate pass max 39152 us
+   56.7 GOTO WHITE ARC blind=(323,-622,-26 deg) cam=(262,-653) (not used) target=(490,-1060) d=469 err=-43 cmd=1460,1045
+   56.7 [SOUND] CAN=fresh frames=2326 age=0ms | x=262 y=-653 ang=-18.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1881us period max=10211us | gray reads=9951 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.8% idle=150% | log drops=0 | stop=at black target
+   56.9 GOTO WHITE ARC blind=(334,-626,-26 deg) cam=(272,-658) (not used) target=(490,-1060) d=461 err=-44 cmd=1447,1026
+   57.1 GOTO WHITE ARC blind=(346,-633,-26 deg) cam=(281,-663) (not used) target=(490,-1060) d=450 err=-45 cmd=1435,1011
+   57.1 LOC blind=(349,-635,-27 deg) spread=33 ess=136 upd=555 | cam=(281,-663,-18 deg) err=73 mm -9 deg | turned gyro -410 enc -404 deg | locate pass max 39152 us
+   57.3 GOTO WHITE ARC blind=(355,-639,-27 deg) cam=(295,-668) (not used) target=(490,-1060) d=442 err=-46 cmd=1429,996
+   57.5 GOTO WHITE ARC blind=(364,-644,-27 deg) cam=(302,-672) (not used) target=(490,-1060) d=435 err=-46 cmd=1413,983
+   57.7 LOC blind=(372,-648,-27 deg) spread=34 ess=139 upd=560 | cam=(307,-675,-20 deg) err=70 mm -7 deg | turned gyro -410 enc -405 deg | locate pass max 39152 us
+   57.7 GOTO WHITE ARC blind=(374,-649,-27 deg) cam=(314,-677) (not used) target=(490,-1060) d=427 err=-47 cmd=1404,968
+   57.7 [SOUND] CAN=fresh frames=2338 age=44ms | x=314 y=-677 ang=-18.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1908us period max=10189us | gray reads=10001 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.8% idle=150% | log drops=0 | stop=at black target
+   57.9 GOTO WHITE ARC blind=(385,-655,-27 deg) cam=(323,-683) (not used) target=(490,-1060) d=418 err=-48 cmd=1395,951
+   58.1 GOTO WHITE ARC blind=(393,-659,-28 deg) cam=(333,-686) (not used) target=(490,-1060) d=412 err=-49 cmd=1389,937
+   58.1 LOC blind=(393,-659,-28 deg) spread=35 ess=140 upd=565 | cam=(333,-686,-20 deg) err=66 mm -8 deg | turned gyro -410 enc -405 deg | locate pass max 39152 us
+   58.3 GOTO WHITE ARC blind=(401,-663,-28 deg) cam=(337,-689) (not used) target=(490,-1060) d=406 err=-50 cmd=1372,920
+   58.5 GOTO WHITE ARC blind=(409,-668,-28 deg) cam=(348,-694) (not used) target=(490,-1060) d=400 err=-51 cmd=1357,901
+   58.7 LOC blind=(413,-670,-28 deg) spread=35 ess=142 upd=570 | cam=(352,-695,-18 deg) err=66 mm -10 deg | turned gyro -411 enc -406 deg | locate pass max 39152 us
+   58.7 [SOUND] CAN=fresh frames=2349 age=29ms | x=354 y=-695 ang=-19.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=2258us period max=10247us | gray reads=10051 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=42.6% idle=150% | log drops=0 | stop=at black target
+   58.7 GOTO WHITE ARC blind=(417,-673,-28 deg) cam=(360,-696) (not used) target=(490,-1060) d=394 err=-51 cmd=1346,883
+   58.9 GOTO WHITE ARC blind=(425,-678,-28 deg) cam=(367,-703) (not used) target=(490,-1060) d=388 err=-52 cmd=1332,868
+   59.1 LOC blind=(434,-683,-29 deg) spread=34 ess=144 upd=575 | cam=(370,-706,-20 deg) err=68 mm -9 deg | turned gyro -412 enc -407 deg | locate pass max 39152 us
+   59.1 GOTO WHITE ARC blind=(434,-683,-29 deg) cam=(370,-706) (not used) target=(490,-1060) d=382 err=-53 cmd=1334,860
+   59.3 GOTO WHITE ARC blind=(442,-687,-29 deg) cam=(386,-712) (not used) target=(490,-1060) d=376 err=-54 cmd=1342,854
+   59.5 GOTO WHITE ARC blind=(450,-692,-29 deg) cam=(392,-714) (not used) target=(490,-1060) d=370 err=-55 cmd=1348,847
+   59.7 LOC blind=(454,-694,-29 deg) spread=33 ess=141 upd=580 | cam=(392,-714,-20 deg) err=65 mm -9 deg | turned gyro -412 enc -407 deg | locate pass max 39152 us
+   59.7 [SOUND] CAN=fresh frames=2362 age=0ms | x=398 y=-718 ang=-20.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1828us period max=10206us | gray reads=10101 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.8% idle=150% | log drops=0 | stop=at black target
+   59.7 GOTO WHITE ARC blind=(458,-696,-29 deg) cam=(398,-718) (not used) target=(490,-1060) d=365 err=-56 cmd=1356,841
+   59.9 GOTO WHITE ARC blind=(466,-700,-29 deg) cam=(409,-723) (not used) target=(490,-1060) d=361 err=-57 cmd=1365,841
+   60.1 LOC blind=(474,-705,-30 deg) spread=32 ess=134 upd=585 | cam=(411,-725,-21 deg) err=66 mm -9 deg | turned gyro -412 enc -408 deg | locate pass max 39152 us
+   60.1 GOTO WHITE ARC blind=(474,-705,-30 deg) cam=(417,-727) (not used) target=(490,-1060) d=356 err=-58 cmd=1371,834
+   60.3 GOTO WHITE ARC blind=(480,-710,-30 deg) cam=(422,-731) (not used) target=(490,-1060) d=350 err=-58 cmd=1380,832
+   60.5 GOTO WHITE ARC blind=(486,-718,-30 deg) cam=(431,-736) (not used) target=(490,-1060) d=342 err=-59 cmd=1388,827
+   60.7 LOC blind=(488,-719,-30 deg) spread=31 ess=114 upd=590 | cam=(431,-736,-21 deg) err=59 mm -9 deg | turned gyro -413 enc -408 deg | locate pass max 39152 us
+   60.7 [SOUND] CAN=fresh frames=2373 age=59ms | x=431 y=-736 ang=-21.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1827us period max=10219us | gray reads=10151 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.3% idle=151% | log drops=0 | stop=at black target
+   60.7 GOTO WHITE ARC blind=(489,-728,-31 deg) cam=(439,-738) (not used) target=(490,-1060) d=332 err=-59 cmd=1393,816
+   60.9 GOTO WHITE ARC blind=(492,-741,-32 deg) cam=(448,-743) (not used) target=(490,-1060) d=319 err=-58 cmd=1401,804
+   61.1 LOC blind=(494,-749,-32 deg) spread=29 ess=131 upd=595 | cam=(448,-743,-23 deg) err=46 mm -9 deg | turned gyro -414 enc -409 deg | locate pass max 39152 us
+   61.3 GOTO WHITE ARC blind=(494,-755,-33 deg) cam=(456,-747) (not used) target=(490,-1060) d=305 err=-58 cmd=1409,792
+   61.5 GOTO WHITE ARC blind=(495,-767,-34 deg) cam=(461,-750) (not used) target=(490,-1060) d=293 err=-57 cmd=1417,780
+   61.7 LOC blind=(496,-781,-35 deg) spread=24 ess=95 upd=600 | cam=(474,-758,-20 deg) err=32 mm -15 deg | turned gyro -415 enc -410 deg | locate pass max 39152 us
+   61.7 GOTO WHITE ARC blind=(496,-781,-35 deg) cam=(474,-758) (not used) target=(490,-1060) d=279 err=-57 cmd=1427,765
+   61.7 [SOUND] CAN=fresh frames=2385 age=69ms | x=474 y=-758 ang=-20.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1799us period max=10280us | gray reads=10201 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.1% idle=151% | log drops=0 | stop=at black target
+   61.9 GOTO WHITE ARC blind=(497,-798,-36 deg) cam=(480,-762) (not used) target=(490,-1060) d=262 err=-55 cmd=1444,753
+   62.1 GOTO WHITE ARC blind=(500,-809,-37 deg) cam=(487,-765) (not used) target=(490,-1060) d=251 err=-55 cmd=1455,743
+   62.1 LOC blind=(501,-813,-38 deg) spread=14 ess=119 upd=605 | cam=(492,-767,-25 deg) err=46 mm -13 deg | turned gyro -417 enc -412 deg | locate pass max 39152 us
+   62.3 GOTO WHITE ARC blind=(502,-817,-38 deg) cam=(498,-772) (not used) target=(490,-1060) d=244 err=-54 cmd=1470,734
+   62.5 GOTO WHITE ARC blind=(505,-824,-39 deg) cam=(505,-776) (not used) target=(490,-1060) d=236 err=-54 cmd=1482,724
+   62.5 LOC blind=(510,-830,-40 deg) spread=12 ess=77 upd=610 | cam=(512,-780,-28 deg) err=50 mm -12 deg | turned gyro -418 enc -413 deg | locate pass max 39152 us
+   62.7 GOTO WHITE ARC blind=(510,-830,-40 deg) cam=(515,-782) (not used) target=(490,-1060) d=231 err=-55 cmd=1497,711
+   62.7 [SOUND] CAN=fresh frames=2396 age=49ms | x=512 y=-780 ang=-28.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1821us period max=10209us | gray reads=10251 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=41.7% idle=151% | log drops=0 | stop=at black target
+   62.9 GOTO WHITE ARC blind=(514,-836,-40 deg) cam=(521,-784) (not used) target=(490,-1060) d=225 err=-56 cmd=1512,705
+   63.1 GOTO WHITE ARC blind=(517,-841,-41 deg) cam=(529,-792) (not used) target=(490,-1060) d=220 err=-56 cmd=1528,700
+   63.1 LOC blind=(519,-845,-42 deg) spread=11 ess=85 upd=615 | cam=(529,-792,-25 deg) err=54 mm -17 deg | turned gyro -419 enc -415 deg | locate pass max 39152 us
+   63.3 GOTO WHITE ARC blind=(520,-848,-42 deg) cam=(536,-795) (not used) target=(490,-1060) d=214 err=-56 cmd=1534,689
+   63.5 GOTO WHITE ARC blind=(521,-852,-43 deg) cam=(539,-799) (not used) target=(490,-1060) d=210 err=-56 cmd=1539,681
+   63.5 LOC blind=(521,-857,-44 deg) spread=12 ess=109 upd=620 | cam=(544,-800,-29 deg) err=61 mm -15 deg | turned gyro -421 enc -417 deg | locate pass max 39152 us
+   63.7 GOTO WHITE ARC blind=(521,-857,-44 deg) cam=(544,-800) (not used) target=(490,-1060) d=206 err=-55 cmd=1542,672
+   63.7 [SOUND] CAN=fresh frames=2408 age=59ms | x=544 y=-800 ang=-29.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=2010us period max=10212us | gray reads=10301 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=39.4% idle=154% | log drops=0 | stop=at black target
+   63.9 GOTO WHITE ARC blind=(521,-862,-45 deg) cam=(555,-810) (not used) target=(490,-1060) d=201 err=-54 cmd=1550,663
+   64.1 GOTO WHITE ARC blind=(522,-863,-45 deg) cam=(560,-813) (not used) target=(490,-1060) d=200 err=-55 cmd=1549,656
+   64.1 LOC blind=(524,-865,-45 deg) spread=16 ess=63 upd=625 | cam=(560,-813,-32 deg) err=63 mm -13 deg | turned gyro -423 enc -418 deg | locate pass max 39152 us
+   64.3 GOTO WHITE ARC blind=(526,-867,-45 deg) cam=(565,-817) (not used) target=(490,-1060) d=196 err=-55 cmd=1560,644
+   64.5 GOTO WHITE ARC blind=(527,-871,-46 deg) cam=(576,-824) (not used) target=(490,-1060) d=192 err=-55 cmd=1567,638
+   64.5 LOC blind=(528,-876,-47 deg) spread=14 ess=101 upd=630 | cam=(577,-826,-32 deg) err=70 mm -15 deg | turned gyro -425 enc -420 deg | locate pass max 39152 us
+   64.7 GOTO WHITE ARC blind=(528,-878,-47 deg) cam=(584,-831) (not used) target=(490,-1060) d=186 err=-55 cmd=1588,631
+   64.7 [SOUND] CAN=fresh frames=2420 age=14ms | x=584 y=-831 ang=-32.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1920us period max=10203us | gray reads=10351 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=38.4% idle=155% | log drops=0 | stop=at black target
+   64.9 GOTO WHITE ARC blind=(528,-884,-48 deg) cam=(588,-835) (not used) target=(490,-1060) d=180 err=-54 cmd=1607,618
+   65.1 GOTO WHITE ARC blind=(527,-887,-48 deg) cam=(593,-838) (not used) target=(490,-1060) d=177 err=-54 cmd=1611,616
+   65.1 LOC blind=(527,-887,-48 deg) spread=15 ess=51 upd=635 | cam=(593,-838,-35 deg) err=82 mm -13 deg | turned gyro -427 enc -422 deg | locate pass max 39152 us
+   65.3 GOTO WHITE ARC blind=(526,-891,-49 deg) cam=(600,-846) (not used) target=(490,-1060) d=173 err=-53 cmd=1616,609
+   65.5 GOTO WHITE ARC blind=(525,-896,-50 deg) cam=(605,-852) (not used) target=(490,-1060) d=168 err=-52 cmd=1632,601
+   65.5 LOC blind=(524,-899,-50 deg) spread=14 ess=112 upd=640 | cam=(609,-853,-36 deg) err=97 mm -14 deg | turned gyro -429 enc -424 deg | locate pass max 39152 us
+   65.7 [SOUND] CAN=fresh frames=2432 age=34ms | x=609 y=-853 ang=-36.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=2107us period max=10200us | gray reads=10401 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=38.9% idle=154% | log drops=0 | stop=at black target
+   65.7 GOTO WHITE ARC blind=(524,-901,-50 deg) cam=(609,-853) (not used) target=(490,-1060) d=162 err=-52 cmd=1646,591
+   65.9 GOTO WHITE ARC blind=(524,-906,-51 deg) cam=(614,-860) (not used) target=(490,-1060) d=157 err=-51 cmd=1653,575
+   66.1 LOC blind=(525,-912,-52 deg) spread=14 ess=114 upd=645 | cam=(621,-864,-36 deg) err=107 mm -16 deg | turned gyro -431 enc -426 deg | locate pass max 39152 us
+   66.1 GOTO WHITE ARC blind=(525,-912,-52 deg) cam=(621,-864) (not used) target=(490,-1060) d=152 err=-51 cmd=1671,557
+   66.3 GOTO WHITE ARC blind=(525,-923,-53 deg) cam=(625,-870) (not used) target=(490,-1060) d=141 err=-51 cmd=1700,518
+   66.5 GOTO WHITE ARC blind=(526,-933,-55 deg) cam=(633,-876) (not used) target=(490,-1060) d=131 err=-50 cmd=1737,474
+   66.5 LOC blind=(525,-938,-56 deg) spread=21 ess=71 upd=650 | cam=(633,-876,-46 deg) err=125 mm -10 deg | turned gyro -434 enc -429 deg | locate pass max 39152 us
+   66.7 [SOUND] CAN=fresh frames=2444 age=74ms | x=635 y=-878 ang=-43.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1848us period max=10277us | gray reads=10451 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=39.5% idle=153% | log drops=0 | stop=at black target
+   66.7 GOTO WHITE ARC blind=(525,-944,-57 deg) cam=(637,-882) (not used) target=(490,-1060) d=121 err=-50 cmd=1778,427
+   66.9 GOTO WHITE ARC blind=(526,-954,-60 deg) cam=(643,-888) (not used) target=(490,-1060) d=112 err=-48 cmd=1826,387
+   67.1 LOC blind=(525,-961,-63 deg) spread=17 ess=96 upd=655 | cam=(648,-894,-51 deg) err=140 mm -12 deg | turned gyro -440 enc -435 deg | locate pass max 39152 us
+   67.1 GOTO WHITE ARC blind=(525,-961,-63 deg) cam=(650,-897) (not used) target=(490,-1060) d=105 err=-47 cmd=1856,356
+   67.3 GOTO WHITE ARC blind=(527,-969,-65 deg) cam=(651,-903) (not used) target=(490,-1060) d=98 err=-47 cmd=1905,315
+   67.5 GOTO WHITE ARC blind=(528,-977,-69 deg) cam=(657,-909) (not used) target=(490,-1060) d=91 err=-46 cmd=1949,274
+   67.5 LOC blind=(528,-981,-71 deg) spread=16 ess=98 upd=660 | cam=(659,-911,-56 deg) err=148 mm -15 deg | turned gyro -447 enc -442 deg | locate pass max 39152 us
+   67.7 [SOUND] CAN=fresh frames=2455 age=34ms | x=659 y=-911 ang=-56.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1837us period max=10223us | gray reads=10501 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=39.6% idle=153% | log drops=0 | stop=at black target
+   67.7 GOTO WHITE ARC blind=(529,-985,-73 deg) cam=(662,-918) (not used) target=(490,-1060) d=85 err=-45 cmd=1999,225
+   68.0 GOTO WHITE ARC blind=(531,-993,-79 deg) cam=(666,-925) (not used) target=(490,-1060) d=78 err=-43 cmd=2021,229
+   68.2 LOC blind=(531,-998,-83 deg) spread=15 ess=76 upd=665 | cam=(667,-927,-66 deg) err=153 mm -17 deg | turned gyro -459 enc -454 deg | locate pass max 39152 us
+   68.2 GOTO WHITE ARC blind=(532,-1000,-84 deg) cam=(666,-928) (not used) target=(490,-1060) d=73 err=-41 cmd=1972,241
+   68.4 GOTO WHITE ARC blind=(532,-1007,-88 deg) cam=(670,-934) (not used) target=(490,-1060) d=67 err=-41 cmd=1985,234
+   68.6 GOTO WHITE ARC blind=(532,-1017,-93 deg) cam=(672,-940) (not used) target=(490,-1060) d=60 err=-41 cmd=1985,227
+   68.6 LOC blind=(532,-1017,-93 deg) spread=14 ess=76 upd=670 | cam=(672,-940,-74 deg) err=160 mm -19 deg | turned gyro -469 enc -464 deg | locate pass max 39152 us
+   68.8 [SOUND] CAN=fresh frames=2466 age=44ms | x=673 y=-944 ang=-79.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=2146us period max=10229us | gray reads=10551 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=39.7% idle=153% | log drops=0 | stop=at black target
+   68.8 GOTO WHITE ARC blind=(531,-1023,-97 deg) cam=(672,-950) (not used) target=(490,-1060) d=55 err=-41 cmd=1990,221
+   69.0 GOTO WHITE ARC blind=(530,-1029,-101 deg) cam=(675,-960) (not used) target=(490,-1060) d=51 err=-41 cmd=1987,227
+   69.2 LOC blind=(530,-1031,-103 deg) spread=17 ess=74 upd=675 | cam=(675,-960,-87 deg) err=162 mm -16 deg | turned gyro -480 enc -474 deg | locate pass max 39152 us
+   69.4 GOTO WHITE ARC blind=(528,-1035,-105 deg) cam=(674,-967) (not used) target=(490,-1060) d=45 err=-41 cmd=1991,220
+   69.6 GOTO WHITE ARC blind=(522,-1044,-110 deg) cam=(676,-969) (not used) target=(490,-1060) d=35 err=-43 cmd=2036,-204
+   69.6 LOC blind=(517,-1049,-115 deg) spread=13 ess=108 upd=680 | cam=(674,-978,-98 deg) err=172 mm -17 deg | turned gyro -488 enc -483 deg | locate pass max 39152 us
+   69.8 GOTO WHITE ARC blind=(517,-1049,-115 deg) cam=(674,-978) (not used) target=(490,-1060) d=29 err=-43 cmd=2027,196
+   69.8 [SOUND] CAN=fresh frames=2477 age=44ms | x=674 y=-978 ang=-98.0 | idx=0/445 to-centre audio=WHITE gray=183 | ctl loop max=1905us period max=10192us | gray reads=10601 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=41.5% idle=152% | log drops=0 | stop=at black target
+   70.0 GOTO WHITE ARC blind=(514,-1051,-117 deg) cam=(673,-987) (not used) target=(490,-1060) d=25 err=-43 cmd=2031,-192
+   70.2 ARRIVED WHITE target (490,-1060): blind estimate (513,-1048) 24 mm off, camera (669,-995) 190 mm off; gray 42 us, reference 42 us (+0 %)
+   70.2 LOC blind=(513,-1048,-119 deg) spread=12 ess=112 upd=685 | cam=(669,-995,-106 deg) err=164 mm -13 deg | turned gyro -493 enc -488 deg | locate pass max 39152 us
+## 71.7 s: sent k
+   71.9 LOC blind=(514,-1046,-119 deg) spread=12 ess=92 upd=690 | cam=(671,-993,-107 deg) err=166 mm -12 deg | turned gyro -493 enc -488 deg | locate pass max 39152 us
+   71.9 [SOUND] CAN=fresh frames=2494 age=49ms | x=671 y=-993 ang=-107.0 | idx=0/445 to-centre audio=WHITE gray=42 | ctl loop max=1826us period max=10351us | gray reads=10651 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=5.6% core1=41.5% idle=153% | log drops=0 | stop=at white target
+   71.9 LOC blind=(514,-1045,-118 deg) spread=12 ess=89 upd=695 | cam=(671,-994,-106 deg) err=165 mm -12 deg | turned gyro -493 enc -488 deg | locate pass max 39152 us
+   71.9 LOC blind=(514,-1045,-118 deg) spread=13 ess=87 upd=700 | cam=(671,-994,-106 deg) err=165 mm -12 deg | turned gyro -493 enc -488 deg | locate pass max 39152 us
+   71.9 [SOUND] CAN=fresh frames=2508 age=89ms | x=671 y=-994 ang=-106.0 | idx=0/445 to-centre audio=WHITE gray=42 | ctl loop max=1524us period max=10330us | gray reads=10701 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=5.0% core1=40.8% idle=154% | log drops=0 | stop=at white target
+   71.9 Simulated tone: go to BLACK.
+   71.9 Tone -> BLACK target (-500,-215).
+   71.9 GOTO BLACK PIVOT blind=(514,-1045,-118 deg) cam=(670,-993) (not used) target=(-500,-215) d=1310 err=-101 cmd=1600,-1600
+   72.1 GOTO BLACK PIVOT blind=(515,-1043,-121 deg) cam=(668,-994) (not used) target=(-500,-215) d=1310 err=-98 cmd=1600,-1600
+   72.1 LOC blind=(517,-1040,-124 deg) spread=13 ess=82 upd=705 | cam=(674,-988,-111 deg) err=166 mm -13 deg | turned gyro -499 enc -494 deg | locate pass max 39152 us
+   72.3 GOTO BLACK PIVOT blind=(517,-1040,-124 deg) cam=(674,-988) (not used) target=(-500,-215) d=1310 err=-95 cmd=1600,-1600
+   72.5 GOTO BLACK PIVOT blind=(519,-1038,-127 deg) cam=(672,-989) (not used) target=(-500,-215) d=1309 err=-92 cmd=1600,-1600
+   72.7 GOTO BLACK PIVOT blind=(520,-1036,-129 deg) cam=(674,-986) (not used) target=(-500,-215) d=1309 err=-90 cmd=1600,-1600
+   72.7 LOC blind=(521,-1035,-130 deg) spread=14 ess=80 upd=710 | cam=(674,-986,-116 deg) err=160 mm -14 deg | turned gyro -505 enc -501 deg | locate pass max 39152 us
+   72.7 [SOUND] CAN=fresh frames=2519 age=69ms | x=674 y=-986 ang=-116.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=2444us period max=10231us | gray reads=10751 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=42.0% idle=151% | log drops=0 | stop=at white target
+   72.9 GOTO BLACK PIVOT blind=(522,-1034,-132 deg) cam=(674,-986) (not used) target=(-500,-215) d=1309 err=-87 cmd=1600,-1600
+   73.1 GOTO BLACK PIVOT blind=(524,-1032,-133 deg) cam=(674,-984) (not used) target=(-500,-215) d=1310 err=-85 cmd=1600,-1600
+   73.1 LOC blind=(525,-1031,-135 deg) spread=14 ess=79 upd=715 | cam=(678,-982,-122 deg) err=161 mm -13 deg | turned gyro -510 enc -506 deg | locate pass max 39152 us
+   73.3 GOTO BLACK PIVOT blind=(525,-1030,-136 deg) cam=(676,-983) (not used) target=(-500,-215) d=1310 err=-83 cmd=1600,-1600
+   73.5 GOTO BLACK PIVOT blind=(526,-1029,-137 deg) cam=(676,-983) (not used) target=(-500,-215) d=1310 err=-81 cmd=1600,-1600
+   73.7 GOTO BLACK PIVOT blind=(526,-1029,-137 deg) cam=(679,-979) (not used) target=(-500,-215) d=1310 err=-81 cmd=1600,-1600
+   73.7 LOC blind=(526,-1029,-137 deg) spread=15 ess=77 upd=720 | cam=(679,-979,-125 deg) err=161 mm -12 deg | turned gyro -512 enc -508 deg | locate pass max 39152 us
+   73.7 [SOUND] CAN=fresh frames=2532 age=4ms | x=679 y=-979 ang=-125.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1778us period max=10181us | gray reads=10801 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.6% core1=42.5% idle=151% | log drops=0 | stop=at white target
+   73.9 GOTO BLACK PIVOT blind=(526,-1029,-138 deg) cam=(679,-979) (not used) target=(-500,-215) d=1310 err=-81 cmd=1900,-1900
+   74.1 GOTO BLACK PIVOT blind=(524,-1030,-140 deg) cam=(679,-980) (not used) target=(-500,-215) d=1309 err=-78 cmd=1900,-1900
+   74.1 LOC blind=(523,-1031,-142 deg) spread=16 ess=150 upd=725 | cam=(680,-980,-126 deg) err=166 mm -16 deg | turned gyro -517 enc -513 deg | locate pass max 39152 us
+   74.3 GOTO BLACK PIVOT blind=(521,-1032,-143 deg) cam=(677,-982) (not used) target=(-500,-215) d=1308 err=-75 cmd=1900,-1900
+   74.5 GOTO BLACK PIVOT blind=(518,-1035,-147 deg) cam=(676,-983) (not used) target=(-500,-215) d=1307 err=-72 cmd=1900,-1900
+   74.7 LOC blind=(515,-1037,-151 deg) spread=16 ess=145 upd=730 | cam=(675,-985,-137 deg) err=168 mm -14 deg | turned gyro -526 enc -523 deg | locate pass max 39152 us
+   74.7 GOTO BLACK PIVOT blind=(515,-1037,-151 deg) cam=(675,-985) (not used) target=(-500,-215) d=1306 err=-68 cmd=1900,-1900
+   74.7 [SOUND] CAN=fresh frames=2546 age=69ms | x=675 y=-985 ang=-137.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1753us period max=10192us | gray reads=10851 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=43.1% idle=150% | log drops=0 | stop=at white target
+   74.9 GOTO BLACK PIVOT blind=(512,-1038,-155 deg) cam=(669,-991) (not used) target=(-500,-215) d=1304 err=-64 cmd=1900,-1900
+   75.1 GOTO BLACK PIVOT blind=(508,-1039,-160 deg) cam=(668,-993) (not used) target=(-500,-215) d=1302 err=-60 cmd=1900,-1900
+   75.1 LOC blind=(506,-1039,-162 deg) spread=16 ess=132 upd=735 | cam=(665,-995,-151 deg) err=165 mm -11 deg | turned gyro -537 enc -534 deg | locate pass max 39152 us
+   75.3 GOTO BLACK PIVOT blind=(504,-1039,-163 deg) cam=(662,-996) (not used) target=(-500,-215) d=1299 err=-56 cmd=1900,-1900
+   75.5 GOTO BLACK PIVOT blind=(501,-1039,-167 deg) cam=(658,-1001) (not used) target=(-500,-215) d=1297 err=-53 cmd=1900,-1900
+   75.7 LOC blind=(498,-1038,-170 deg) spread=17 ess=110 upd=740 | cam=(655,-1002,-158 deg) err=161 mm -12 deg | turned gyro -546 enc -543 deg | locate pass max 39152 us
+   75.7 GOTO BLACK PIVOT blind=(498,-1038,-170 deg) cam=(655,-1002) (not used) target=(-500,-215) d=1294 err=-49 cmd=1900,-1900
+   75.7 [SOUND] CAN=fresh frames=2558 age=69ms | x=655 y=-1002 ang=-158.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1804us period max=10290us | gray reads=10901 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=42.8% idle=150% | log drops=0 | stop=at white target
+   75.9 GOTO BLACK PIVOT blind=(496,-1037,-173 deg) cam=(652,-1005) (not used) target=(-500,-215) d=1291 err=-47 cmd=1900,-1900
+   76.1 GOTO BLACK PIVOT blind=(493,-1036,-176 deg) cam=(651,-1005) (not used) target=(-500,-215) d=1288 err=-44 cmd=1900,-1900
+   76.1 LOC blind=(491,-1035,-177 deg) spread=18 ess=87 upd=745 | cam=(649,-1004,-166 deg) err=161 mm -11 deg | turned gyro -553 enc -551 deg | locate pass max 39152 us
+   76.3 GOTO BLACK PIVOT blind=(490,-1034,-179 deg) cam=(649,-1004) (not used) target=(-500,-215) d=1285 err=-41 cmd=1900,-1900
+   76.5 GOTO BLACK PIVOT blind=(487,-1033,179 deg) cam=(647,-1004) (not used) target=(-500,-215) d=1282 err=-38 cmd=1900,-1900
+   76.7 LOC blind=(484,-1033,176 deg) spread=19 ess=149 upd=750 | cam=(641,-1008,-173 deg) err=159 mm -11 deg | turned gyro -560 enc -558 deg | locate pass max 39152 us
+   76.7 GOTO BLACK PIVOT blind=(483,-1030,176 deg) cam=(641,-1008) (not used) target=(-500,-215) d=1277 err=-35 cmd=1900,-1900
+   76.7 [SOUND] CAN=fresh frames=2574 age=74ms | x=641 y=-1008 ang=-173.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1071us period max=10208us | gray reads=10951 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=43.4% idle=150% | log drops=0 | stop=at white target
+   76.9 GOTO BLACK PIVOT blind=(480,-1029,173 deg) cam=(638,-1010) (not used) target=(-500,-215) d=1274 err=-33 cmd=1900,-1900
+   77.1 GOTO BLACK PIVOT blind=(476,-1028,169 deg) cam=(632,-1014) (not used) target=(-500,-215) d=1270 err=-29 cmd=1900,-1900
+   77.1 LOC blind=(476,-1028,169 deg) spread=18 ess=137 upd=755 | cam=(632,-1014,-178 deg) err=156 mm -13 deg | turned gyro -568 enc -565 deg | locate pass max 39152 us
+   77.3 GOTO BLACK PIVOT blind=(472,-1027,165 deg) cam=(631,-1010) (not used) target=(-500,-215) d=1267 err=-25 cmd=1900,-1900
+   77.5 GOTO BLACK PIVOT blind=(468,-1025,161 deg) cam=(625,-1012) (not used) target=(-500,-215) d=1263 err=-21 cmd=1900,-1900
+   77.7 LOC blind=(466,-1025,159 deg) spread=18 ess=133 upd=760 | cam=(624,-1012,171 deg) err=158 mm -12 deg | turned gyro -578 enc -576 deg | locate pass max 39152 us
+   77.7 [SOUND] CAN=fresh frames=2586 age=79ms | x=624 y=-1012 ang=171.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=2139us period max=10287us | gray reads=11001 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.6% core1=42.6% idle=151% | log drops=0 | stop=at white target
+   77.7 GOTO BLACK PIVOT blind=(464,-1024,156 deg) cam=(624,-1012) (not used) target=(-500,-215) d=1258 err=-16 cmd=1900,-1900
+   77.9 GOTO BLACK ARC blind=(455,-1020,154 deg) cam=(618,-1012) (not used) target=(-500,-215) d=1249 err=-14 cmd=1422,1249
+   78.1 LOC blind=(441,-1013,155 deg) spread=17 ess=134 upd=765 | cam=(608,-1011,165 deg) err=167 mm -10 deg | turned gyro -581 enc -579 deg | locate pass max 39152 us
+   78.1 GOTO BLACK ARC blind=(441,-1013,155 deg) cam=(608,-1011) (not used) target=(-500,-215) d=1234 err=-16 cmd=1395,1257
+   78.3 GOTO BLACK ARC blind=(427,-1007,156 deg) cam=(590,-1005) (not used) target=(-500,-215) d=1219 err=-16 cmd=1400,1257
+   78.7 GOTO BLACK ARC blind=(413,-1001,156 deg) cam=(575,-1001) (not used) target=(-500,-215) d=1205 err=-17 cmd=1412,1259
+   78.7 LOC blind=(407,-998,157 deg) spread=16 ess=130 upd=770 | cam=(575,-1001,164 deg) err=168 mm -7 deg | turned gyro -580 enc -578 deg | locate pass max 39152 us
+   78.7 [SOUND] CAN=fresh frames=2597 age=74ms | x=575 y=-1001 ang=164.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1697us period max=10216us | gray reads=11051 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.6% idle=150% | log drops=0 | stop=at white target
+   78.9 GOTO BLACK ARC blind=(400,-996,157 deg) cam=(568,-1000) (not used) target=(-500,-215) d=1191 err=-18 cmd=1412,1261
+   79.1 GOTO BLACK ARC blind=(387,-990,157 deg) cam=(568,-1000) (not used) target=(-500,-215) d=1178 err=-18 cmd=1410,1257
+   79.1 LOC blind=(373,-984,157 deg) spread=16 ess=129 upd=775 | cam=(554,-996,165 deg) err=181 mm -8 deg | turned gyro -579 enc -578 deg | locate pass max 39152 us
+   79.3 GOTO BLACK ARC blind=(373,-984,157 deg) cam=(548,-994) (not used) target=(-500,-215) d=1163 err=-19 cmd=1409,1249
+   79.5 GOTO BLACK ARC blind=(359,-977,157 deg) cam=(523,-987) (not used) target=(-500,-215) d=1148 err=-19 cmd=1410,1250
+   79.7 GOTO BLACK ARC blind=(345,-971,157 deg) cam=(523,-987) (not used) target=(-500,-215) d=1134 err=-19 cmd=1423,1266
+   79.7 LOC blind=(339,-968,157 deg) spread=15 ess=128 upd=780 | cam=(523,-987,164 deg) err=185 mm -7 deg | turned gyro -579 enc -578 deg | locate pass max 39152 us
+   79.7 [SOUND] CAN=fresh frames=2614 age=89ms | x=523 y=-987 ang=164.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1757us period max=10390us | gray reads=11101 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.8% idle=150% | log drops=0 | stop=at white target
+   79.9 GOTO BLACK ARC blind=(333,-965,157 deg) cam=(523,-987) (not used) target=(-500,-215) d=1121 err=-19 cmd=1429,1275
+   80.1 GOTO BLACK ARC blind=(320,-960,156 deg) cam=(482,-979) (not used) target=(-500,-215) d=1108 err=-18 cmd=1445,1290
+   80.1 LOC blind=(309,-954,155 deg) spread=15 ess=127 upd=785 | cam=(473,-975,166 deg) err=166 mm -11 deg | turned gyro -581 enc -580 deg | locate pass max 39152 us
+   80.3 GOTO BLACK ARC blind=(306,-953,155 deg) cam=(465,-974) (not used) target=(-500,-215) d=1093 err=-17 cmd=1454,1309
+   80.5 GOTO BLACK ARC blind=(294,-946,154 deg) cam=(460,-973) (not used) target=(-500,-215) d=1079 err=-16 cmd=1463,1314
+   80.7 GOTO BLACK ARC blind=(281,-937,153 deg) cam=(436,-967) (not used) target=(-500,-215) d=1064 err=-16 cmd=1461,1316
+   80.7 LOC blind=(278,-936,153 deg) spread=14 ess=110 upd=790 | cam=(436,-967,162 deg) err=162 mm -9 deg | turned gyro -583 enc -581 deg | locate pass max 39152 us
+   80.7 [SOUND] CAN=fresh frames=2631 age=74ms | x=436 y=-967 ang=162.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1780us period max=11361us | gray reads=11151 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=42.7% idle=150% | log drops=0 | stop=at white target
+   80.9 GOTO BLACK ARC blind=(267,-929,152 deg) cam=(423,-960) (not used) target=(-500,-215) d=1048 err=-15 cmd=1471,1317
+   81.1 GOTO BLACK ARC blind=(251,-920,152 deg) cam=(402,-958) (not used) target=(-500,-215) d=1030 err=-15 cmd=1480,1331
+   81.1 LOC blind=(245,-916,152 deg) spread=15 ess=98 upd=795 | cam=(397,-956,162 deg) err=157 mm -10 deg | turned gyro -584 enc -582 deg | locate pass max 39152 us
+   81.3 GOTO BLACK ARC blind=(238,-913,152 deg) cam=(392,-955) (not used) target=(-500,-215) d=1016 err=-15 cmd=1496,1341
+   81.5 GOTO BLACK ARC blind=(225,-906,152 deg) cam=(392,-955) (not used) target=(-500,-215) d=1002 err=-15 cmd=1503,1350
+   81.7 LOC blind=(213,-899,151 deg) spread=16 ess=93 upd=800 | cam=(378,-950,161 deg) err=173 mm -10 deg | turned gyro -585 enc -583 deg | locate pass max 39152 us
+   81.7 GOTO BLACK ARC blind=(213,-899,151 deg) cam=(366,-946) (not used) target=(-500,-215) d=988 err=-15 cmd=1505,1357
+   81.7 [SOUND] CAN=fresh frames=2644 age=39ms | x=366 y=-946 ang=161.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1314us period max=10222us | gray reads=11201 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.6% idle=150% | log drops=0 | stop=at white target
+   81.9 GOTO BLACK ARC blind=(199,-892,150 deg) cam=(346,-944) (not used) target=(-500,-215) d=973 err=-14 cmd=1511,1363
+   82.1 GOTO BLACK ARC blind=(185,-884,149 deg) cam=(345,-939) (not used) target=(-500,-215) d=958 err=-13 cmd=1508,1363
+   82.1 LOC blind=(178,-880,149 deg) spread=17 ess=101 upd=805 | cam=(338,-938,161 deg) err=170 mm -12 deg | turned gyro -587 enc -585 deg | locate pass max 39152 us
+   82.3 GOTO BLACK ARC blind=(170,-876,149 deg) cam=(328,-935) (not used) target=(-500,-215) d=941 err=-13 cmd=1515,1363
+   82.5 GOTO BLACK ARC blind=(157,-868,148 deg) cam=(306,-927) (not used) target=(-500,-215) d=926 err=-13 cmd=1526,1374
+   82.7 LOC blind=(144,-860,148 deg) spread=19 ess=93 upd=810 | cam=(291,-921,160 deg) err=159 mm -12 deg | turned gyro -588 enc -586 deg | locate pass max 39152 us
+   82.7 GOTO BLACK ARC blind=(144,-860,148 deg) cam=(291,-921) (not used) target=(-500,-215) d=911 err=-13 cmd=1539,1385
+   82.7 [SOUND] CAN=fresh frames=2663 age=19ms | x=291 y=-921 ang=160.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1772us period max=10200us | gray reads=11251 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=42.5% idle=150% | log drops=0 | stop=at white target
+   82.9 GOTO BLACK ARC blind=(131,-853,148 deg) cam=(276,-915) (not used) target=(-500,-215) d=897 err=-13 cmd=1551,1391
+   83.1 GOTO BLACK ARC blind=(118,-846,148 deg) cam=(260,-908) (not used) target=(-500,-215) d=883 err=-13 cmd=1556,1398
+   83.1 LOC blind=(112,-842,148 deg) spread=20 ess=78 upd=815 | cam=(260,-908,161 deg) err=162 mm -13 deg | turned gyro -589 enc -587 deg | locate pass max 39152 us
+   83.3 GOTO BLACK ARC blind=(105,-838,147 deg) cam=(248,-900) (not used) target=(-500,-215) d=868 err=-13 cmd=1555,1394
+   83.5 GOTO BLACK ARC blind=(92,-829,147 deg) cam=(232,-897) (not used) target=(-500,-215) d=853 err=-13 cmd=1553,1396
+   83.7 LOC blind=(77,-821,147 deg) spread=21 ess=149 upd=820 | cam=(229,-894,159 deg) err=169 mm -12 deg | turned gyro -590 enc -588 deg | locate pass max 39152 us
+   83.7 GOTO BLACK ARC blind=(77,-821,147 deg) cam=(229,-894) (not used) target=(-500,-215) d=836 err=-13 cmd=1558,1394
+   83.7 [SOUND] CAN=fresh frames=2677 age=39ms | x=229 y=-894 ang=159.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1775us period max=10198us | gray reads=11301 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=43.1% idle=150% | log drops=0 | stop=at white target
+   83.9 GOTO BLACK ARC blind=(62,-813,147 deg) cam=(207,-887) (not used) target=(-500,-215) d=820 err=-14 cmd=1570,1405
+   84.1 GOTO BLACK ARC blind=(49,-805,147 deg) cam=(197,-882) (not used) target=(-500,-215) d=806 err=-14 cmd=1584,1412
+   84.1 LOC blind=(42,-802,146 deg) spread=19 ess=143 upd=825 | cam=(197,-882,156 deg) err=174 mm -10 deg | turned gyro -591 enc -589 deg | locate pass max 39152 us
+   84.3 GOTO BLACK ARC blind=(36,-798,146 deg) cam=(182,-877) (not used) target=(-500,-215) d=791 err=-14 cmd=1589,1414
+   84.5 GOTO BLACK ARC blind=(20,-787,146 deg) cam=(161,-866) (not used) target=(-500,-215) d=773 err=-14 cmd=1592,1418
+   84.7 LOC blind=(10,-780,145 deg) spread=20 ess=143 upd=830 | cam=(157,-863,155 deg) err=169 mm -10 deg | turned gyro -592 enc -590 deg | locate pass max 39152 us
+   84.7 GOTO BLACK ARC blind=(7,-777,145 deg) cam=(151,-862) (not used) target=(-500,-215) d=757 err=-13 cmd=1590,1417
+   84.7 [SOUND] CAN=fresh frames=2693 age=79ms | x=151 y=-862 ang=156.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1775us period max=10180us | gray reads=11351 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.5% idle=151% | log drops=0 | stop=at white target
+   84.9 GOTO BLACK ARC blind=(-11,-765,144 deg) cam=(139,-853) (not used) target=(-500,-215) d=736 err=-13 cmd=1588,1416
+   85.1 LOC blind=(-25,-754,144 deg) spread=21 ess=142 upd=835 | cam=(115,-846,155 deg) err=167 mm -11 deg | turned gyro -594 enc -591 deg | locate pass max 39152 us
+   85.1 GOTO BLACK ARC blind=(-25,-754,144 deg) cam=(115,-846) (not used) target=(-500,-215) d=719 err=-12 cmd=1600,1424
+   85.3 GOTO BLACK ARC blind=(-37,-745,143 deg) cam=(100,-839) (not used) target=(-500,-215) d=703 err=-12 cmd=1615,1438
+   85.5 GOTO BLACK ARC blind=(-49,-735,143 deg) cam=(91,-832) (not used) target=(-500,-215) d=688 err=-12 cmd=1622,1448
+   85.7 LOC blind=(-55,-730,143 deg) spread=22 ess=142 upd=840 | cam=(91,-832,153 deg) err=178 mm -10 deg | turned gyro -595 enc -593 deg | locate pass max 39152 us
+   85.7 [SOUND] CAN=fresh frames=2707 age=39ms | x=91 y=-832 ang=153.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=2000us period max=10321us | gray reads=11401 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.7% core1=42.3% idle=151% | log drops=0 | stop=at white target
+   85.7 GOTO BLACK ARC blind=(-61,-726,142 deg) cam=(73,-825) (not used) target=(-500,-215) d=673 err=-12 cmd=1631,1453
+   85.9 GOTO BLACK ARC blind=(-73,-716,142 deg) cam=(61,-815) (not used) target=(-500,-215) d=658 err=-11 cmd=1627,1451
+   86.1 LOC blind=(-86,-705,141 deg) spread=23 ess=140 upd=845 | cam=(61,-815,153 deg) err=183 mm -12 deg | turned gyro -596 enc -594 deg | locate pass max 39152 us
+   86.3 GOTO BLACK ARC blind=(-86,-705,141 deg) cam=(47,-810) (not used) target=(-500,-215) d=642 err=-11 cmd=1631,1452
+   86.5 GOTO BLACK ARC blind=(-99,-694,141 deg) cam=(34,-802) (not used) target=(-500,-215) d=625 err=-11 cmd=1636,1457
+   86.7 GOTO BLACK ARC blind=(-112,-684,141 deg) cam=(8,-785) (not used) target=(-500,-215) d=609 err=-11 cmd=1651,1461
+   86.7 LOC blind=(-117,-679,140 deg) spread=25 ess=140 upd=850 | cam=(8,-785,150 deg) err=164 mm -10 deg | turned gyro -597 enc -594 deg | locate pass max 39152 us
+   86.7 [SOUND] CAN=fresh frames=2723 age=69ms | x=8 y=-785 ang=150.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1728us period max=10323us | gray reads=11451 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=42.6% idle=150% | log drops=0 | stop=at white target
+   86.9 GOTO BLACK ARC blind=(-123,-674,140 deg) cam=(-2,-782) (not used) target=(-500,-215) d=593 err=-11 cmd=1661,1470
+   87.1 GOTO BLACK ARC blind=(-138,-661,140 deg) cam=(-20,-772) (not used) target=(-500,-215) d=575 err=-11 cmd=1667,1477
+   87.1 LOC blind=(-146,-654,140 deg) spread=27 ess=138 upd=855 | cam=(-24,-769,151 deg) err=168 mm -11 deg | turned gyro -598 enc -595 deg | locate pass max 39152 us
+   87.3 GOTO BLACK ARC blind=(-149,-651,139 deg) cam=(-33,-764) (not used) target=(-500,-215) d=560 err=-11 cmd=1669,1478
+   87.5 GOTO BLACK ARC blind=(-162,-641,139 deg) cam=(-37,-761) (not used) target=(-500,-215) d=544 err=-11 cmd=1669,1475
+   87.7 GOTO BLACK ARC blind=(-175,-630,139 deg) cam=(-57,-748) (not used) target=(-500,-215) d=527 err=-10 cmd=1669,1475
+   87.7 LOC blind=(-178,-627,138 deg) spread=29 ess=136 upd=860 | cam=(-57,-748,148 deg) err=171 mm -10 deg | turned gyro -599 enc -596 deg | locate pass max 39152 us
+   87.7 [SOUND] CAN=fresh frames=2737 age=24ms | x=-57 y=-748 ang=148.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1758us period max=10191us | gray reads=11501 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=42.7% idle=150% | log drops=0 | stop=at white target
+   87.9 GOTO BLACK ARC blind=(-187,-618,138 deg) cam=(-62,-746) (not used) target=(-500,-215) d=511 err=-10 cmd=1676,1485
+   88.1 GOTO BLACK ARC blind=(-197,-607,137 deg) cam=(-87,-731) (not used) target=(-500,-215) d=495 err=-10 cmd=1688,1500
+   88.1 LOC blind=(-205,-599,137 deg) spread=32 ess=120 upd=865 | cam=(-87,-731,148 deg) err=177 mm -11 deg | turned gyro -600 enc -597 deg | locate pass max 39152 us
+   88.3 GOTO BLACK ARC blind=(-207,-597,137 deg) cam=(-98,-724) (not used) target=(-500,-215) d=481 err=-9 cmd=1688,1506
+   88.5 GOTO BLACK ARC blind=(-220,-583,136 deg) cam=(-110,-716) (not used) target=(-500,-215) d=462 err=-9 cmd=1688,1511
+   88.7 GOTO BLACK ARC blind=(-231,-572,136 deg) cam=(-128,-705) (not used) target=(-500,-215) d=447 err=-9 cmd=1685,1516
+   88.7 LOC blind=(-231,-572,136 deg) spread=34 ess=99 upd=870 | cam=(-128,-705,147 deg) err=168 mm -11 deg | turned gyro -601 enc -598 deg | locate pass max 39152 us
+   88.7 [SOUND] CAN=fresh frames=2752 age=64ms | x=-128 y=-705 ang=147.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=2178us period max=10225us | gray reads=11551 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=42.7% idle=150% | log drops=0 | stop=at white target
+   88.9 GOTO BLACK ARC blind=(-241,-561,135 deg) cam=(-136,-699) (not used) target=(-500,-215) d=432 err=-9 cmd=1685,1522
+   89.1 GOTO BLACK ARC blind=(-252,-551,135 deg) cam=(-157,-685) (not used) target=(-500,-215) d=417 err=-9 cmd=1691,1514
+   89.1 LOC blind=(-258,-545,135 deg) spread=33 ess=77 upd=875 | cam=(-157,-685,145 deg) err=172 mm -10 deg | turned gyro -602 enc -599 deg | locate pass max 39152 us
+   89.3 GOTO BLACK ARC blind=(-262,-540,135 deg) cam=(-165,-679) (not used) target=(-500,-215) d=403 err=-9 cmd=1696,1511
+   89.5 GOTO BLACK ARC blind=(-271,-530,135 deg) cam=(-177,-669) (not used) target=(-500,-215) d=389 err=-8 cmd=1696,1515
+   89.7 LOC blind=(-280,-519,134 deg) spread=32 ess=122 upd=880 | cam=(-191,-660,147 deg) err=166 mm -13 deg | turned gyro -602 enc -600 deg | locate pass max 39152 us
+   89.7 GOTO BLACK ARC blind=(-280,-519,134 deg) cam=(-191,-660) (not used) target=(-500,-215) d=376 err=-8 cmd=1688,1503
+   89.7 [SOUND] CAN=fresh frames=2765 age=49ms | x=-191 y=-660 ang=147.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1765us period max=11363us | gray reads=11601 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.1% idle=150% | log drops=0 | stop=at white target
+   89.9 GOTO BLACK ARC blind=(-289,-507,134 deg) cam=(-200,-647) (not used) target=(-500,-215) d=361 err=-8 cmd=1691,1502
+   90.1 GOTO BLACK ARC blind=(-298,-494,134 deg) cam=(-218,-640) (not used) target=(-500,-215) d=344 err=-8 cmd=1686,1495
+   90.1 LOC blind=(-303,-486,133 deg) spread=32 ess=73 upd=885 | cam=(-218,-640,144 deg) err=176 mm -11 deg | turned gyro -603 enc -601 deg | locate pass max 39152 us
+   90.3 GOTO BLACK ARC blind=(-308,-479,133 deg) cam=(-234,-628) (not used) target=(-500,-215) d=327 err=-7 cmd=1682,1492
+   90.5 GOTO BLACK ARC blind=(-319,-467,133 deg) cam=(-253,-611) (not used) target=(-500,-215) d=310 err=-8 cmd=1692,1492
+   90.7 LOC blind=(-330,-457,133 deg) spread=33 ess=97 upd=890 | cam=(-258,-608,143 deg) err=167 mm -10 deg | turned gyro -604 enc -601 deg | locate pass max 39152 us
+   90.7 GOTO BLACK ARC blind=(-330,-457,133 deg) cam=(-265,-605) (not used) target=(-500,-215) d=296 err=-8 cmd=1702,1486
+   90.7 [SOUND] CAN=fresh frames=2780 age=74ms | x=-258 y=-608 ang=143.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1085us period max=10345us | gray reads=11651 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=43.3% idle=150% | log drops=0 | stop=at white target
+   90.9 GOTO BLACK ARC blind=(-344,-450,133 deg) cam=(-280,-592) (not used) target=(-500,-215) d=282 err=-10 cmd=1715,1461
+   91.1 GOTO BLACK ARC blind=(-354,-441,133 deg) cam=(-291,-585) (not used) target=(-500,-215) d=269 err=-10 cmd=1724,1447
+   91.1 LOC blind=(-358,-435,133 deg) spread=21 ess=94 upd=895 | cam=(-291,-585,143 deg) err=165 mm -10 deg | turned gyro -604 enc -602 deg | locate pass max 39152 us
+   91.3 GOTO BLACK ARC blind=(-362,-428,133 deg) cam=(-306,-577) (not used) target=(-500,-215) d=254 err=-10 cmd=1729,1441
+   91.5 GOTO BLACK ARC blind=(-372,-412,132 deg) cam=(-315,-568) (not used) target=(-500,-215) d=235 err=-9 cmd=1736,1439
+   91.7 LOC blind=(-381,-402,132 deg) spread=22 ess=88 upd=900 | cam=(-315,-568,142 deg) err=179 mm -10 deg | turned gyro -605 enc -603 deg | locate pass max 39152 us
+   91.7 GOTO BLACK ARC blind=(-384,-398,132 deg) cam=(-335,-553) (not used) target=(-500,-215) d=217 err=-10 cmd=1754,1430
+   91.7 [SOUND] CAN=fresh frames=2796 age=0ms | x=-335 y=-553 ang=142.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1812us period max=10360us | gray reads=11701 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=43.7% idle=149% | log drops=0 | stop=at white target
+   91.9 GOTO BLACK ARC blind=(-396,-385,132 deg) cam=(-349,-541) (not used) target=(-500,-215) d=199 err=-11 cmd=1770,1408
+   92.1 GOTO BLACK ARC blind=(-404,-373,132 deg) cam=(-366,-528) (not used) target=(-500,-215) d=185 err=-10 cmd=1734,1365
+   92.1 LOC blind=(-404,-373,132 deg) spread=16 ess=124 upd=905 | cam=(-366,-528,142 deg) err=160 mm -10 deg | turned gyro -606 enc -603 deg | locate pass max 39152 us
+   92.3 GOTO BLACK ARC blind=(-412,-361,131 deg) cam=(-377,-518) (not used) target=(-500,-215) d=170 err=-10 cmd=1701,1320
+   92.5 GOTO BLACK ARC blind=(-420,-351,131 deg) cam=(-394,-505) (not used) target=(-500,-215) d=158 err=-11 cmd=1683,1270
+   92.7 LOC blind=(-424,-346,131 deg) spread=10 ess=96 upd=910 | cam=(-394,-505,143 deg) err=162 mm -12 deg | turned gyro -606 enc -604 deg | locate pass max 39152 us
+   92.7 [SOUND] CAN=fresh frames=2812 age=89ms | x=-394 y=-505 ang=143.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=2155us period max=11401us | gray reads=11751 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=44.2% idle=149% | log drops=0 | stop=at white target
+   92.7 GOTO BLACK ARC blind=(-428,-341,131 deg) cam=(-407,-494) (not used) target=(-500,-215) d=145 err=-11 cmd=1662,1221
+   92.9 GOTO BLACK ARC blind=(-435,-330,130 deg) cam=(-407,-494) (not used) target=(-500,-215) d=132 err=-11 cmd=1646,1181
+   93.1 LOC blind=(-442,-318,130 deg) spread=12 ess=84 upd=915 | cam=(-428,-477,142 deg) err=160 mm -12 deg | turned gyro -607 enc -605 deg | locate pass max 39152 us
+   93.1 GOTO BLACK ARC blind=(-442,-318,130 deg) cam=(-428,-477) (not used) target=(-500,-215) d=118 err=-10 cmd=1619,1159
+   93.3 GOTO BLACK ARC blind=(-446,-307,129 deg) cam=(-439,-467) (not used) target=(-500,-215) d=107 err=-9 cmd=1582,1148
+   93.5 GOTO BLACK ARC blind=(-450,-300,129 deg) cam=(-445,-462) (not used) target=(-500,-215) d=99 err=-8 cmd=1562,1125
+   93.7 LOC blind=(-451,-297,129 deg) spread=10 ess=123 upd=920 | cam=(-445,-462,141 deg) err=165 mm -12 deg | turned gyro -607 enc -605 deg | locate pass max 39152 us
+   93.7 [SOUND] CAN=fresh frames=2828 age=39ms | x=-445 y=-462 ang=141.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1044us period max=10431us | gray reads=11801 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=44.3% idle=149% | log drops=0 | stop=at white target
+   93.9 GOTO BLACK ARC blind=(-453,-295,128 deg) cam=(-459,-449) (not used) target=(-500,-215) d=93 err=-8 cmd=1541,1112
+   94.1 GOTO BLACK ARC blind=(-457,-288,128 deg) cam=(-465,-445) (not used) target=(-500,-215) d=85 err=-8 cmd=1541,1074
+   94.1 LOC blind=(-461,-283,128 deg) spread=9 ess=135 upd=925 | cam=(-471,-438,140 deg) err=156 mm -12 deg | turned gyro -608 enc -606 deg | locate pass max 39152 us
+   94.3 GOTO BLACK ARC blind=(-461,-283,128 deg) cam=(-482,-429) (not used) target=(-500,-215) d=78 err=-8 cmd=1543,1038
+   94.5 GOTO BLACK ARC blind=(-466,-278,128 deg) cam=(-487,-425) (not used) target=(-500,-215) d=71 err=-9 cmd=1546,995
+   94.7 GOTO BLACK ARC blind=(-469,-275,128 deg) cam=(-501,-411) (not used) target=(-500,-215) d=67 err=-11 cmd=1570,946
+   94.7 LOC blind=(-472,-273,128 deg) spread=11 ess=46 upd=930 | cam=(-501,-411,137 deg) err=141 mm -9 deg | turned gyro -608 enc -607 deg | locate pass max 39152 us
+   94.7 [SOUND] CAN=fresh frames=2843 age=14ms | x=-505 y=-409 ang=137.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=2066us period max=10205us | gray reads=11851 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.9% core1=44.6% idle=148% | log drops=0 | stop=at white target
+   94.7 GOTO BLACK ARC blind=(-474,-271,127 deg) cam=(-508,-406) (not used) target=(-500,-215) d=62 err=-12 cmd=1589,897
+   95.1 GOTO BLACK ARC blind=(-478,-268,127 deg) cam=(-516,-401) (not used) target=(-500,-215) d=58 err=-14 cmd=1606,844
+   95.1 LOC blind=(-481,-264,126 deg) spread=8 ess=80 upd=935 | cam=(-516,-401,137 deg) err=141 mm -11 deg | turned gyro -609 enc -608 deg | locate pass max 39152 us
+   95.3 GOTO BLACK ARC blind=(-481,-263,126 deg) cam=(-522,-394) (not used) target=(-500,-215) d=52 err=-15 cmd=1608,808
+   95.5 GOTO BLACK ARC blind=(-483,-259,125 deg) cam=(-529,-385) (not used) target=(-500,-215) d=47 err=-15 cmd=1582,807
+   95.7 GOTO BLACK ARC blind=(-485,-255,124 deg) cam=(-545,-379) (not used) target=(-500,-215) d=43 err=-14 cmd=1550,829
+   95.7 LOC blind=(-485,-255,124 deg) spread=12 ess=63 upd=940 | cam=(-545,-379,133 deg) err=138 mm -9 deg | turned gyro -611 enc -610 deg | locate pass max 39152 us
+   95.7 [SOUND] CAN=fresh frames=2858 age=89ms | x=-545 y=-379 ang=133.0 | idx=0/445 to-centre audio=BLACK gray=42 | ctl loop max=1837us period max=10315us | gray reads=11901 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.8% core1=44.3% idle=149% | log drops=0 | stop=at white target
+   95.9 GOTO BLACK ARC blind=(-483,-252,124 deg) cam=(-544,-373) (not used) target=(-500,-215) d=40 err=-9 cmd=1457,937
+   96.1 GOTO BLACK ARC blind=(-485,-243,124 deg) cam=(-555,-364) (not used) target=(-500,-215) d=32 err=-6 cmd=1345,1016
+   96.1 LOC blind=(-487,-237,124 deg) spread=11 ess=111 upd=945 | cam=(-555,-364,133 deg) err=144 mm -9 deg | turned gyro -612 enc -611 deg | locate pass max 39152 us
+   96.3 ARRIVED BLACK target (-500,-215): blind estimate (-489,-233) 23 mm off, camera (-566,-355) 155 mm off; gray 86 us, reference 140 us (-38 %)
+## 97.8 s: sent x
+   98.0 LOC blind=(-489,-233,124 deg) spread=12 ess=97 upd=950 | cam=(-567,-353,133 deg) err=144 mm -9 deg | turned gyro -612 enc -611 deg | locate pass max 39152 us
+   98.0 [SOUND] CAN=fresh frames=2876 age=89ms | x=-567 y=-353 ang=133.0 | idx=0/445 to-centre audio=BLACK gray=86 | ctl loop max=1883us period max=10321us | gray reads=11951 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=6.1% core1=41.7% idle=152% | log drops=0 | stop=at black target
+   98.0 LOC blind=(-489,-232,124 deg) spread=12 ess=89 upd=955 | cam=(-566,-353,133 deg) err=143 mm -9 deg | turned gyro -612 enc -611 deg | locate pass max 39152 us
+   98.0 LOC blind=(-489,-232,124 deg) spread=12 ess=79 upd=960 | cam=(-567,-353,132 deg) err=144 mm -8 deg | turned gyro -612 enc -611 deg | locate pass max 39152 us
+   98.0 [SOUND] CAN=fresh frames=2891 age=19ms | x=-565 y=-352 ang=133.0 | idx=0/445 to-centre audio=BLACK gray=86 | ctl loop max=1639us period max=10338us | gray reads=12001 max=392us | TEC=0 REC=0 EFLG=0x00 rx overflows=1 | CPU core0=5.1% core1=40.3% idle=155% | log drops=0 | stop=at black target
+   98.0 Manual stop: motors off, state=DONE. Press B to start again.
+## all steps done

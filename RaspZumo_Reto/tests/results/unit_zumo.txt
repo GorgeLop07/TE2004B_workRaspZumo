@@ -32,5 +32,21 @@ UT-08 surveyed path (path_build_dense)
   [PASS] straight: max |curvature| on the straight 0.0015 1/mm (R > 500 mm)
   [PASS] arc: mean curvature in the arc 0.0100 1/mm (expected +0.0100, R = 100 mm, CCW)
   [PASS] slower in the arc: speed 2800 in the arc vs 5500 on the straight
+UT-09 drive to a point (goto.c): simulated robot, left motor 7 % weaker, pivot slip, +-3 deg heading noise
+  [PASS] P14 -> gray centre: arrived=1, 24 mm from the target after 9.0 s (limit 50 mm)
+  [PASS] centre -> white: arrived=1, 25 mm from the target after 7.6 s (limit 50 mm)
+  [PASS] centre -> black: arrived=1, 25 mm from the target after 6.5 s (limit 50 mm)
+  [PASS] white -> black: arrived=1, 25 mm from the target after 15.2 s (limit 50 mm)
+  [PASS] target behind the robot: arrived=1, 24 mm from the target after 4.5 s (limit 50 mm)
+UT-10 gray-field survey: multi-pass plan (graymap.c), lanes driven in line mode (goto.c) on the simulated robot
+  [PASS] plan: 70 points: 11 lanes along X, 13 along Y, 11 along X shifted half a lane
+  [PASS] drive: 70/70 points reached in 392 s; lanes stay within 9 mm of their line; 33.2 m of lanes -> 1327 samples (buffer 1600)
+UT-11 localization without the camera (localize.c, real gray map): centre -> black -> white -> centre
+    true error at each target [mm]:   encoders | encoders+gray | gyro | gyro+gray (spread)
+    black                                 67              31     14     21 ( 10)
+    white                                526             309      5     33 ( 25)
+    centre                               161             110     23     39 ( 16)
+  [PASS] gray map helps at the dark corner: 21 mm (gyro+gray) / 31 (enc+gray) vs 67 on encoders alone
+  [PASS] gyro + gray: whole trip: white 33 mm, back at the centre 39 mm after ~3 m without camera
 
 ALL TESTS PASSED (0 failing checks)

@@ -4,7 +4,10 @@
  * UT-03 drive: closed-loop trim equalises two wheels with different gains
  * UT-04 gradient: plane fit recovers a known reflectance gradient
  * UT-07 pose estimate: encoders between camera samples, latency compensation
- * UT-08 surveyed path: curvature from dense points (path_build_dense) */
+ * UT-08 surveyed path: curvature from dense points (path_build_dense)
+ * UT-09 drive to a point: trip to the gray centre and tone targets on a simulated robot
+ * UT-10 gray-field survey: zigzag plan and drive
+ * UT-11 localization without the camera: encoders + gray map (particle filter) */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +17,9 @@
 #include "gradient.h"
 #include "drive.h"
 #include "pose_est.h"
+#include "goto.h"
+#include "graymap.h"
+#include "localize.h"
 #include "route_config.h"
 
 int stub_left, stub_right;
@@ -196,9 +202,190 @@ static void ut08(void)
     CHECK("slower in the arc", p.pts[31].speed < p.pts[5].speed, "speed %.0f in the arc vs %.0f on the straight", p.pts[31].speed, p.pts[5].speed);
 }
 
+/* UT-09: drive to a point (goto.c) on a simulated robot: the trip from P14 to the gray centre and the
+ * tone targets. The left motor is 7 % weaker and turning in place slips (wider effective track), as
+ * measured on the track; the controller only sees the true pose plus heading noise. */
+static float sim_dev;   /* largest distance from the line during the last line-mode run */
+
+static int goto_sim(float *px, float *py, float *pth, float tx, float ty, float speed, float noise_deg, float *final_mm, float *secs,
+                    const float *from)
+{
+    float x = *px, y = *py, th = *pth;
+    goto_params_t p = {
+        .cruise = speed, .min_speed = CENTER_MIN_SPEED, .slow_mm = GOTO_SLOW_MM, .capture_mm = GRAY_TARGET_CAPTURE_MM,
+        .pivot_speed = GOTO_PIVOT_SPEED, .align_enter_deg = GOTO_ALIGN_ENTER_DEG, .align_exit_deg = GOTO_ALIGN_EXIT_DEG,
+        .look_min_mm = ROUTE_LOOKAHEAD_MIN_MM, .max_curvature = ROUTE_MAX_CURVATURE, .track_mm = ROUTE_TRACK_WIDTH_MM,
+        .turn_gain_left = ROUTE_TURN_GAIN_LEFT, .turn_gain_right = ROUTE_TURN_GAIN_RIGHT,
+    };
+    const float mm_s_per_pwm = ROUTE_ENCODER_TICKS_PER_PWM_100MS * 10.0f * ROUTE_EST_MM_PER_TICK, dt = 0.01f;
+    goto_state_t s;
+    if (from) goto_start_line(&s, from[0], from[1], tx, ty); else goto_start(&s, tx, ty);
+    sim_dev = 0.0f;
+    for (int i = 0; i < 3000; ++i) {
+        goto_out_t o;
+        float n = noise_deg * ((float)rand() / RAND_MAX - 0.5f) * 2.0f * (float)M_PI / 180.0f;
+        goto_step(&p, &s, x, y, th + n, &o);
+        if (o.arrived) { *final_mm = hypotf(tx - x, ty - y); *secs = i * dt; *px = x; *py = y; *pth = th; return 1; }
+        float vl = 0.93f * o.left * mm_s_per_pwm, vr = o.right * mm_s_per_pwm;
+        float track = o.pivot ? ODOM_PIVOT_TRACK_MM : ROUTE_EST_TRACK_MM;
+        float v = 0.5f * (vl + vr), w = (vr - vl) / track;
+        x += v * cosf(th + 0.5f * w * dt) * dt;
+        y += v * sinf(th + 0.5f * w * dt) * dt;
+        th += w * dt;
+        if (from && i > 150) {   /* after the first 1.5 s (turning onto the lane) */
+            float ux = tx - from[0], uy = ty - from[1], l = hypotf(ux, uy);
+            float dev = fabsf((x - from[0]) * uy - (y - from[1]) * ux) / l;
+            if (dev > sim_dev) sim_dev = dev;
+        }
+    }
+    *final_mm = hypotf(tx - x, ty - y);
+    *secs = 30.0f;
+    *px = x; *py = y; *pth = th;
+    return 0;
+}
+
+static int goto_run(float x, float y, float th_deg, float tx, float ty, float noise_deg, float *final_mm, float *secs)
+{
+    float th = th_deg * (float)M_PI / 180.0f;
+    srand(7);
+    return goto_sim(&x, &y, &th, tx, ty, 1300, noise_deg, final_mm, secs, NULL);
+}
+
+static void ut09(void)
+{
+    puts("UT-09 drive to a point (goto.c): simulated robot, left motor 7 % weaker, pivot slip, +-3 deg heading noise");
+    struct { const char *name; float x, y, th, tx, ty; } c[] = {
+        { "P14 -> gray centre", -420, 100, 180, GRAY_CENTER_X_MM, GRAY_CENTER_Y_MM },
+        { "centre -> white", GRAY_CENTER_X_MM, GRAY_CENTER_Y_MM, 90, GRAY_WHITE_X_MM, GRAY_WHITE_Y_MM },
+        { "centre -> black", GRAY_CENTER_X_MM, GRAY_CENTER_Y_MM, 90, GRAY_BLACK_X_MM, GRAY_BLACK_Y_MM },
+        { "white -> black", GRAY_WHITE_X_MM, GRAY_WHITE_Y_MM, -60, GRAY_BLACK_X_MM, GRAY_BLACK_Y_MM },
+        { "target behind the robot", 0, 0, 0, -300, 10 },
+    };
+    for (unsigned i = 0; i < sizeof c / sizeof c[0]; ++i) {
+        float d, t;
+        int ok = goto_run(c[i].x, c[i].y, c[i].th, c[i].tx, c[i].ty, 3.0f, &d, &t);
+        CHECK(c[i].name, ok && d < 2.0f * GRAY_TARGET_CAPTURE_MM, "arrived=%d, %.0f mm from the target after %.1f s (limit %d mm)",
+              ok, d, t, 2 * GRAY_TARGET_CAPTURE_MM);
+    }
+}
+
+/* UT-10: the gray-field survey (key M): multi-pass lane plan and the whole drive (lanes in line mode)
+ * on the same simulated robot. */
+static void ut10(void)
+{
+    puts("UT-10 gray-field survey: multi-pass plan (graymap.c), lanes driven in line mode (goto.c) on the simulated robot");
+    static float wp[GRAYMAP_MAX_WP][2];
+    float x0 = GRAYMAP_X0_MM + GRAYMAP_MARGIN_MM, x1 = GRAYMAP_X1_MM - GRAYMAP_MARGIN_MM;
+    float y0 = GRAYMAP_Y0_MM + GRAYMAP_MARGIN_MM, y1 = GRAYMAP_Y1_MM - GRAYMAP_MARGIN_MM;
+    int n = graymap_plan(x0, x1, y0, y1, GRAYMAP_LANE_MM, GRAYMAP_PASSES, wp, GRAYMAP_MAX_WP);
+    int lx = (int)((y1 - y0) / GRAYMAP_LANE_MM) + 1, ly = (int)((x1 - x0) / GRAYMAP_LANE_MM) + 1;
+    int lx2 = (int)((y1 - y0 - 0.5f * GRAYMAP_LANE_MM) / GRAYMAP_LANE_MM) + 1;
+    int expect = 2 * (lx + ly + lx2);
+    CHECK("plan", n == expect && wp[1][1] == wp[0][1] && wp[2 * lx + 1][0] == wp[2 * lx][0]
+          && wp[2 * (lx + ly)][1] == y0 + 0.5f * GRAYMAP_LANE_MM,
+          "%d points: %d lanes along X, %d along Y, %d along X shifted half a lane", n, lx, ly, lx2);
+    float x = GRAY_CENTER_X_MM, y = GRAY_CENTER_Y_MM, th = (float)M_PI / 2, total = 0, worst = 0, dev = 0, length = 0;
+    int reached = 0;
+    srand(11);
+    for (int i = 0; i < n; ++i) {
+        float d, t;
+        const float *from = (i % 2 == 1) ? wp[i - 1] : NULL;
+        reached += goto_sim(&x, &y, &th, wp[i][0], wp[i][1], GRAYMAP_SPEED, 3.0f, &d, &t, from);
+        total += t;
+        if (from) {
+            length += hypotf(wp[i][0] - from[0], wp[i][1] - from[1]);
+            if (sim_dev > dev) dev = sim_dev;
+        } else if (d > worst) worst = d;
+    }
+    float samples = length / GRAYMAP_SAMPLE_MM;
+    CHECK("drive", reached == n && dev < 25.0f && samples < GRAYMAP_MAX_SAMPLES,
+          "%d/%d points reached in %.0f s; lanes stay within %.0f mm of their line; %.1f m of lanes -> %.0f samples (buffer %d)",
+          reached, n, total, dev, length / 1000.0f, samples, GRAYMAP_MAX_SAMPLES);
+}
+
+/* UT-11: localization without the camera. A simulated robot drives centre -> black -> white -> centre
+ * steering ONLY on its estimate. Truth: encoders 2 % short, drive track 120 mm, pivot track 109 mm (the
+ * odometry assumes 115 / 125), left motor 7 % weaker; readings = gray map + sensor offsets + 5 us noise.
+ * Compared with the same drive on the encoders alone. */
+static void blind_run(bool use_gray, bool use_gyro, float err_mm[3], float spread[3])
+{
+    static const float lat[5] = GRAY_SENSOR_LAT_MM, off[5] = GRAY_SENSOR_OFFSET_US;
+    pf_params_t pp = { .fwd_mm = GRAY_SENSOR_FORWARD_MM, .lat_mm = lat, .off_us = off, .ds_k = LOC_DS_K,
+                       .ds_min_mm = LOC_DS_MIN_MM, .drive_th_k = LOC_DRIVE_TH_K, .th_per_mm = LOC_TH_PER_MM,
+                       .pivot_th_k = LOC_PIVOT_TH_K, .meas_min_us = LOC_MEAS_MIN_US, .meas_k = LOC_MEAS_K,
+                       .temper = LOC_TEMPER, .jitter_mm = LOC_JITTER_MM };
+    if (use_gyro) { pp.drive_th_k = pp.pivot_th_k = LOC_GYRO_TH_K; pp.th_per_mm = LOC_GYRO_TH_PER_MM; }
+    goto_params_t gp = {
+        .cruise = GRAY_TARGET_SPEED, .min_speed = CENTER_MIN_SPEED, .slow_mm = GOTO_SLOW_MM, .capture_mm = GRAY_TARGET_CAPTURE_MM,
+        .pivot_speed = GOTO_PIVOT_SPEED, .align_enter_deg = GOTO_ALIGN_ENTER_DEG, .align_exit_deg = GOTO_ALIGN_EXIT_DEG,
+        .look_min_mm = ROUTE_LOOKAHEAD_MIN_MM, .max_curvature = ROUTE_MAX_CURVATURE, .track_mm = ROUTE_TRACK_WIDTH_MM,
+        .turn_gain_left = ROUTE_TURN_GAIN_LEFT, .turn_gain_right = ROUTE_TURN_GAIN_RIGHT,
+    };
+    const float tg[3][2] = { { GRAY_BLACK_X_MM, GRAY_BLACK_Y_MM }, { GRAY_WHITE_X_MM, GRAY_WHITE_Y_MM }, { GRAY_CENTER_X_MM, GRAY_CENTER_Y_MM } };
+    const float mm_s_per_pwm = ROUTE_ENCODER_TICKS_PER_PWM_100MS * 10.0f * ROUTE_EST_MM_PER_TICK, dt = 0.01f;
+    static pf_t pf;
+    float x = GRAY_CENTER_X_MM, y = GRAY_CENTER_Y_MM, th = (float)M_PI / 2;
+    pf_init(&pf, 3, x, y, th, 15.0f, 0.05f);
+    uint32_t rng = 99;
+    float ex = x, ey = y, eth = th, sp = 0, acc_ds = 0, acc_dth = 0;
+    bool acc_piv = false;
+    for (int k = 0; k < 3; ++k) {
+        goto_state_t g;
+        goto_start(&g, tg[k][0], tg[k][1]);
+        for (int i = 0; i < 4000; ++i) {
+            goto_out_t o;
+            goto_step(&gp, &g, ex, ey, eth, &o);
+            if (o.arrived) break;
+            float wl = 0.93f * o.left * mm_s_per_pwm * dt, wr = o.right * mm_s_per_pwm * dt;   /* true wheel travel */
+            bool piv = o.pivot;
+            float tds = 0.5f * (wl + wr), tdth = (wr - wl) / (piv ? 109.0f : 120.0f);
+            x += tds * cosf(th + 0.5f * tdth); y += tds * sinf(th + 0.5f * tdth); th += tdth;
+            float ol = 0.98f * wl, orr = 0.98f * wr;                                            /* what the encoders say */
+            acc_ds += piv ? 0.0f : 0.5f * (ol + orr);
+            acc_dth += use_gyro ? 1.01f * tdth + 0.2f * (float)M_PI / 180.0f * dt          /* gyro: 1 % scale, 0.2 deg/s bias */
+                                : (orr - ol) / (piv ? LOC_PIVOT_TRACK_MM : ROUTE_EST_TRACK_MM);
+            acc_piv |= piv;
+            if (i % 5 == 4) {                                                                   /* Locate task: 50 ms */
+                pf_predict(&pf, &pp, acc_ds, acc_dth, acc_piv);
+                acc_ds = acc_dth = 0; acc_piv = false;
+                if (use_gray && i % 10 == 9) {
+                    uint32_t us[5];
+                    for (int j = 0; j < 5; ++j) {
+                        float c = cosf(th), s = sinf(th);
+                        float m = pf_map_us(x + GRAY_SENSOR_FORWARD_MM * c - lat[j] * s, y + GRAY_SENSOR_FORWARD_MM * s + lat[j] * c);
+                        float n = 0; for (int q = 0; q < 4; ++q) { rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5; n += (rng >> 8) / 16777216.0f; }
+                        float v = (m < 0 ? 60.0f : m) + off[j] + 5.0f * (n - 2.0f) * 1.732f;
+                        us[j] = v < 5 ? 5u : (uint32_t)v;
+                    }
+                    pf_update(&pf, &pp, us);
+                }
+                pf_estimate(&pf, &ex, &ey, &eth, &sp);
+            }
+        }
+        err_mm[k] = hypotf(x - tg[k][0], y - tg[k][1]);
+        spread[k] = sp;
+    }
+}
+
+static void ut11(void)
+{
+    puts("UT-11 localization without the camera (localize.c, real gray map): centre -> black -> white -> centre");
+    float eg[3], sg[3], eo[3], so[3], ey[3], sy[3], ez[3], sz[3];
+    blind_run(false, false, eo, so);
+    blind_run(true, false, eg, sg);
+    blind_run(false, true, ez, sz);
+    blind_run(true, true, ey, sy);
+    const char *nm[3] = { "black", "white", "centre" };
+    puts("    true error at each target [mm]:   encoders | encoders+gray | gyro | gyro+gray (spread)");
+    for (int k = 0; k < 3; ++k)
+        printf("    %-6s %33.0f %15.0f %6.0f %6.0f (%3.0f)\n", nm[k], eo[k], eg[k], ez[k], ey[k], sy[k]);
+    CHECK("gray map helps at the dark corner", eg[0] < eo[0] && ey[0] < 60.0f, "%.0f mm (gyro+gray) / %.0f (enc+gray) vs %.0f on encoders alone", ey[0], eg[0], eo[0]);
+    CHECK("gyro + gray: whole trip", ey[1] < 120.0f && ey[2] < 120.0f, "white %.0f mm, back at the centre %.0f mm after ~3 m without camera", ey[1], ey[2]);
+}
+
 int main(void)
 {
-    ut01(); ut02(); ut03(); ut04(); ut07(); ut08();
+    ut01(); ut02(); ut03(); ut04(); ut07(); ut08(); ut09(); ut10(); ut11();
     printf("\n%s (%d failing checks)\n", fails ? "SOME TESTS FAILED" : "ALL TESTS PASSED", fails);
     return fails != 0;
 }

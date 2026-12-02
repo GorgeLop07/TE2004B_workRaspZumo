@@ -4,6 +4,7 @@
  *   Can        0     5    5 ms     only owner of the SPI/MCP2515: drains RX, sends TX requests
  *   Control    0     4    10 ms    encoders, pose estimate, state machine, pure pursuit, motors, keys
  *   Gray       1     3    20 ms    five reflectance sensors (blocking read, interrupts off up to 5 ms)
+ *   Locate     1     2    50 ms    camera-less localization: particle filter, encoders + gyro + gray map (key L)
  *   Monitor    1     1    1 s      status line, log lines, CPU per task (USB printing lives here)
  *
  * Priorities are rate-monotonic (shorter period, higher priority). Control and Can share core 0 with
@@ -11,6 +12,7 @@
  *   Can -> Control:   pose mailbox (queue of 1, overwrite), tone FIFO queue
  *   Control -> Can:   TX FIFO queue
  *   Gray <-> Control: mutex around the latest sample
+ *   Control -> Locate: odometry FIFO queue, start/stop mailbox; Locate -> Control: pose mailbox
  *   Control -> Monitor: status mailbox, log FIFO queue, binary semaphore for the task table
  */
 #include <stdio.h>
@@ -30,10 +32,13 @@
 #include "perf.h"
 #include "beep.h"
 #include "survey.h"
+#include "gyro.h"
+#include "locate_task.h"
 
 #define PRIO_CAN      (tskIDLE_PRIORITY + 5)
 #define PRIO_CONTROL  (tskIDLE_PRIORITY + 4)
 #define PRIO_GRAY     (tskIDLE_PRIORITY + 3)
+#define PRIO_LOCATE   (tskIDLE_PRIORITY + 2)
 #define PRIO_MONITOR  (tskIDLE_PRIORITY + 1)
 #define CORE0         (1u << 0)
 #define CORE1         (1u << 1)
@@ -43,9 +48,12 @@ static robot_t R;   /* ~150 KB: runlog + two paths; static so it is not on a tas
 static void poll_encoders(robot_t *r)
 {
     int32_t l, rr;
+    r->pass_dl = r->pass_dr = 0;
     if (!r->encoders_ready || !encoders_read(&l, &rr)) return;
     if (r->encoder_baseline) {
         int32_t dl = l - r->enc_last_l, dr = rr - r->enc_last_r;
+        r->pass_dl = dl;
+        r->pass_dr = dr;
         drive_add_ticks(&r->drive, dl, dr);
         odom_update(&r->odom, dl, dr, ODOM_MM_PER_TICK, r->track_drive_mm, r->track_pivot_mm);
         pose_est_odometry(&r->est, &lap_est_params, to_ms_since_boot(r->now), dl, dr);
@@ -55,6 +63,40 @@ static void poll_encoders(robot_t *r)
     r->encoder_baseline = true;
     r->enc_last_l = l;
     r->enc_last_r = rr;
+}
+
+/* Gyro rate -> heading change of this pass. The bias is re-estimated whenever the robot is still
+ * (motors off and no encoder ticks for GYRO_STILL_MS). */
+static void poll_gyro(robot_t *r)
+{
+    uint32_t now_us = time_us_32();
+    float dt = (now_us - r->gyro_last_us) * 1e-6f;
+    r->gyro_last_us = now_us;
+    r->gyro_dth = 0.0f;
+    float z;
+    if (!r->gyro_ok || !gyro_read_dps(&z) || dt <= 0.0f || dt > 0.1f) return;
+    uint32_t now_ms = to_ms_since_boot(r->now);
+    bool still = r->pass_dl == 0 && r->pass_dr == 0 && r->drive.cmd_l == 0 && r->drive.cmd_r == 0;
+    if (!still) r->still_since_ms = now_ms;
+    else if (now_ms - r->still_since_ms > GYRO_STILL_MS) r->gyro_bias_dps += 0.02f * (z - r->gyro_bias_dps);
+    r->gyro_dth = (z - r->gyro_bias_dps) * dt * (PI_F / 180.0f);
+}
+
+/* Blind mode: hand this pass's motion to the Locate task (core 1) and take its newest estimate. */
+static void feed_locate(robot_t *r)
+{
+    if (!r->blind) return;
+    float dl = r->pass_dl * ROUTE_EST_MM_PER_TICK, dr = r->pass_dr * ROUTE_EST_MM_PER_TICK;
+    bool pivot = (dl < 0.0f) != (dr < 0.0f) && dl != 0.0f && dr != 0.0f;
+    float enc_dth = (dr - dl) / (pivot ? LOC_PIVOT_TRACK_MM : ROUTE_EST_TRACK_MM);
+    /* turning in place does not translate the robot: (dl + dr) / 2 is not zero only because one motor is
+     * weaker (test 1: the estimate jumped 50 mm during the pivot at the centre) */
+    loc_odom_t o = { .ds_mm = pivot ? 0.0f : 0.5f * (dl + dr), .dth_rad = r->gyro_ok ? r->gyro_dth : enc_dth,
+                     .pivot = pivot, .gyro = r->gyro_ok };
+    r->gyro_total_rad += r->gyro_dth;
+    r->odo_total_rad += enc_dth;
+    if (o.ds_mm != 0.0f || o.dth_rad != 0.0f) xQueueSend(loc_odom_queue, &o, 0);
+    xQueueReceive(loc_pose_mailbox, &r->loc, 0);
 }
 
 /* Pose (mailbox: newest only) and tone commands (FIFO: every one) from the CAN task. */
@@ -103,6 +145,8 @@ static void poll_can(robot_t *r)
         } else {
             if (field == SOUND_WHITE_FIELD) r->audio_dir = -1;
             else if (field == SOUND_BLACK_FIELD) r->audio_dir = +1;
+            r->tone_field = field;     /* point mode: served by sound_mode.c (target_step) */
+            r->tone_new = true;
             log_printf("AUDIO CMD field=%u snr=%d dB amp=%.2f seq=%u -> %s\n", field, snr, amp, seq,
                        field == SOUND_WHITE_FIELD ? "go to WHITE" : field == SOUND_BLACK_FIELD ? "go to BLACK" : "unknown field, ignored");
         }
@@ -134,6 +178,8 @@ static void control_task(void *params)
 
         r->now = get_absolute_time();
         poll_encoders(r);
+        poll_gyro(r);
+        feed_locate(r);
         poll_can(r);
         bool button = button_check(&button_a) == 1;
         if (button && survey_active()) { survey_button(r); button = false; }   /* survey: A saves a point */
@@ -145,6 +191,8 @@ static void control_task(void *params)
         lap_step(r);
         transfer_step(r);
         sound_step(r);
+        graymap_step(r);
+        blind_report(r);
         if (r->state == DONE) drive_stop(&r->drive);
         console_publish_status(r);
         beep_update(to_ms_since_boot(r->now));
@@ -208,15 +256,27 @@ int main(void)
            lap_path_kind());
     sound_init(r);
 
+    r->gyro_ok = gyro_init();
+    if (r->gyro_ok) {                      /* starting bias: 0.5 s still at boot */
+        float sum = 0.0f, z;
+        int n = 0;
+        for (int i = 0; i < 100; ++i) { if (gyro_read_dps(&z)) { sum += z; ++n; } sleep_ms(5); }
+        r->gyro_bias_dps = n ? sum / n : 0.0f;
+    }
+    r->gyro_last_us = time_us_32();
+    printf("Gyro (LSM6DSO): %s, bias %.2f deg/s\n", r->gyro_ok ? "ready" : "NOT FOUND (blind mode uses the encoders for heading)",
+           (double)r->gyro_bias_dps);
     sampler_init();
+    locate_init();
     can_task_init();
     monitor_init();
     create_task(can_task,     "Can",     768,  PRIO_CAN,     CORE0);
     create_task(control_task, "Control", 2048, PRIO_CONTROL, CORE0);
     create_task(gray_task,    "Gray",    512,  PRIO_GRAY,    CORE1);
+    create_task(locate_task,  "Locate",  768,  PRIO_LOCATE,  CORE1);
     create_task(monitor_task, "Monitor", 1024, PRIO_MONITOR, CORE1);
     printf("Tasks: Can (core 0, prio 5, 5 ms) | Control (core 0, prio 4, 10 ms) | Gray (core 1, prio 3, 20 ms) | "
-           "Monitor (core 1, prio 1, 1 s). Press H for help, T for the task table.\n");
+           "Locate (core 1, prio 2, 50 ms) | Monitor (core 1, prio 1, 1 s). Press H for help, T for the task table.\n");
 
     vTaskStartScheduler();
     halt("Scheduler returned.");

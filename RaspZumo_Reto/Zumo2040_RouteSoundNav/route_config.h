@@ -80,15 +80,60 @@
 
 /* ---- After the lap: go to the centre of the gray field, then "sound mode" ----
  * Centre read from the camera with the robot on it: ID 1 at (0.05, -0.58) m, 89 deg. */
-#define GRAY_CENTER_X_MM             50
-#define GRAY_CENTER_Y_MM           -580
+#define GRAY_CENTER_X_MM             -5   /* middle of the measured sheet corners (was 50, -580) */
+#define GRAY_CENTER_Y_MM           -638
 #define GRAY_FIELD_HALF_MM           750   /* 1.5 m x 1.5 m field, assumed aligned with the camera axes */
 #define GRAY_EDGE_MARGIN_MM           80   /* robot centre stays this far inside the edge */
 #define CENTER_CRUISE_SPEED         1500
 #define CENTER_MIN_SPEED             800
 #define CENTER_END_SPEED             800
 #define CENTER_CAPTURE_MM             50
-#define GRAY_SENSOR_FORWARD_MM        35   /* sensor row ahead of the marker/robot centre: MEASURE */
+#define GRAY_SENSOR_FORWARD_MM        50   /* sensor row ahead of the robot centre: fitted 51 mm (46-61) from the
+                                              3-pass survey, lanes driven in opposite directions must agree (was 35) */
+
+/* Drive to a point (goto.c) on the pose estimate: the trip to the centre after the lap and the tone
+ * targets. No reference path, so no "too far from path" stop. */
+#define GOTO_SLOW_MM                 200   /* start slowing down this far from the point        */
+#define GOTO_PIVOT_SPEED            1600   /* turn in place: 1300 turned only ~10 deg/s on the gray sheet */
+#define GOTO_ALIGN_ENTER_DEG        60.0f  /* turn in place above this heading error            */
+#define GOTO_PIVOT_MAX              3000   /* pivot boost ceiling (survey 2: 1600 stalled for seconds) */
+#define GOTO_BOOST_STEP              300   /* + PWM each check that turned < 2 deg                */
+#define GOTO_BOOST_CHECK_MS          500
+#define GOTO_ALIGN_EXIT_DEG         15.0f  /* ...until below this one, then drive an arc        */
+
+/* Tone targets in the gray field (camera mm). 1000 Hz (field 1) -> WHITE target, 1300 Hz (field 2) ->
+ * BLACK target. Full-sheet survey of 2026-12-02 (experimentos/gris/mapa_hoja.png): the gradient is radial
+ * from the white corner (535, -1105), ~43 us, to the dark corner (-547, -174), ~128 us. The reading stays
+ * at ~42 us up to ~700 mm from the white corner and only then rises. Targets 50 mm inside those corners.
+ * Keys 1 / 2 re-record them; GRAY_*_REF_US is the mean reading there (0 = not measured). */
+#define GRAY_NAV_GOTO                  1   /* 1: tones drive to these points. 0: gradient following (soundnav.c) */
+#define GRAY_WHITE_X_MM              490
+#define GRAY_WHITE_Y_MM            -1060
+#define GRAY_WHITE_REF_US             42
+#define GRAY_BLACK_X_MM             -500
+#define GRAY_BLACK_Y_MM             -215
+#define GRAY_BLACK_REF_US            140
+#define GRAY_TARGET_SPEED           1300   /* PWM far from a tone target                         */
+#define GRAY_TARGET_CAPTURE_MM        25   /* stop this close to a tone target (camera noise ~10-20 mm) */
+#define GRAY_DEAD_RECKON_MS         1500   /* on the encoders alone this long, then wait for the camera */
+#define GRAY_MEASURE_SAMPLES          10   /* gray samples averaged at the target (~200 ms)      */
+
+/* Gray-field survey (key M, graymap.h): zigzag over a rectangle, storing pose + five readings every
+ * GRAYMAP_SAMPLE_MM driven; key J dumps them, N resumes after a stop. The rectangle is the gray sheet
+ * measured with the camera at its four corners, GRAYMAP_MARGIN_MM inside its edges. */
+#define GRAYMAP_X0_MM               -545   /* robot centre at the sheet corners, camera, 2026-12-02: */
+#define GRAYMAP_X1_MM                536   /* (-547,-174) (-541,-1109) (535,-1105) (536,-167)          */
+#define GRAYMAP_Y0_MM              -1107
+#define GRAYMAP_Y1_MM               -170
+#define GRAYMAP_MARGIN_MM             40   /* the corners were already measured with the robot inside */
+#define GRAYMAP_PASSES                 3   /* lanes along X, along Y, along X shifted half a lane: every spot
+                                              is crossed 2-3 times (tape marks and noise average out) */
+#define GRAYMAP_STALL_MS            3000   /* no progress this long: skip the point (3 skips: stop) */
+#define GRAYMAP_LANE_MM               80   /* the sensor row is ~89 mm wide: lanes touch, no gaps */
+#define GRAYMAP_SPEED               1400   /* 3 passes: ~6 min instead of ~8 */
+#define GRAYMAP_CAPTURE_MM            40
+#define GRAYMAP_SAMPLE_MM             25   /* one sample every 25 mm driven: 3 passes ~33 m fit    */
+#define GRAYMAP_MAX_SAMPLES         1600   /* 24 B each: 38 KB = 40 m of lanes                      */
 
 /* Which tone means what: field 1 = 1000 Hz, field 2 = 1300 Hz (dsp_config.h). */
 #define SOUND_WHITE_FIELD              1
@@ -115,7 +160,37 @@
 #define SOUND_SPIN_STEP_DEG            3   /* one reading set every 3 deg of turn           */
 #define SOUND_SPIN_TIMEOUT_MS      25000
 #define SOUND_SPIN_MIN_SNR           3.0f  /* below this the calibration turn is not trusted */
-#define GRAY_SENSOR_SPACING_MM      10.0f  /* distance between adjacent sensors: MEASURE    */
+/* Lateral position of S1..S5 from the centre line, mm, left positive (measured for Entrega 2: the
+ * outer sensors are 44.4 mm out, not 2 x the inner 9.5 mm spacing). */
+#define GRAY_SENSOR_LAT_MM          { 44.4f, 9.5f, 0.0f, -9.5f, -44.4f }
+#define GRAY_SENSOR_OFFSET_US       { 6.0f, 0.0f, -9.0f, -3.0f, 6.0f }   /* each sensor minus the row mean, 3-pass survey */
+
+/* Localization without the camera (localize.h): particle filter on core 1. Test of 2026-12-02 (same route,
+ * camera only logged): encoders + gyro, error vs camera median 19 mm (max 53), arrivals 23-40 mm (key L);
+ * adding the gray map to the filter made it worse, median 82 mm (max 185), so it is the experimental key O.
+ * The gray map is then used to check the reading at the target. */
+#define LOC_PERIOD_MS                 50   /* Locate task: odometry every 50 ms, gray update every 100 ms */
+#define LOC_PIVOT_TRACK_MM         125.0f  /* turning in place: measured 109-146 (track slip), so the middle */
+#define LOC_DS_K                    0.04f  /* distance noise per mm driven                                 */
+#define LOC_DS_MIN_MM                0.3f
+#define LOC_DRIVE_TH_K              0.08f  /* heading noise while driving, per rad turned                 */
+#define LOC_TH_PER_MM            0.00015f  /* ... and per mm driven (0.9 deg per 100 mm)                   */
+#define LOC_PIVOT_TH_K              0.15f  /* heading noise turning in place, per rad (track 109-146)      */
+#define LOC_MEAS_MIN_US              3.0f  /* reading noise: 3 us + 8 % (5.5 us on the light plateau)      */
+#define LOC_MEAS_K                  0.08f
+#define LOC_TEMPER                  0.20f  /* the 5 sensors and consecutive readings are correlated (0.35 made
+                                              the cloud collapse to 6 mm while it was 200 mm off, test 1) */
+#define LOC_GYRO_TH_K               0.01f  /* with the gyro: heading noise per rad turned. Test 1: gyro vs camera
+                                              within 6 deg over 660 deg (scale 0.4 %); 0.03 let the gray map
+                                              drag the heading 15 deg off */
+#define LOC_GYRO_TH_PER_MM        0.00002f /* ... and per mm driven (gyro bias drift)                       */
+#define LOC_JITTER_MM                4.0f  /* after resampling: keeps the cloud wide enough to be corrected */
+#define LOC_START_SIGMA_MM          15.0f  /* starting cloud: one camera pose (or the known start spot)    */
+#define LOC_START_SIGMA_DEG          3.0f
+#define LOC_START_X_MM    GRAY_CENTER_X_MM /* start without camera: robot on the gray centre facing +Y      */
+#define LOC_START_Y_MM    GRAY_CENTER_Y_MM
+#define LOC_START_DEG               90.0f
+#define GYRO_STILL_MS                300   /* motors off and no ticks this long: re-estimate the gyro bias */
 #define SOUND_FIT_WINDOW               100  /* points in the plane fit: 5 sensors x 20 control steps (~2 s) */
 #define SOUND_FIT_RIDGE            3000.0f
 

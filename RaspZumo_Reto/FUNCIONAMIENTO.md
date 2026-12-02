@@ -129,11 +129,32 @@ DONE ◄────── X (paro) / lejos de la ruta / falla ◄────�
 
 Así funciona la secuencia completa con todo junto:
 
-1. **Termina la vuelta en P14.** `transfer_step` (`lap.c`) arma una ruta recta de P14 al centro del campo gris
-   (`GRAY_CENTER_X_MM`, `GRAY_CENTER_Y_MM` = 50, −580 mm) a 1500 PWM. La sigue con el mismo seguimiento de ruta y el
-   mismo estimador.
+1. **Termina la vuelta en P14.** `transfer_step` (`lap.c`) manda al robot al centro del campo gris
+   (`GRAY_CENTER_X_MM`, `GRAY_CENTER_Y_MM` = 50, −580 mm) con el controlador **ir a un punto** (`goto.c`): gira en su
+   lugar si el punto le queda a más de 60°, luego avanza en arco hacia él y frena al acercarse. Usa el mismo
+   estimador de pose que la vuelta. Como ya no sigue una ruta, no existe el paro `too far from path` en este tramo.
 2. **Llega al centro** (a menos de 50 mm) y entra a `sound_begin` (`sound_mode.c`).
+
+### Modo por puntos (`GRAY_NAV_GOTO 1`, el que está activo)
+
+3. **Espera un tono.** 1000 Hz manda al punto **blanco** (`GRAY_WHITE_X/Y_MM`) y 1300 Hz al punto **negro**
+   (`GRAY_BLACK_X/Y_MM`). Las teclas `W` / `K` simulan los tonos.
+4. **Va al punto** con `goto.c` y el estimador (encoders + cámara). Si la cámara deja de verlo por más de 1.5 s
+   (`GRAY_DEAD_RECKON_MS`), se detiene y sigue cuando vuelve.
+5. **Al llegar** (a menos de 25 mm) promedia 10 lecturas de los 5 sensores y reporta:
+   `ARRIVED WHITE target (x,y): estimate (...) 12 mm off, camera (...) 18 mm off; gray 52 us, reference 51 us (+2 %)`.
+   Así la prueba muestra a la vez la posición (cámara + encoders) y la reflectancia en el punto.
+6. Sigue en modo sonido: otro tono lo manda al otro punto. En este modo un tono de 1000 Hz ya no reinicia la vuelta.
+
+**Grabar los puntos** (los valores de `route_config.h` son provisionales, sacados del log `zumo_4`):
+poner el robot a mano sobre el lugar, quieto y visto por la cámara, y presionar `1` (blanco), `2` (negro) o `0`
+(centro). La consola imprime las líneas `#define` para pegarlas en `route_config.h`, incluyendo la lectura de gris
+de referencia (`GRAY_*_REF_US`). Sin pegarlas, los puntos grabados se pierden al reiniciar.
+
+### Modo por gradiente (`GRAY_NAV_GOTO 0`, el anterior)
+
 3. **Giro de calibración** (`spinscan.c`): gira 360° en el lugar y toma una lectura de los 5 sensores cada 3° de giro.
+   En el modo por puntos se puede forzar con la tecla `Z`.
    De eso salen dos cosas:
    - El **offset** de cada sensor: los cinco leen distinto sobre la misma superficie.
    - La **dirección del gradiente**: hacia dónde se oscurece el piso.
@@ -165,9 +186,10 @@ y la posición. No hace falta tocar las tareas ni el bus CAN.
 
 ## 7. Pendientes
 
-- **Validar la secuencia después de la vuelta en FreeRTOS.** En las últimas vueltas, el camino al centro gris se
-  detuvo con `too far from path` cerca del inicio. El registro de la vuelta (`D`) solo cubre la vuelta, así que no
-  está diagnosticado. Hay que repetirlo con el USB conectado para ver los mensajes.
+- **Validar la secuencia después de la vuelta en FreeRTOS.** Antes, el camino al centro gris se detenía con
+  `too far from path` cerca del inicio. Ahora ese tramo usa `goto.c`, que no tiene ese paro, y escribe una línea
+  `GOTO ...` cada 200 ms. Falta probarlo en la pista con el USB conectado.
+- **Medir los puntos blanco y negro** con las teclas `1` / `2` y pegarlos en `route_config.h`.
 - **Cámara en el campo gris.** Si la cámara no ve esa zona, el traslado al centro se pausa después de 700 ms sin
   muestras. El modo sonido sí funciona sin cámara, porque usa la odometría.
 - **El tono de 1000 Hz tiene dos usos.** En espera arranca la vuelta; en modo sonido significa blanco. Un tono que
@@ -205,6 +227,7 @@ Teclas útiles:
 | `{` / `}` | Rampas de aceleración y frenado |
 | `G` | Ir al centro gris |
 | `W` / `K` | Simular tono blanco / negro |
+| `0` / `1` / `2` | Grabar el centro / punto blanco / punto negro en la pose actual |
 | `T` | Tabla de tareas |
 | `H` | Ayuda |
 

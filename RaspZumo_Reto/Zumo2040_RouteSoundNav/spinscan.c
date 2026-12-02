@@ -17,7 +17,7 @@ float spinscan_rotation_rad(const spinscan_t *s)
     return s->n < 2 ? 0.0f : fabsf(s->theta[s->n - 1] - s->theta[0]);
 }
 
-bool spinscan_solve(const spinscan_t *s, float fwd_mm, float spacing_mm, float theta_scale,
+bool spinscan_solve(const spinscan_t *s, float fwd_mm, const float lat_mm[SPIN_SENSORS], float theta_scale,
                     float offsets[SPIN_SENSORS], float *gx, float *gy, float *snr)
 {
     if (s->n < 20 || spinscan_rotation_rad(s) * theta_scale < 300.0f * 0.017453292f) return false;
@@ -36,7 +36,7 @@ bool spinscan_solve(const spinscan_t *s, float fwd_mm, float spacing_mm, float t
     /* Least squares of the centred readings on the centred basis for gx, gy. */
     double axx = 0, axy = 0, ayy = 0, bx = 0, by = 0;
     for (int j = 0; j < SPIN_SENSORS; ++j) {
-        float lat = (2 - j) * spacing_mm;
+        float lat = lat_mm[j];
         double mbx = 0, mby = 0;
         for (int k = 0; k < n; ++k) {
             float th = th0 + (s->theta[k] - th0) * theta_scale;
@@ -61,7 +61,7 @@ bool spinscan_solve(const spinscan_t *s, float fwd_mm, float spacing_mm, float t
     double sig = 0, res = 0;
     int cnt = 0;
     for (int j = 0; j < SPIN_SENSORS; ++j) {
-        float lat = (2 - j) * spacing_mm;
+        float lat = lat_mm[j];
         double mbx = 0, mby = 0;
         for (int k = 0; k < n; ++k) {
             float th = th0 + (s->theta[k] - th0) * theta_scale;
