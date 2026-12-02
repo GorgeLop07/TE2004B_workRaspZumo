@@ -8,6 +8,7 @@
 #include "sampler.h"
 #include "can_task.h"
 #include "monitor.h"
+#include "survey.h"
 
 const char *state_name(route_state_t s)
 {
@@ -25,7 +26,7 @@ static void print_help(void)
     printf("Keys: B start lap (or button A, or the 1000 Hz tone while idle) | G go to gray centre now | W / K simulate white / black tone | + / - lap speed |\n"
            "      [ / ] faster / slower curves (slow-down radius) | < / > turn gain | ( / ) straight lookahead |\n"
            "      R read the gray sensors | Z calibration turn again | X stop | D dump lap log | C test CAN TX |\n"
-           "      T task table (core, priority, CPU %%, stack) | H help\n");
+           "      T task table (core, priority, CPU %%, stack) | V survey mode (A saves a point) | U undo point | S dump points | H help\n");
 }
 
 /* The CAN task owns the SPI bus: the frame goes to it through a queue. */
@@ -115,6 +116,9 @@ void console_poll(robot_t *r, bool *button_start)
         break;
     case 'c': if (r->state == CAN_MONITOR) can_test_tx(); break;
     case 't': monitor_request_table(); break;
+    case 'v': survey_toggle(r); break;
+    case 'u': survey_undo(); break;
+    case 's': if (!lap_busy) survey_dump(); break;
     default: break;
     }
 }

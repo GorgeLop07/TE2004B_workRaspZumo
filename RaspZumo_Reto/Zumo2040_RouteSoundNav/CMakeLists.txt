@@ -55,7 +55,7 @@ add_subdirectory("${ZUMO_ROBOT_LIBRARY_DIR}" pololu_zumo_2040_robot)
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(ZumoRouteFollower route_follower.c can_task.c monitor.c lap.c sound_mode.c console.c drive.c sampler.c perf.c
+add_executable(ZumoRouteFollower route_follower.c can_task.c monitor.c survey.c beep.c lap.c sound_mode.c console.c drive.c sampler.c perf.c
         path.c graylevel.c gradient.c soundnav.c odometry.c pose_est.c spinscan.c mcp2515.c encoders.c)
 pico_generate_pio_header(ZumoRouteFollower
         ${CMAKE_CURRENT_LIST_DIR}/quadrature_encoder.pio)
@@ -74,6 +74,7 @@ target_link_libraries(ZumoRouteFollower
         hardware_gpio
         hardware_pio
         hardware_spi
+        hardware_pwm
         pico_multicore
         pololu_zumo_2040_robot
         FreeRTOS-Kernel

@@ -3,6 +3,8 @@
 #include "monitor.h"
 #include <stdlib.h>
 #include "motors.h"
+#include "beep.h"
+#include "survey_route.h"
 
 const pose_est_params_t lap_est_params = {
     .mm_per_tick = ROUTE_EST_MM_PER_TICK, .track_drive_mm = ROUTE_EST_TRACK_MM,
@@ -27,9 +29,10 @@ static path_params_t lap_params(int cruise, int slow_r)
 static bool build_lap(robot_t *r)
 {
     path_params_t pp = lap_params(r->lap_cruise, r->lap_slow_r);
-    if (!path_build(&r->path, (const float (*)[2])r->route_xy, ROUTE_ORDER_COUNT, true,
-                    route_segment_type, &pp))
-        return false;
+    bool ok = SURVEY_ROUTE_COUNT > 0
+        ? path_build_dense(&r->path, survey_route, SURVEY_ROUTE_COUNT, &pp)       /* measured on the line */
+        : path_build(&r->path, (const float (*)[2])r->route_xy, ROUTE_ORDER_COUNT, true, route_segment_type, &pp);
+    if (!ok) return false;
     int from = 0;
     for (int i = 0; i < ROUTE_ORDER_COUNT; ++i) {
         from = path_closest(&r->path, r->route_xy[i][0], r->route_xy[i][1], from, r->path.count);
@@ -37,6 +40,11 @@ static bool build_lap(robot_t *r)
         r->wp_path_idx[i] = from;
     }
     return true;
+}
+
+const char *lap_path_kind(void)
+{
+    return SURVEY_ROUTE_COUNT > 0 ? "surveyed on the line" : "geometric, from 14 waypoints";
 }
 
 bool lap_init(robot_t *r)
@@ -58,16 +66,19 @@ bool lap_init(robot_t *r)
 
 void lap_request_start(robot_t *r)
 {
-    float x0 = route_waypoints[route_order[0]].x_mm, y0 = route_waypoints[route_order[0]].y_mm;
+    /* The start is the first point of the path: P14 as surveyed on the line, or P14 from route_config. */
+    float x0 = r->path.pts[0].x, y0 = r->path.pts[0].y;
     float d = r->have_pose ? dist_to(&r->pose, x0, y0) : -1.0f;
-    log_printf("Start requested: encoders=%s pose_fresh=%d status=0x%02X dist_to_P14=%.0f mm (limit %u)\n",
+    log_printf("Start requested: encoders=%s pose_fresh=%d status=0x%02X dist_to_start=%.0f mm (limit %u)\n",
            r->encoders_ready ? "ok" : "FAIL", r->pose_fresh, r->pose.status, d, ROUTE_START_RADIUS_MM);
-    if (!r->encoders_ready) { log_printf("Start refused: wheel encoder initialization failed.\n"); return; }
-    if (!r->pose_fresh) { log_printf("Start refused: waiting for valid, fresh CAN pose sequence.\n"); return; }
-    if (d > ROUTE_START_RADIUS_MM) { log_printf("Start refused: P14 distance %.0f mm (limit %u mm).\n", d, ROUTE_START_RADIUS_MM); return; }
+    /* Refusals beep (two low beeps): without the USB cable this is the only feedback. */
+    if (!r->encoders_ready) { beep(BEEP_REFUSED); log_printf("Start refused: wheel encoder initialization failed.\n"); return; }
+    if (!r->pose_fresh) { beep(BEEP_REFUSED); log_printf("Start refused: waiting for valid, fresh CAN pose sequence.\n"); return; }
+    if (d > ROUTE_START_RADIUS_MM) { beep(BEEP_REFUSED); log_printf("Start refused: %.0f mm from the start (%.0f, %.0f), limit %u mm.\n", d, x0, y0, ROUTE_START_RADIUS_MM); return; }
 
     r->lap_k = (float)r->lap_cruise / ROUTE_SPEED_REF;
-    if (!build_lap(r)) { log_printf("Path rebuild failed.\n"); return; }
+    if (!build_lap(r)) { beep(BEEP_REFUSED); log_printf("Path rebuild failed.\n"); return; }
+    beep(BEEP_START);
     r->phase = PHASE_LAP;
     r->ap = &r->path;
     r->path_idx = 0;

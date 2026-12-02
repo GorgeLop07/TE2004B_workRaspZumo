@@ -27,5 +27,10 @@ UT-07 pose estimate (encoders every 10 ms + late camera samples)
   [PASS] offset removed: y=0.00 mm (started 30 mm off)
   [PASS] arc on encoders: heading 89.5 deg after a left arc (expected 90)
   [PASS] jump: estimate (1000, 1000) after a 1.4 m jump (expected 1000, 1000)
+UT-08 surveyed path (path_build_dense)
+  [PASS] build: 42 points, 615 mm
+  [PASS] straight: max |curvature| on the straight 0.0015 1/mm (R > 500 mm)
+  [PASS] arc: mean curvature in the arc 0.0100 1/mm (expected +0.0100, R = 100 mm, CCW)
+  [PASS] slower in the arc: speed 1900 in the arc vs 4123 on the straight
 
 ALL TESTS PASSED (0 failing checks)

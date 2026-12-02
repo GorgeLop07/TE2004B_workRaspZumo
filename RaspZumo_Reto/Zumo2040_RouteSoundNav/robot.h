@@ -113,6 +113,7 @@ const char *state_name(route_state_t s);
 /* lap.c */
 extern const pose_est_params_t lap_est_params;
 bool lap_init(robot_t *r);                 /* builds the path; false if it does not fit */
+const char *lap_path_kind(void);           /* surveyed or geometric path */
 void lap_request_start(robot_t *r);        /* checks the start conditions and starts the lap */
 void lap_step(robot_t *r);                 /* RUNNING / PAUSED_DATA_LOSS */
 void transfer_step(robot_t *r);            /* builds the path to the gray-field centre */

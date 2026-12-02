@@ -3,7 +3,8 @@
  * UT-02 path: straight runs, U-turn radius, corner radius, end points
  * UT-03 drive: closed-loop trim equalises two wheels with different gains
  * UT-04 gradient: plane fit recovers a known reflectance gradient
- * UT-07 pose estimate: encoders between camera samples, latency compensation */
+ * UT-07 pose estimate: encoders between camera samples, latency compensation
+ * UT-08 surveyed path: curvature from dense points (path_build_dense) */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -170,9 +171,34 @@ static void ut07(void)
     CHECK("jump", hypotf(x - 1000, y - 1000) < 1.0f, "estimate (%.0f, %.0f) after a 1.4 m jump (expected 1000, 1000)", x, y);
 }
 
+/* A surveyed line: 300 mm straight, then a left semicircle of radius 100 mm, sampled every ~15 mm
+ * with +-1 mm of survey noise. The curvature must come out ~0 on the straight and ~+0.01 in the arc. */
+static void ut08(void)
+{
+    puts("UT-08 surveyed path (path_build_dense)");
+    static int16_t xy[64][2];
+    int n = 0;
+    srand(5);
+    for (int i = 0; i <= 20; ++i, ++n) { xy[n][0] = (int16_t)((rand() % 3) - 1); xy[n][1] = (int16_t)(i * 15); }
+    for (int i = 1; i <= 21; ++i, ++n) {                       /* centre (-100, 300), from angle 0 to pi */
+        float a = (float)M_PI * i / 21.0f;
+        xy[n][0] = (int16_t)lroundf(-100.0f + 100.0f * cosf(a));
+        xy[n][1] = (int16_t)lroundf(300.0f + 100.0f * sinf(a));
+    }
+    static path_t p;
+    path_params_t pp = params();
+    CHECK("build", path_build_dense(&p, (const int16_t (*)[2])xy, n, &pp), "%d points, %.0f mm", p.count, p.length);
+    float ks = 0, ka = 0;
+    for (int i = 4; i <= 16; ++i) ks = fmaxf(ks, fabsf(p.pts[i].curvature));
+    for (int i = 26; i <= 36; ++i) ka += p.pts[i].curvature / 11.0f;
+    CHECK("straight", ks < 0.002f, "max |curvature| on the straight %.4f 1/mm (R > 500 mm)", ks);
+    CHECK("arc", fabsf(ka - 0.01f) < 0.0015f, "mean curvature in the arc %.4f 1/mm (expected +0.0100, R = 100 mm, CCW)", ka);
+    CHECK("slower in the arc", p.pts[31].speed < p.pts[5].speed, "speed %.0f in the arc vs %.0f on the straight", p.pts[31].speed, p.pts[5].speed);
+}
+
 int main(void)
 {
-    ut01(); ut02(); ut03(); ut04(); ut07();
+    ut01(); ut02(); ut03(); ut04(); ut07(); ut08();
     printf("\n%s (%d failing checks)\n", fails ? "SOME TESTS FAILED" : "ALL TESTS PASSED", fails);
     return fails != 0;
 }

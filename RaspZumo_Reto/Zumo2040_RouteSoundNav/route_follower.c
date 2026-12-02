@@ -28,6 +28,8 @@
 #include "can_task.h"
 #include "monitor.h"
 #include "perf.h"
+#include "beep.h"
+#include "survey.h"
 
 #define PRIO_CAN      (tskIDLE_PRIORITY + 5)
 #define PRIO_CONTROL  (tskIDLE_PRIORITY + 4)
@@ -134,7 +136,9 @@ static void control_task(void *params)
         poll_encoders(r);
         poll_can(r);
         bool button = button_check(&button_a) == 1;
+        if (button && survey_active()) { survey_button(r); button = false; }   /* survey: A saves a point */
         console_poll(r, &button);
+        survey_step(r);
 
         if (r->start_request && (r->state == CAN_MONITOR || r->state == DONE || r->state == SOUND))
             lap_request_start(r);
@@ -143,6 +147,7 @@ static void control_task(void *params)
         sound_step(r);
         if (r->state == DONE) drive_stop(&r->drive);
         console_publish_status(r);
+        beep_update(to_ms_since_boot(r->now));
 
         perf_loop_sample(time_us_32() - t0);
         vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(ROUTE_LOOP_PERIOD_MS));
@@ -169,15 +174,23 @@ int main(void)
     stdio_init_all();
     motors_init();
     motors_set_speeds(0, 0);
+    beep_init();
     sleep_ms(1500);
     printf("\nZumo 2040 route follower | FreeRTOS %s SMP, %d cores | route P14 -> P1 -> ... -> P14\n",
            tskKERNEL_VERSION_NUMBER, configNUMBER_OF_CORES);
 
-    mcp2515_init();
-    uint8_t canstat = mcp2515_read_register(MCP2515_CANSTAT);
-    printf("MCP2515 CANSTAT after reset=0x%02X (0x80 = SPI OK)\n", canstat);
-    if ((canstat & MCP2515_MODE_MASK) != MCP2515_MODE_CONFIG)
-        halt("MCP2515 not answering on SPI; check SPI wiring, CS, power.");
+    /* The CAN module sometimes has no power yet right after flashing (or after a loose contact): retry
+     * instead of halting, with a low beep every try so the problem is audible without the USB cable. */
+    uint8_t canstat;
+    for (int attempt = 1;; ++attempt) {
+        mcp2515_init();
+        canstat = mcp2515_read_register(MCP2515_CANSTAT);
+        printf("MCP2515 CANSTAT after reset=0x%02X (0x80 = SPI OK)%s\n", canstat, attempt > 1 ? " (retry)" : "");
+        if ((canstat & MCP2515_MODE_MASK) == MCP2515_MODE_CONFIG) break;
+        printf("MCP2515 not answering on SPI: check its power (Zumo switch ON), SPI wiring and CS. Retrying...\n");
+        beep(BEEP_FAIL);
+        for (int i = 0; i < 100; ++i) { beep_update(to_ms_since_boot(get_absolute_time())); sleep_ms(10); }
+    }
     if (!mcp2515_set_bitrate_500kbps_8mhz())
         halt("MCP2515 bit timing failed (CNF1-3 read back different from what was written).");
     printf("MCP2515 bit timing written and read back: 500 kbps, 8 TQ, sample point 62.5%%\n");
@@ -191,7 +204,8 @@ int main(void)
     r->encoders_ready = encoders_init();
     printf("Wheel encoders: %s (MCP2515 INT must be disconnected from GP12)\n", r->encoders_ready ? "ready" : "initialization failed");
     if (!lap_init(r)) halt("Path generation failed (too many points).");
-    printf("Path: %d points, %.0f mm long.\n", r->path.count, r->path.length);
+    printf("Path: %d points, %.0f mm long (%s).\n", r->path.count, r->path.length,
+           lap_path_kind());
     sound_init(r);
 
     sampler_init();
