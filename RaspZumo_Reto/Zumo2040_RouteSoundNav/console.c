@@ -24,7 +24,7 @@ const char *state_name(route_state_t s)
 static void print_help(void)
 {
     printf("Keys: B start lap (or button A, or the 1000 Hz tone while idle) | G go to gray centre now | W / K simulate white / black tone | + / - lap speed |\n"
-           "      [ / ] faster / slower curves (slow-down radius) | < / > turn gain | ( / ) straight lookahead |\n"
+           "      [ / ] faster / slower curves (slow-down radius) | < / > turn gain | ( / ) straight lookahead | { / } ramps |\n"
            "      R read the gray sensors | Z calibration turn again | X stop | D dump lap log | C test CAN TX |\n"
            "      T task table (core, priority, CPU %%, stack) | V survey mode (A saves a point) | U undo point | S dump points | H help\n");
 }
@@ -79,6 +79,14 @@ void console_poll(robot_t *r, bool *button_start)
         printf("Turn gain left %.2f right %.2f. Applies to the next lap (B).\n", (double)r->turn_gain_left, (double)r->turn_gain_right);
         break;
     }
+    case '{': case '}':   /* acceleration and braking along the path (both, x ROUTE_ACCEL/DECEL_PER_MM) */
+        if (lap_busy) break;
+        r->ramp_k += (k == '{') ? -0.25f : 0.25f;
+        if (r->ramp_k < 0.25f) r->ramp_k = 0.25f;
+        if (r->ramp_k > 4.0f) r->ramp_k = 4.0f;
+        printf("Ramps x%.2f: accel %.1f, brake %.1f PWM/mm at cruise 2500. Applies to the next lap (B).\n", (double)r->ramp_k,
+               (double)(ROUTE_ACCEL_PER_MM * r->ramp_k), (double)(ROUTE_DECEL_PER_MM * r->ramp_k));
+        break;
     case '(': case ')':   /* straight-line lookahead: shorter = tighter on the line, too short = weaving */
         if (lap_busy) break;
         r->look_max += (k == '(') ? -10 : 10;
@@ -106,11 +114,11 @@ void console_poll(robot_t *r, bool *button_start)
         if (!lap_busy) {
             char meta[320];
             snprintf(meta, sizeof meta, "path_pts=%d path_len=%.0f cruise=%d min=%d slow_r=%d track=%.0f corner_r=%.0f enc_ticks_per_pwm_100ms=%.3f "
-                     "est_mm_per_tick=%.4f est_track=%.0f est_gain_xy=%.2f est_gain_th=%.2f lookahead=%d-%d turn_gain_l=%.2f turn_gain_r=%.2f",
+                     "est_mm_per_tick=%.4f est_track=%.0f est_gain_xy=%.2f est_gain_th=%.2f lookahead=%d-%d turn_gain_l=%.2f turn_gain_r=%.2f ramp_k=%.2f",
                      r->path.count, r->path.length, r->lap_cruise, (int)(ROUTE_MIN_SPEED * r->lap_k), r->lap_slow_r,
                      (double)ROUTE_TRACK_WIDTH_MM, (double)ROUTE_CORNER_RADIUS_MM, (double)ROUTE_ENCODER_TICKS_PER_PWM_100MS,
                      (double)ROUTE_EST_MM_PER_TICK, (double)ROUTE_EST_TRACK_MM, (double)ROUTE_EST_GAIN_XY,
-                     (double)ROUTE_EST_GAIN_TH, ROUTE_LOOKAHEAD_MIN_MM, r->look_max, (double)r->turn_gain_left, (double)r->turn_gain_right);
+                     (double)ROUTE_EST_GAIN_TH, ROUTE_LOOKAHEAD_MIN_MM, r->look_max, (double)r->turn_gain_left, (double)r->turn_gain_right, (double)r->ramp_k);
             runlog_dump(&r->runlog, meta);
         }
         break;

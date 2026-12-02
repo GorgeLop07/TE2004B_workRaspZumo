@@ -14,21 +14,21 @@ const pose_est_params_t lap_est_params = {
 
 /* Path speed profile for a chosen lap cruise speed. Min speed, braking/acceleration per mm and the
  * straight-line pure-pursuit lookahead all scale with cruise/ROUTE_SPEED_REF. */
-static path_params_t lap_params(int cruise, int slow_r)
+static path_params_t lap_params(int cruise, int slow_r, float ramp_k)
 {
     float k = (float)cruise / ROUTE_SPEED_REF;
     path_params_t p = {
         .spacing_mm = ROUTE_PATH_SPACING_MM, .corner_radius_mm = ROUTE_CORNER_RADIUS_MM,
         .cruise_speed = (float)cruise, .min_speed = ROUTE_MIN_SPEED * k,
-        .slow_radius_mm = (float)slow_r, .decel_per_mm = ROUTE_DECEL_PER_MM * k,
-        .accel_per_mm = ROUTE_ACCEL_PER_MM * k, .end_speed = ROUTE_END_SPEED,
+        .slow_radius_mm = (float)slow_r, .decel_per_mm = ROUTE_DECEL_PER_MM * k * ramp_k,
+        .accel_per_mm = ROUTE_ACCEL_PER_MM * k * ramp_k, .end_speed = ROUTE_END_SPEED,
     };
     return p;
 }
 
 static bool build_lap(robot_t *r)
 {
-    path_params_t pp = lap_params(r->lap_cruise, r->lap_slow_r);
+    path_params_t pp = lap_params(r->lap_cruise, r->lap_slow_r, r->ramp_k);
     bool ok = SURVEY_ROUTE_COUNT > 0
         ? path_build_dense(&r->path, survey_route, SURVEY_ROUTE_COUNT, &pp)       /* measured on the line */
         : path_build(&r->path, (const float (*)[2])r->route_xy, ROUTE_ORDER_COUNT, true, route_segment_type, &pp);
@@ -58,6 +58,7 @@ bool lap_init(robot_t *r)
     r->turn_gain_left = ROUTE_TURN_GAIN_LEFT;
     r->turn_gain_right = ROUTE_TURN_GAIN_RIGHT;
     r->look_max = ROUTE_LOOKAHEAD_MAX_MM;
+    r->ramp_k = 1.0f;
     r->lap_k = 1.0f;
     r->ap = &r->path;
     r->phase = PHASE_LAP;
@@ -92,8 +93,8 @@ void lap_request_start(robot_t *r)
     if (!r->est.valid)   /* normally already running (and averaging the camera) while parked */
         pose_est_reset(&r->est, to_ms_since_boot(r->now), r->pose.x_mm, r->pose.y_mm, r->pose.angle_ddeg * DDEG_TO_RAD);
     r->state = RUNNING;
-    log_printf("Route start accepted at P14 (cruise %d PWM, curves slow below R=%d mm, turn gain L %.2f R %.2f, lookahead max %d, path %.0f mm). Heading=%.1f deg.\n",
-           r->lap_cruise, r->lap_slow_r, (double)r->turn_gain_left, (double)r->turn_gain_right, r->look_max, r->path.length, r->pose.angle_ddeg / 10.0f);
+    log_printf("Route start accepted (cruise %d PWM, curves slow below R=%d mm, ramps x%.2f, turn gain L %.2f R %.2f, lookahead max %d, path %.0f mm). Heading=%.1f deg.\n",
+           r->lap_cruise, r->lap_slow_r, (double)r->ramp_k, (double)r->turn_gain_left, (double)r->turn_gain_right, r->look_max, r->path.length, r->pose.angle_ddeg / 10.0f);
 }
 
 /* One control step, run every loop (10 ms) on the estimated pose: progress along the path, stop

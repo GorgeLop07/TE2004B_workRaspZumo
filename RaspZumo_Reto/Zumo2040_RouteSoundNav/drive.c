@@ -98,7 +98,8 @@ void drive_command(drive_t *d, int32_t want_l, int32_t want_r)
 {
     d->req_l = drive_clamp(want_l);
     d->req_r = drive_clamp(want_r);
-    d->cmd_l = with_trim(d->req_l, d->trim_l);
+    /* Feedforward for the weaker left motor; the PI trim corrects only the residual. */
+    d->cmd_l = with_trim((int32_t)lroundf(d->req_l * ROUTE_LEFT_MOTOR_COMP), d->trim_l);
     d->cmd_r = with_trim(d->req_r, d->trim_r);
     add_request(d);
     motors_set_speeds(d->cmd_l, d->cmd_r);

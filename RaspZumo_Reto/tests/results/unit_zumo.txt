@@ -15,10 +15,10 @@ UT-02 path generation
   [PASS] route start: start=(-420,100) = P14
   [PASS] speed profile: speed range 1000..5000 PWM
 UT-03 closed-loop wheel speed (simulated motors with the measured gains: left 0.055, right 0.059 ticks/PWM per 100 ms)
-  [PASS] wheel mismatch: left/right speed mismatch: 7.0 % at 0.1 s, 3.9 % at 10 s, 1.4 % at 30 s (limit 3 % at 30 s)
-  [PASS] trim limits: trim=58,-56 (limit +-500)
+  [PASS] wheel mismatch: left/right speed mismatch: 2.6 % at 0.1 s, 1.7 % at 10 s, 2.6 % at 30 s (limit 3 % at 30 s)
+  [PASS] trim limits: trim=261,249 (limit +-500)
   [PASS] stop: motors=0,0
-  [PASS] clamp: 9000 -> 5500, -9000 -> -5500 (cap 5500)
+  [PASS] clamp: 9000 -> 6000, -9000 -> -6000 (cap 6000)
 UT-04 reflectance gradient (plane fit)
   [PASS] fit: gradient angle -26.5 deg (true -26.6), magnitude 0.00447 (true 0.00447)
   [PASS] too few samples: 3 samples -> rejected
@@ -31,6 +31,6 @@ UT-08 surveyed path (path_build_dense)
   [PASS] build: 42 points, 615 mm
   [PASS] straight: max |curvature| on the straight 0.0015 1/mm (R > 500 mm)
   [PASS] arc: mean curvature in the arc 0.0100 1/mm (expected +0.0100, R = 100 mm, CCW)
-  [PASS] slower in the arc: speed 1900 in the arc vs 4123 on the straight
+  [PASS] slower in the arc: speed 2500 in the arc vs 4939 on the straight
 
 ALL TESTS PASSED (0 failing checks)

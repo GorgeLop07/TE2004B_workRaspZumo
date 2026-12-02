@@ -66,6 +66,7 @@ typedef struct {
     float lap_k;
     float turn_gain_left, turn_gain_right; /* ROUTE_TURN_GAIN_LEFT/RIGHT, adjustable with < / > */
     int look_max;                       /* ROUTE_LOOKAHEAD_MAX_MM, adjustable with ( / ) */
+    float ramp_k;                       /* x ROUTE_ACCEL/DECEL_PER_MM, adjustable with { / } */
     runlog_t runlog;
     absolute_time_t last_report;
     uint32_t last_log_ms, lap_start_ms;

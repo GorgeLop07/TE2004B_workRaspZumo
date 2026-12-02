@@ -17,7 +17,8 @@
 #define ROUTE_SEQUENCE_TIMEOUT_MS    300
 #define ROUTE_CAN_TIMEOUT_MS         300
 #define ROUTE_LOOP_PERIOD_MS         10
-#define ROUTE_MAX_SPEED              5500 /* PWM cap; the motor library allows 6000 */
+#define ROUTE_MAX_SPEED              6000 /* PWM cap (motor library maximum). Was 5500: the outer wheel in the tight
+                                             U-turns asked for ~5650 and both wheels were scaled down */
 
 /* Path = exact straight runs + semicircular U-turns + corner arcs (see path.h) + pure pursuit.
  * Speeds are motor PWM units, like the previous cruise/near speeds. */
@@ -25,11 +26,12 @@
 #define ROUTE_CORNER_RADIUS_MM       80.0f /* radius of the two rounded corners of the bottom rectangle (measure on the track) */
 #define ROUTE_SPEED_REF              2500  /* reference speed the curve settings below were tuned for; they scale with cruise / this */
 #define ROUTE_CRUISE_SPEED           5000  /* default lap cruise on straights (+ / - keys adjust it before B) */
-#define ROUTE_LAP_CRUISE_LIMIT      5000  /* highest lap cruise reachable with + (the outer wheel in curves needs headroom) */
+#define ROUTE_LAP_CRUISE_LIMIT      5500  /* highest lap cruise reachable with + (the outer wheel in curves needs headroom) */
 #define ROUTE_MIN_SPEED               1300  /* tightest curves (must still move)*/
 #define ROUTE_SLOW_RADIUS_MM          400  /* reduce speed below this radius   */
-#define ROUTE_DECEL_PER_MM            6.0f /* PWM lost per mm before a curve   */
-#define ROUTE_ACCEL_PER_MM            5.0f
+#define ROUTE_DECEL_PER_MM           12.0f /* PWM lost per mm before a curve (x cruise/2500). Was 6: 35 % of lap F was spent
+                                              in gentle ramps (~440 mm/s2); sim 21.5 -> 20.1 s. { / } scale both */
+#define ROUTE_ACCEL_PER_MM           10.0f /* PWM gained per mm after a curve (was 5) */
 #define ROUTE_END_SPEED               1000
 #define ROUTE_LOOKAHEAD_MIN_MM        80  /* pure-pursuit lookahead range     */
 #define ROUTE_LOOKAHEAD_MAX_MM        140  /* straight lookahead at cruise 5000 = 80 + 2 x (140 - 80) = 200 mm. Was 200 (320 mm):
@@ -37,7 +39,7 @@
 #define ROUTE_TRACK_WIDTH_MM          98.0f /* distance between wheel centres  */
 #define ROUTE_TURN_GAIN_LEFT          1.10f /* wheel speed difference x this, left turns (CCW): measured 1.10-1.13 of the
                                                commanded curvature (the stronger right motor is the outer one) */
-#define ROUTE_TURN_GAIN_RIGHT         1.15f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
+#define ROUTE_TURN_GAIN_RIGHT         1.10f /* right turns (CW): measured 0.80-0.82 (weaker left motor outside, track slip).
                                                Lap E (surveyed path, 0.97/1.18 gave 0.88/1.03). < / > adjust both */
 #define ROUTE_SEARCH_WINDOW_PTS       40   /* forward search for closest point */
 #define ROUTE_LOST_DISTANCE_MM        350  /* farther than this from the path: stop */
@@ -47,7 +49,10 @@
 #define ROUTE_PIVOT_EXIT_DDEG         300
 
 /* Expected encoder counts per PWM unit over a 100 ms control interval. */
-#define ROUTE_ENCODER_TICKS_PER_PWM_100MS 0.057f /* measured, 2nd lap log: left 0.055, right 0.059 (battery dependent) */
+#define ROUTE_ENCODER_TICKS_PER_PWM_100MS 0.068f /* measured on straights, laps F/G: left 0.066, right 0.069 (battery
+                                                   dependent). Was 0.057: the PI held ~-240 PWM of trim all the time */
+#define ROUTE_LEFT_MOTOR_COMP         1.045f /* left PWM x this so both motors give the same speed for the same
+                                              request (left/right 0.95); the PI only trims what is left */
 #define ROUTE_ENCODER_KP              1.5f
 #define ROUTE_ENCODER_KI              0.10f
 #define ROUTE_ENCODER_MAX_TRIM        500
