@@ -35,3 +35,7 @@ reales de la Pico (blanco, negro, blanco). La pose ciega contra la cámara (en e
 robot): mediana 68 mm, p95 173 mm; rumbo con ~10° de error. Llegadas: el robot creía estar a 24–25 mm de cada
 punto, pero la cámara lo vio a 98 mm (negro) y 183 mm (blanco). Igual que en las pruebas 2 y 3, el mapa dentro del
 filtro no ayuda: para la demostración conviene `GRAY_AUTO_BLIND 1` (sin mapa) o `0` (con cámara).
+
+**Prueba 5: versión de la presentación** (`prueba5_presentacion.txt`). Misma secuencia que la prueba 4. Llegadas
+según la cámara: blanco 34 mm, negro 101 mm (el robot creía estar a 25 mm de ambos). Pose ciega contra la cámara:
+mediana 42 mm, p95 81 mm. El máximo de 2.6 m es un salto de la cámara (se dejó de ver el marcador), no del robot.

@@ -36,7 +36,8 @@ directamente con los de después.
 | `J_estimator` | 18.6 s | **12.5 / 32** | Parámetros del estimador ajustados con los registros de H e I: **configuración final** (la más precisa) |
 | `K_slow275` | **18.1 s** | 13.9 / 42 | Radio de frenado en curva 275 mm: la más rápida, pero se sale más; se regresó a 400 |
 | `L_right112` | 18.2 s | 16.2 / 46 | Ganancia derecha 1.12: peor en las rectas, se regresó a 1.20 |
-| `final` | 18.4 s | 19.3 / 62 | Verificación con la configuración final |
+| `final` | 18.4 s | 19.3 / 62 | Verificación con la configuración de K |
+| `M_presentacion` | 21.1 s | 17.1 / 48 | Versión de la presentación (configuración J, con modo ciego al final). Batería baja: los motores daban ~17 % menos velocidad por PWM |
 
 En la vuelta `final` cambió la entrega de la cámara: llegaron todas las muestras, cada 90 ms y con 175 ms de retraso,
 en lugar de pares cada 200 ms. Además, las muestras traían más ruido (p95 de 24 mm contra 14 mm en K). Al repetir el
