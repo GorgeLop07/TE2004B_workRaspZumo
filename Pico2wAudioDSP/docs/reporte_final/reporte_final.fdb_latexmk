@@ -1,5 +1,5 @@
 # Fdb version 3
-["pdflatex"] 1796253741 "reporte_final.tex" "reporte_final.pdf" "reporte_final" 1796253741
+["pdflatex"] 1796264571 "reporte_final.tex" "reporte_final.pdf" "reporte_final" 1796264571
   "/etc/texmf/web2c/texmf.cnf" 1775009352 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1136768653 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
@@ -136,9 +136,9 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795648443 1427449 f255ed7c0da732900c81364ee002077a ""
   "fig_hallazgos.png" 1796243808 192696 1a24ad0ddbe9af0e68a661b7e7c6b8bd ""
   "logo_tec.png" 1796239675 277403 8291e5b8bfd81f01a8cce5b7849e654e ""
-  "reporte_final.aux" 1796243864 1284 96ac628637c7a0316d762588aa995b3e "pdflatex"
-  "reporte_final.out" 1796243864 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "reporte_final.tex" 1796253741 9202 55f7f03fb1a0db378819736fa5556984 ""
+  "reporte_final.aux" 1796263394 1284 96ac628637c7a0316d762588aa995b3e "pdflatex"
+  "reporte_final.out" 1796263394 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "reporte_final.tex" 1796264570 9195 211879068b018895304b2bac67b3cc41 ""
   "tabla_acierto.tex" 1796243808 566 b6b8068462ddb0c38ef974aa18b21673 ""
   "tabla_semillas.tex" 1796243808 495 cb195a788a245df5c38d28d0e76eaf15 ""
   "tabla_snr.tex" 1796243808 446 c13c6c0b10740ad7214cc867151263e9 ""

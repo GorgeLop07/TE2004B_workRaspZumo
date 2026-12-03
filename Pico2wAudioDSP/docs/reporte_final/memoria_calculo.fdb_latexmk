@@ -1,5 +1,5 @@
 # Fdb version 3
-["pdflatex"] 1796243884 "memoria_calculo.tex" "memoria_calculo.pdf" "memoria_calculo" 1796243884
+["pdflatex"] 1796264570 "memoria_calculo.tex" "memoria_calculo.pdf" "memoria_calculo" 1796264570
   "../../host/out//fig1_respuesta.png" 1796243804 151853 c12cdf1cdecd2b4a82a8ee0d03b9e778 ""
   "../../host/out//fig2_polos_ceros.png" 1796243805 128283 94eda7b8dc9cdf3a3a9697d476ef9473 ""
   "../../host/out//fig3_espectros.png" 1796243805 158422 15527f0bc012c1cba7a0e4434cb01c96 ""
@@ -102,7 +102,6 @@
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmr17.tfm" 1254938640 12156 ca1ae6a3c8564e89597f1f993fba1608 ""
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmr9.tfm" 1254938640 12084 b7f5e4c003de6f57f07c7e9fee73a37c ""
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmri10.tfm" 1254938640 17148 9556e1b5f936b77a796f68d2d559ba99 ""
-  "/usr/share/texmf/fonts/tfm/public/lm/ec-lmri9.tfm" 1254938640 17148 ca1ae65757b004f470b8cd636199f6fc ""
   "/usr/share/texmf/fonts/tfm/public/lm/ec-lmtt10.tfm" 1254938640 1372 2ef2c2b492b3c4cd7879fe083abbb061 ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmex10.tfm" 1254938640 992 ce925c9346c7613270a79afbee98c070 ""
   "/usr/share/texmf/fonts/tfm/public/lm/lmmi10.tfm" 1254938640 1528 6d36b2385e0ca062a654de6ac59cb34f ""
@@ -138,7 +137,6 @@
   "/usr/share/texmf/fonts/type1/public/lm/lmr7.pfb" 1254938640 121145 68312a933e2c689ed40ec0aba373e279 ""
   "/usr/share/texmf/fonts/type1/public/lm/lmr9.pfb" 1254938640 121065 50bbfa703ce7e11638752ef5a6d120c7 ""
   "/usr/share/texmf/fonts/type1/public/lm/lmri10.pfb" 1254938640 112593 fda2373ba4420af33949610de4c28fe8 ""
-  "/usr/share/texmf/fonts/type1/public/lm/lmri9.pfb" 1254938640 109598 cb570392cb143ca78182169795feed7a ""
   "/usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb" 1254938640 27863 09ce3735688ffde955e72da27c95b61a ""
   "/usr/share/texmf/fonts/type1/public/lm/lmsy5.pfb" 1254938640 28210 987b40585e9bcf6463d6155bb4219492 ""
   "/usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb" 1254938640 27941 d1f5d03f61a46c3fcc3a2ba904ddda52 ""
@@ -156,9 +154,9 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1795648430 128028 f533b797fba58d231669ea19e894e23e ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795648443 1427449 f255ed7c0da732900c81364ee002077a ""
   "logo_tec.png" 1796239675 277403 8291e5b8bfd81f01a8cce5b7849e654e ""
-  "memoria_calculo.aux" 1796243873 3644 f3a4f117c10223266e4fbd84d9507fb7 "pdflatex"
-  "memoria_calculo.out" 1796243873 3495 52e42a629728aea0c9e2bd2b672345a3 "pdflatex"
-  "memoria_calculo.tex" 1796243884 14818 5291fd4662d258fd47eb4b90bdf032eb ""
+  "memoria_calculo.aux" 1796263393 3797 e8f5574d794d620dc9081dbb6c17a00a "pdflatex"
+  "memoria_calculo.out" 1796263393 3799 7ae3cc5bcc7b64f5f75be5ada8a52fe2 "pdflatex"
+  "memoria_calculo.tex" 1796264570 16104 58971171f4c6d7177aee602ea5ba4aa4 ""
   (generated)
   "memoria_calculo.aux"
   "memoria_calculo.log"

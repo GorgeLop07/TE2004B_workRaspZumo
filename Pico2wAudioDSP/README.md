@@ -15,7 +15,7 @@ Pico2wAudioDSP/
 ├── host/                   banco de pruebas en la PC (C++): AWGN + NoiseX-92, FFT, estrés, benchmark
 ├── matlab/                 la misma cadena en MATLAB, paso a paso, para entender y experimentar (ver matlab/README.md)
 ├── firmware/Pico2wAudioDSP.uf2  firmware ya compilado (Pico 2 W)
-├── docs/reporte_final/     reporte final (2 págs + portada) y memoria de cálculo (Entregable 1), en LaTeX/PDF
+├── docs/reporte_final/     reporte final (2 págs + portada) y descripción de cálculo (Entregable 1), en LaTeX/PDF
 └── mcp2515.c/h             driver CAN (pines Pico 2 W: GP4/5/6/7, INT GP20)
 ```
 

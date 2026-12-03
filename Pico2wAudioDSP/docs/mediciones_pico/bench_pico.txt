@@ -1,0 +1,9 @@
+
+=== Benchmark Pico 2 W @ 150 MHz (RP2350, float32) - 16000 muestras por bloque ===
+Bloque                     us/muestra  MAC/muest    CPU[%]    RAM[B]
+bloqueo DC                     0.163          1      0.13         8
+FIR multibanda (M=256)        12.220        257      9.78      1032
+banco IIR (2x2 biquads)        0.996         20      0.80        32
+tuberia completa              18.370        287     14.70      1264
+Coeficientes en flash: FIR 1028 B, IIR 80 B, ventana Hann (RAM) 1280 B
+Periodo de muestreo disponible: 125.0 us (Fs=8000 Hz)

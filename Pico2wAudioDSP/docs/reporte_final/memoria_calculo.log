@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.25)  2 DEC 2026 14:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.25)  2 DEC 2026 20:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -573,7 +573,7 @@ LaTeX Info: Redefining \nameref on input line 25.
 \@outlinefile=\write3
 \openout3 = `memoria_calculo.out'.
 
-<logo_tec.png, id=64, 642.4pt x 642.4pt>
+<logo_tec.png, id=68, 642.4pt x 642.4pt>
 File: logo_tec.png Graphic file (type png)
 <use logo_tec.png>
 Package pdftex.def Info: logo_tec.png  used on input line 29.
@@ -655,7 +655,7 @@ been already used, duplicate ignored
                    \relax 
 l.74 
       [1]
-<../../host/out//fig2_polos_ceros.png, id=96, 794.97pt x 375.804pt>
+<../../host/out//fig2_polos_ceros.png, id=100, 794.97pt x 375.804pt>
 File: ../../host/out//fig2_polos_ceros.png Graphic file (type png)
 <use ../../host/out//fig2_polos_ceros.png>
 Package pdftex.def Info: ../../host/out//fig2_polos_ceros.png  used on input li
@@ -665,7 +665,7 @@ ne 109.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<../../host/out//fig1_respuesta.png, id=98, 939.51pt x 303.534pt>
+<../../host/out//fig1_respuesta.png, id=102, 939.51pt x 303.534pt>
 File: ../../host/out//fig1_respuesta.png Graphic file (type png)
 <use ../../host/out//fig1_respuesta.png>
 Package pdftex.def Info: ../../host/out//fig1_respuesta.png  used on input line
@@ -682,7 +682,7 @@ l.121 ...que si el segundo tono alcanza $\ge50\,\%
                                                   $ de la amplitud del mayor.
 I'm going to assume that 1mu=1pt when they're mixed.
 
-<../../host/out//fig3_espectros.png, id=108, 794.97pt x 614.295pt>
+<../../host/out//fig3_espectros.png, id=112, 794.97pt x 614.295pt>
 File: ../../host/out//fig3_espectros.png Graphic file (type png)
 <use ../../host/out//fig3_espectros.png>
 Package pdftex.def Info: ../../host/out//fig3_espectros.png  used on input line
@@ -697,19 +697,19 @@ LaTeX Info: Redefining \. on input line 26.
 LaTeX Info: Redefining \% on input line 26.
 )
 Package rerunfilecheck Info: File `memoria_calculo.out' has not changed.
-(rerunfilecheck)             Checksum: 52E42A629728AEA0C9E2BD2B672345A3;3495.
+(rerunfilecheck)             Checksum: 7AE3CC5BCC7B64F5F75BE5ADA8A52FE2;3799.
  ) 
 Here is how much of TeX's memory you used:
  14085 strings out of 480185
- 220142 string characters out of 5894212
- 540105 words of memory out of 5000000
+ 220151 string characters out of 5894212
+ 540110 words of memory out of 5000000
  31769 multiletter control sequences out of 15000+600000
- 526868 words of font info for 69 fonts, out of 8000000 for 9000
+ 522605 words of font info for 68 fonts, out of 8000000 for 9000
  40 hyphenation exceptions out of 8191
- 60i,11n,63p,701b,481s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,11n,63p,1097b,481s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/share/texmf/fonts/enc/d
-vips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/te
-xmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ma
+vips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/shar
+e/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ma
 thit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}</usr/share/texmf/f
 onts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.
 pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/t
@@ -721,14 +721,14 @@ e/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm
 fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb
 ></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1
 /public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/sh
-are/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/
-lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy5.pfb></usr/share/tex
-mf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy
-9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb>
-Output written on memoria_calculo.pdf (6 pages, 1017422 bytes).
+are/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public
+/lm/lmsy5.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/tex
+mf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt
+10.pfb>
+Output written on memoria_calculo.pdf (6 pages, 1007951 bytes).
 PDF statistics:
- 242 PDF objects out of 1000 (max. 8388607)
- 177 compressed objects within 2 object streams
- 28 named destinations out of 1000 (max. 500000)
- 141 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 241 PDF objects out of 1000 (max. 8388607)
+ 178 compressed objects within 2 object streams
+ 29 named destinations out of 1000 (max. 500000)
+ 149 words of extra memory for PDF output out of 10000 (max. 10000000)
 

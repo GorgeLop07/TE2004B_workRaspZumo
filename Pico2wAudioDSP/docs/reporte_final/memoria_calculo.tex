@@ -19,7 +19,7 @@
 \titleformat{\section}{\large\bfseries\color{azul}}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
 \pagestyle{fancy}\fancyhf{}
-\lhead{\small TE2004B -- Módulo DSP}\rhead{\small Entregable 1: Memoria de cálculo}\cfoot{\thepage}
+\lhead{\small TE2004B -- Módulo DSP}\rhead{\small Entregable 1: Descripción de cálculo}\cfoot{\thepage}
 \setlength{\parindent}{1.2em}\setlist{nosep,leftmargin=1.4em}
 
 \begin{document}
@@ -27,7 +27,7 @@
 \thispagestyle{empty}\centering\vspace*{1.2cm}
 {\large\bfseries Instituto Tecnológico y de Estudios Superiores de Monterrey\\[2pt] Campus Monterrey}\\[1.2cm]
 \includegraphics[height=3cm]{logo_tec.png}\\[1.8cm]
-{\Huge\bfseries\color{azul} Memoria de cálculo}\\[10pt]
+{\Huge\bfseries\color{azul} Descripción de cálculo}\\[10pt]
 {\Large Filtros FIR multibanda e IIR en banco para detección de tonos}\\[8pt]
 {\large Entregable 1 -- Módulo de Procesamiento Digital de Señales}\\[1.8cm]
 {\large\bfseries Equipo}\\[6pt]
@@ -147,17 +147,20 @@ Sin filtro el mayor componente fuera de banda está a $-12.8$ dB del tono (19.5 
 El detalle por SNR ($-5$, 0, 5 y 10 dB; ganancia de SNR y tasa de acierto en AWGN, AWGN + NoiseX y NoiseX) está en el \emph{Reporte final}. Resumen: de $-5$ a 10 dB las tres cadenas aciertan 100\,\% con 0 falsas alarmas y 0 comandos ambiguos aceptados; cerca de $-10$ dB el resultado cambia entre semillas (ruido y calibración del umbral), por lo que no se concluye que un filtro detecte mejor que otro; a $-15$ dB ninguna detecta.
 
 \subsection{Benchmark (Entregable 4)}
-Referencia en la PC (x86 \texttt{-O2}, MAC instrumentados; el tiempo varía con la carga de la PC) y columna de la Pico 2 W \textbf{por medir} con el comando \texttt{b} del firmware (\texttt{host/capture.py bench}):
-\begin{center}\small\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lrrrr@{}}\toprule
-Bloque & MAC/muestra & RAM de estado & PC [ns/muestra] & Pico 2 W [$\mu$s/muestra] \\ \midrule
-Bloqueo de offset & 1 & 8 B & 6.1 & \emph{por medir} \\
-FIR multibanda ($M=256$) & 257 & 1032 B & 311.2 & \emph{por medir} \\
-Banco IIR (2 tonos $\times$ 2 biquads) & 20 & 32 B & 9.5 & \emph{por medir} \\
-Tubería completa (offset + FIR + IIR + 3 Goertzel) & 287 & 1264 B & 339.8 & \emph{por medir} \\ \bottomrule\end{tabular}\end{adjustbox}\end{center}
-Flash: coeficientes FIR 1028 B e IIR 80 B; ventana Hann 1280 B en RAM. Presupuesto de tiempo real a 8 kHz: 125 $\mu$s por muestra.
+Referencia en la PC (x86 \texttt{-O2}, MAC instrumentados; el tiempo varía con la carga de la PC) y \textbf{medición en la Pico 2 W} a 150 MHz con el comando \texttt{b} del firmware (\texttt{host/capture.py bench}):
+\begin{center}\small\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Bloque & MAC/muestra & RAM de estado & PC [ns/muestra] & Pico 2 W [$\mu$s/muestra] & CPU a 8 kHz \\ \midrule
+Bloqueo de offset & 1 & 8 B & 6.1 & 0.163 & 0.13 \% \\
+FIR multibanda ($M=256$) & 257 & 1032 B & 311.2 & 12.220 & 9.78 \% \\
+Banco IIR (2 tonos $\times$ 2 biquads) & 20 & 32 B & 9.5 & 0.996 & 0.80 \% \\
+Tubería completa (offset + FIR + IIR + 3 Goertzel) & 287 & 1264 B & 339.8 & 18.370 & 14.70 \% \\ \bottomrule\end{tabular}\end{adjustbox}\end{center}
+Flash: coeficientes FIR 1028 B e IIR 80 B; ventana Hann 1280 B en RAM. Presupuesto de tiempo real a 8 kHz: 125 $\mu$s por muestra; la tubería completa usa 18.4 $\mu$s (14.7\,\%), con un margen de ${\approx}6.8\times$. El FIR domina el costo (12.2 $\mu$s, 66\,\% de la tubería) y el IIR cuesta ${\approx}12\times$ menos.
+
+\subsection{Monitoreo en la placa con micrófono conectado}
+Cuatro corridas de 30 s con \texttt{capture.py monitor} (informe \texttt{[AUD]} cada 1 s). En ruido ambiente (dos corridas): $F_s=8000.0$ Hz, \textbf{0 overruns}, 0 muestras saturadas, CPU 15.2--15.3\,\%, offset (componente de DC) de 2060--2069 cuentas ($\approx$ +0.008 de escala completa sobre el punto medio de 2048), pico a pico 2034--3302 cuentas y rms $\approx$ 0.25. Con tonos reproducidos (otras dos corridas) también hubo 0 overruns; el CPU sube a 20.3\,\% en los segundos con comando aceptado, y aparecen muestras saturadas (32 y 60 en total) cuando la bocina está cerca del micrófono, por lo que conviene bajar la ganancia del MAX4466. La $F_s$ por ventana de 1 s varió entre 7611 y 8403 Hz en esas dos corridas; con 0 overruns se interpreta como retraso del propio informe mientras se atiende el comando, no como pérdida de muestras. El umbral calibrado fue 0.134/0.111 (1000/1300 Hz) y se aceptaron comandos de ambos campos. El envío por CAN reportó \emph{FALLO (sin ACK)} porque en estas pruebas no había otro nodo en el bus.
 
 \section{Limitaciones}
-No se ha medido el micrófono físico ni los tiempos en la placa (el firmware compila sin avisos). El banco de pruebas supone ruido ambiente de nivel fijo y un ADC ideal de 12 bits, sin el ruido analógico del MAX4466 ni la respuesta de la bocina. La compuerta de SNR usa la potencia total del bloque, así que se sesga si domina un ruido de muy baja frecuencia. El pin GP29 no sale al header de la Pico 2 W; el micrófono va en GP26.
+El envío por CAN no se verificó con otro nodo en el bus. El banco de pruebas supone ruido ambiente de nivel fijo y un ADC ideal de 12 bits, sin el ruido analógico del MAX4466 ni la respuesta de la bocina. La compuerta de SNR usa la potencia total del bloque, así que se sesga si domina un ruido de muy baja frecuencia. El pin GP29 no sale al header de la Pico 2 W; el micrófono va en GP26.
 
 \section*{Referencias}
 Tan, L. y Jiang, J. (2013). \emph{Digital Signal Processing: Fundamentals and Applications} (2.ª ed.). Academic Press. FIR por ventana: Secs.\ 7.2--7.3 y Ec.\ 4.31; FIR transversal y fase lineal: Sec.\ 7.7; IIR (prototipo, bilineal, pre-alabeo, Butterworth, pasa-banda, cascada): Secs.\ 8.2--8.4; invarianza al impulso: Sec.\ 8.6; biquads en forma directa II: Sec.\ 8.8; Goertzel: Sec.\ 8.11.3 y Programa 8.20; ventana Hann: Ecs.\ 4.19--4.21.
