@@ -6,6 +6,7 @@ Versión probada en la pista el 2 de diciembre de 2026 (etiqueta `presentacion`)
 |---|---|---|
 | `ZumoRouteFollower.uf2` | Zumo 2040 (RP2040) | `Zumo2040_RouteSoundNav/` |
 | `Pico2wPositioningAudioCAN.uf2` | Pico 2 W (RP2350) del shield | `Pico2w_PositioningAudio_CAN/` |
+| `AgroZumo_Presentacion_Final.pptx` | — | Presentación final (35 diapositivas, incluye el módulo DSP y los videos de las pruebas) |
 
 **Para flashear:** mantener BOOTSEL (en el Zumo, el botón de bootloader), conectar el USB y copiar el `.uf2` a la
 unidad `RPI-RP2` (Zumo) o `RP2350` (Pico 2 W). La Pico 2 W se conecta a la red `embedded`.
