@@ -12,3 +12,6 @@ run: gen bench
 	python3 plot.py
 clean:
 	rm -f gen_coeffs bench dsp_runtime.o
+sim_pico: sim_pico.cpp ../dsp/dsp_runtime.c ../dsp/dsp_runtime.h ../dsp/dsp_coeffs.h
+	gcc -std=c11 -O2 -c ../dsp/dsp_runtime.c -o sim_rt.o
+	g++ $(CXXFLAGS) -Wno-misleading-indentation -o sim_pico sim_pico.cpp sim_rt.o -lm

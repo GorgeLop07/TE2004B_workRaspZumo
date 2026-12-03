@@ -33,8 +33,10 @@ def analyze(path, skip=10):
         if field in (1, 2):
             i = field - 1
             tone = [x[i] ** 2 / 2 for x in a]
-            snr = [10 * math.log10(max(t, 1e-12) / max(pp - t, 1e-12)) for t, pp in zip(tone, p)]
-            res["snr_out_db"] = sum(snr) / len(snr)
+            # Potencias PROMEDIADAS (no dB por bloque): pOut - tono por bloque puede salir <= 0 por el error de
+            # estimacion de Goertzel y eso inflaria el promedio en dB.
+            pt = sum(tone) / len(tone); pn = max(sum(p) / len(p) - pt, 1e-12)
+            res["snr_out_db"] = 10 * math.log10(max(pt, 1e-12) / pn)
             res["block_hit_pct"] = 100 * sum(1 for x, t in zip(a, thr) if x[i] >= t[i] and x[i] > x[1 - i]) / len(rows)
         else:
             res["snr_out_db"] = float("nan")

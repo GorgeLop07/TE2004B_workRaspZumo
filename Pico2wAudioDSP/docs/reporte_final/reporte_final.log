@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.25)  2 DEC 2026 14:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.25)  2 DEC 2026 17:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -657,14 +657,6 @@ I'm going to assume that 1mu=1pt when they're mixed.
 
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 83.
-
-Overfull \hbox (14.56314pt too wide) in paragraph at lines 90--91
-[]\T1/lmtt/m/n/10 cd host && make run \T1/lmr/m/n/10 re-ge-ne-ra \T1/lmtt/m/n/1
-0 host/out/ \T1/lmr/m/n/10 (\T1/lmtt/m/n/10 stress.csv\T1/lmr/m/n/10 , \T1/lmtt
-/m/n/10 snr_sweep.csv\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 design_report.txt\T1/lmr/
-m/n/10 , fi-gu-ras); \T1/lmtt/m/n/10 python3
- []
-
 [2] (./reporte_final.aux
 LaTeX Info: Redefining \. on input line 25.
 LaTeX Info: Redefining \% on input line 25.
@@ -693,7 +685,7 @@ xmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri
 10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fon
 ts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb
 ></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb>
-Output written on reporte_final.pdf (3 pages, 755384 bytes).
+Output written on reporte_final.pdf (3 pages, 753930 bytes).
 PDF statistics:
  121 PDF objects out of 1000 (max. 8388607)
  79 compressed objects within 1 object stream

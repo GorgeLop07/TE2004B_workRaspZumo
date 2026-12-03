@@ -1,0 +1,31 @@
+Conectado a /dev/pts/7
+[CAL] calibrando con el ruido ambiente (2 s de calma, sin tonos)...
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2104 cnt  pp=1509 cnt  rms=0.0992  clip=0  overruns=0 | A1000=0.0129 A1300=0.0073 thr=0.0000/0.0000 | ev S/F/I=0/0/0
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2108 cnt  pp=1433 cnt  rms=0.0998  clip=0  overruns=0 | A1000=0.0077 A1300=0.0117 thr=0.0000/0.0000 | ev S/F/I=0/0/0
+[CAL] listo. Umbrales (FIR): 0.0554 @ 1000 Hz, 0.0483 @ 1300 Hz
+K_HDR,seq,pRaw,pFIR,pIIR,rawA1,rawA2,firA1,firA2,iirA1,iirA2,thrRawA1,thrRawA2,thrFirA1,thrFirA2,thrIirA1,thrIirA2
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2110 cnt  pp=2338 cnt  rms=0.2121  clip=0  overruns=0 | A1000=0.0074 A1300=0.2540 thr=0.0554/0.0483 | ev S/F/I=1/1/1
+*** COMANDO campo 2 (1300 Hz)  amp=0.264  SNR~6.3 dB  [FIR]
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2110 cnt  pp=2455 cnt  rms=0.1940  clip=0  overruns=0 | A1000=0.0083 A1300=0.2581 thr=0.0554/0.0483 | ev S/F/I=2/2/2
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2105 cnt  pp=2321 cnt  rms=0.2066  clip=0  overruns=0 | A1000=0.0065 A1300=0.2564 thr=0.0554/0.0483 | ev S/F/I=2/2/2
+*** COMANDO campo 2 (1300 Hz)  amp=0.259  SNR~5.7 dB  [FIR]
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2114 cnt  pp=2507 cnt  rms=0.2087  clip=0  overruns=0 | A1000=0.0189 A1300=0.2453 thr=0.0554/0.0483 | ev S/F/I=3/3/3
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2107 cnt  pp=2354 cnt  rms=0.2055  clip=0  overruns=0 | A1000=0.0102 A1300=0.2593 thr=0.0554/0.0483 | ev S/F/I=3/3/3
+*** COMANDO campo 2 (1300 Hz)  amp=0.254  SNR~5.5 dB  [FIR]
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2106 cnt  pp=2394 cnt  rms=0.2101  clip=0  overruns=0 | A1000=0.0057 A1300=0.2744 thr=0.0554/0.0483 | ev S/F/I=4/4/4
+*** COMANDO campo 2 (1300 Hz)  amp=0.249  SNR~4.8 dB  [FIR]
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2111 cnt  pp=2314 cnt  rms=0.2033  clip=0  overruns=0 | A1000=0.0139 A1300=0.2598 thr=0.0554/0.0483 | ev S/F/I=5/5/5
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2108 cnt  pp=2383 cnt  rms=0.2102  clip=0  overruns=0 | A1000=0.0178 A1300=0.2722 thr=0.0554/0.0483 | ev S/F/I=5/5/5
+*** COMANDO campo 2 (1300 Hz)  amp=0.249  SNR~5.0 dB  [FIR]
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2112 cnt  pp=2347 cnt  rms=0.2090  clip=0  overruns=0 | A1000=0.0075 A1300=0.2549 thr=0.0554/0.0483 | ev S/F/I=6/6/6
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2111 cnt  pp=2423 cnt  rms=0.2089  clip=0  overruns=0 | A1000=0.0091 A1300=0.2677 thr=0.0554/0.0483 | ev S/F/I=6/6/6
+*** COMANDO campo 2 (1300 Hz)  amp=0.248  SNR~5.2 dB  [FIR]
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2107 cnt  pp=2302 cnt  rms=0.2087  clip=0  overruns=0 | A1000=0.0069 A1300=0.2474 thr=0.0554/0.0483 | ev S/F/I=7/7/7
+*** COMANDO campo 2 (1300 Hz)  amp=0.254  SNR~5.2 dB  [FIR]
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2107 cnt  pp=2323 cnt  rms=0.2007  clip=0  overruns=0 | A1000=0.0110 A1300=0.2483 thr=0.0554/0.0483 | ev S/F/I=8/8/8
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2111 cnt  pp=2429 cnt  rms=0.2125  clip=0  overruns=0 | A1000=0.0021 A1300=0.2716 thr=0.0554/0.0483 | ev S/F/I=8/8/8
+*** COMANDO campo 2 (1300 Hz)  amp=0.245  SNR~4.6 dB  [FIR]
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2113 cnt  pp=2345 cnt  rms=0.1932  clip=0  overruns=0 | A1000=0.0098 A1300=0.2454 thr=0.0554/0.0483 | ev S/F/I=9/9/9
+[AUD] [SIM] fs=8000.0 Hz  CPU=n/d  DC=2107 cnt  pp=2426 cnt  rms=0.1991  clip=0  overruns=0 | A1000=0.0063 A1300=0.2598 thr=0.0554/0.0483 | ev S/F/I=9/9/9
+
+Listo: 373 bloques (14.9 s), 8 lineas de comando. -> sim_out/sim_campo2_snr5.csv

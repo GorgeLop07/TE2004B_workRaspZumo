@@ -85,7 +85,4 @@ Cada prueba suma al tono de un campo ruido de varianza fija ($\sigma=0.10$ de es
 
 \section*{5. Conclusión y limitaciones}
 Para tonos separados 300 Hz, el \textbf{FIR multibanda es la mejor opción de acondicionamiento por su SNR de salida y su rechazo} (más ganancia, fase lineal) y el IIR es la alternativa barata si el presupuesto de cómputo lo exige. Sin embargo, en las condiciones pedidas ($-5$ a $10$ dB) Goertzel más validación ya aciertan el 100\,\% sin filtrar, y cerca del límite ($-10$ dB) el resultado depende de la calibración del umbral más que del filtro. Limitaciones: (i) los datos provienen de simulación en PC (cadena real en C, modelo de ruido descrito arriba), no del micrófono; (ii) los tiempos por muestra de la Pico 2 W se obtienen con el comando \texttt{b} del firmware y \textbf{aún no están medidos} en este reporte; (iii) tono de 1 s y umbral calibrado por escenario.
-
-\section*{Anexo: reproducción}
-\texttt{cd host \&\& make run} regenera \texttt{host/out/} (\texttt{stress.csv}, \texttt{snr\_sweep.csv}, \texttt{design\_report.txt}, figuras); \texttt{python3 docs/reporte\_final/make\_figs.py} y \texttt{make\_tables.py} regeneran la figura y las tablas de este reporte.
 \end{document}
